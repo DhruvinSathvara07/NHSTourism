@@ -1,5 +1,5 @@
 ---
-import { ArrowUp } from '@lucide/astro';
+import { ArrowLeft, ArrowRight, ArrowUp } from "@lucide/astro";
 
 interface Testimonial {
 	author: string;
@@ -10,73 +10,80 @@ interface Testimonial {
 
 const testimonials: Testimonial[] = [
 	{
-		author: 'Oliver Bennett',
-		role: 'Polaris 1000cc Tour · London',
-		headline: 'Best sunset ride in Dubai',
-		quote:
-			'Driving the Polaris 1000cc across the open red dunes at golden hour was the highlight of our entire trip. Our guide knew every ridge and kept the pace thrilling yet completely safe.',
+		author: "Oliver Bennett",
+		role: "Polaris 1000cc Tour · London",
+		headline: "Best sunset ride in Dubai",
+		quote: "Driving the Polaris 1000cc across the open red dunes at golden hour was the highlight of our entire trip. Our guide knew every ridge and kept the pace thrilling yet completely safe.",
 	},
 	{
-		author: 'Aarav Mehta',
-		role: 'Premium Safari · Mumbai',
-		headline: 'Luxury camp without crowds',
-		quote:
-			'Booked the Premium Desert Safari for our family. The Land Cruiser was spotless, the dune bashing was smooth, and the evening camp dinner under the stars felt genuinely peaceful.',
+		author: "Aarav Mehta",
+		role: "Premium Safari · Mumbai",
+		headline: "Luxury camp without crowds",
+		quote: "Booked the Premium Desert Safari for our family. The Land Cruiser was spotless, the dune bashing was smooth, and the evening camp dinner under the stars felt genuinely peaceful.",
 	},
 	{
-		author: 'Hannah Lindqvist',
-		role: 'Raptor 700R Quad · Stockholm',
-		headline: 'Pure adrenaline on dunes',
-		quote:
-			'First time on a Raptor 700R and the marshals explained everything clearly. Wide open desert, brand-new safety gear, and unforgettable photos at sunset.',
+		author: "Hannah Lindqvist",
+		role: "Raptor 700R Quad · Stockholm",
+		headline: "Pure adrenaline on dunes",
+		quote: "First time on a Raptor 700R and the marshals explained everything clearly. Wide open desert, brand-new safety gear, and unforgettable photos at sunset.",
 	},
 	{
-		author: 'Tariq Al-Mansoor',
-		role: 'Morning Safari · Riyadh',
-		headline: 'Punctual, polished and pro',
-		quote:
-			'Every detail was handled smoothly from pickup to drop-off. Our driver handled the steep red dunes effortlessly, and sandboarding down the big bowls was a blast.',
+		author: "Tariq Al-Mansoor",
+		role: "Morning Safari · Riyadh",
+		headline: "Punctual, polished and pro",
+		quote: "Every detail was handled smoothly from pickup to drop-off. Our driver handled the steep red dunes effortlessly, and sandboarding down the big bowls was a blast.",
 	},
 	{
-		author: 'Claire Dubois',
-		role: 'Private Buggy · Paris',
-		headline: 'Four rides and counting',
-		quote:
-			'Everything was transparent from booking to finish—helmets, goggles, chilled water, and a private route far away from the busy tourist convoys.',
+		author: "Claire Dubois",
+		role: "Private Buggy · Paris",
+		headline: "Four rides and counting",
+		quote: "Everything was transparent from booking to finish—helmets, goggles, chilled water, and a private route far away from the busy tourist convoys.",
 	},
 	{
-		author: 'Markus Weber',
-		role: 'Evening Safari · Munich',
-		headline: 'Hospitality done right',
-		quote:
-			'We have done safaris before, but NHS Tourism stood out for calm professionalism and authentic Arabian hospitality. Worth every dirham.',
+		author: "Markus Weber",
+		role: "Evening Safari · Munich",
+		headline: "Hospitality done right",
+		quote: "We have done safaris before, but NHS Tourism stood out for calm professionalism and authentic Arabian hospitality. Worth every dirham.",
 	},
 	{
-		author: 'Nadia Patel',
-		role: 'Quad Biking · Toronto',
-		headline: 'Unforgettable golden hour',
-		quote:
-			'The machines looked brand new and well maintained. Riding along the dune crests with the sun setting behind us felt completely surreal.',
+		author: "Nadia Patel",
+		role: "Quad Biking · Toronto",
+		headline: "Unforgettable golden hour",
+		quote: "The machines looked brand new and well maintained. Riding along the dune crests with the sun setting behind us felt completely surreal.",
 	},
 ];
 
 const anglePalette = [-7.5, 6.5, -5.5, 8, -6.8, 5.2, -7.2];
-const avatarColors = ['#C8641C', '#1B2732', '#9E4726', '#0F7B6C', '#2956A3', '#7A2E8E', '#B55412'];
+const avatarColors = [
+	"#C8641C",
+	"#1B2732",
+	"#9E4726",
+	"#0F7B6C",
+	"#2956A3",
+	"#7A2E8E",
+	"#B55412",
+];
 
 function getInitials(name: string): string {
 	return name
 		.split(/\s+/)
 		.map((w) => w.charAt(0))
 		.slice(0, 2)
-		.join('')
+		.join("")
 		.toUpperCase();
 }
 ---
 
-<section id="reviews" class="section-testimonials" aria-labelledby="reviews-heading">
+<section
+	id="reviews"
+	class="section-testimonials"
+	aria-labelledby="reviews-heading"
+>
 	<div class="section-testimonials-wrapper">
 		<div class="projects-header">
-			<h2 id="reviews-heading" class="section-big-title">What Our Customers Say</h2>
+			<h2 id="reviews-heading" class="section-big-title">
+				What Our Customers Say
+			</h2>
 		</div>
 
 		<div class="section-testimonials-body">
@@ -92,80 +99,120 @@ function getInitials(name: string): string {
 
 				<div class="testimonial-list-wrapper">
 					<div class="testimonial-list">
-						{
-							testimonials.map((t, i) => (
-								<div
-									class="testimonial-item"
-									data-angle={anglePalette[i % anglePalette.length]}
-									aria-hidden={i === 0 ? 'false' : 'true'}
-								>
-									<article class="testimonial-card">
-										<h3 class="testimonial-heading">{t.headline}</h3>
+						{testimonials.map((t, i) => (
+							<div
+								class="testimonial-item"
+								data-angle={
+									anglePalette[i % anglePalette.length]
+								}
+								aria-hidden={i === 0 ? "false" : "true"}
+							>
+								<article class="testimonial-card">
+									<h3 class="testimonial-heading">
+										{t.headline}
+									</h3>
 
-										<div class="testimonial-card-btm">
-											<div class="testimonial-card-pfp">
-												<div
-													class="testimonial-img-wrap"
-													style={`background-color: ${avatarColors[i % avatarColors.length]};`}
-													aria-hidden="true"
-												>
-													<span>{getInitials(t.author)}</span>
+									<div class="testimonial-card-btm">
+										<div class="testimonial-card-pfp">
+											<div
+												class="testimonial-img-wrap"
+												style={`background-color: ${avatarColors[i % avatarColors.length]};`}
+												aria-hidden="true"
+											>
+												<span>
+													{getInitials(t.author)}
+												</span>
+											</div>
+											<div class="testimonial-pfp-meta">
+												<div class="testimonial-pfp-name">
+													{t.author}
 												</div>
-												<div class="testimonial-pfp-meta">
-													<div class="testimonial-pfp-name">{t.author}</div>
-													<div class="testimonial-pfp-designation">{t.role}</div>
+												<div class="testimonial-pfp-designation">
+													{t.role}
 												</div>
 											</div>
-											<p class="testimonial-card-para">{t.quote}</p>
 										</div>
-									</article>
-								</div>
-							))
-						}
+										<p class="testimonial-card-para">
+											{t.quote}
+										</p>
+									</div>
+								</article>
+							</div>
+						))}
 					</div>
 				</div>
 
-				<div class="side-bar" aria-hidden="true">
-					{
-						testimonials.map((_, i) => (
-							<div class:list={['sidebar-tick', { 'is-active': i === 0 }]} />
-						))
-					}
+				<div class="mobile-nav-controls">
+					<button
+						type="button"
+						id="reviews-prev"
+						class="mobile-nav-btn"
+						aria-label="Previous testimonial"
+					>
+						<ArrowLeft
+							size={18}
+							stroke-width={2.2}
+							aria-hidden="true"
+						/>
+					</button>
+					<button
+						type="button"
+						id="reviews-next"
+						class="mobile-nav-btn"
+						aria-label="Next testimonial"
+					>
+						<ArrowRight
+							size={18}
+							stroke-width={2.2}
+							aria-hidden="true"
+						/>
+					</button>
 				</div>
 
-				<span class="sr-only" aria-live="polite">Testimonial 1 of {testimonials.length}</span>
+				<span class="sr-only" aria-live="polite">
+					Testimonial 1 of {testimonials.length}
+				</span>
 			</div>
 		</div>
 	</div>
 </section>
 
 <script>
-	import gsap from 'gsap';
+	import gsap from "gsap";
 
-	const root = document.getElementById('reviews');
+	const root = document.getElementById("reviews");
 	if (root) {
-		const bodyBg = root.querySelector<HTMLElement>('.testimonials-body-bg');
-		const navArrow = root.querySelector<HTMLElement>('.nav-arrow');
-		const list = root.querySelector<HTMLElement>('.testimonial-list');
-		const sideBar = root.querySelector<HTMLElement>('.side-bar');
-		const status = root.querySelector<HTMLElement>('.sr-only');
+		const bodyBg = root.querySelector<HTMLElement>(".testimonials-body-bg");
+		const navArrow = root.querySelector<HTMLElement>(".nav-arrow");
+		const list = root.querySelector<HTMLElement>(".testimonial-list");
+		const status = root.querySelector<HTMLElement>(".sr-only");
 
-		if (bodyBg && list && sideBar) {
-			const cards = Array.from(list.querySelectorAll<HTMLElement>('.testimonial-item'));
-			const ticks = Array.from(sideBar.querySelectorAll<HTMLElement>('.sidebar-tick'));
+		if (bodyBg && list) {
+			const cards = Array.from(
+				list.querySelectorAll<HTMLElement>(".testimonial-item"),
+			);
 			const total = cards.length;
-			const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+			const reduceMotion = window.matchMedia(
+				"(prefers-reduced-motion: reduce)",
+			).matches;
 			const dur = (s: number) => (reduceMotion ? 0.01 : s);
 
-			const cardRotations = cards.map((card) => Number(card.dataset.angle || 0));
+			const cardRotations = cards.map((card) =>
+				Number(card.dataset.angle || 0),
+			);
 
 			let currentIndex = 0;
 			let isAnimating = false;
 
 			const setActiveIndex = (idx: number) => {
-				ticks.forEach((tick, i) => tick.classList.toggle('is-active', i === idx));
-				cards.forEach((card, i) => card.setAttribute('aria-hidden', i === idx ? 'false' : 'true'));
-				if (status) status.textContent = `Testimonial ${idx + 1} of ${total}`;
+				cards.forEach((card, i) =>
+					card.setAttribute(
+						"aria-hidden",
+						i === idx ? "false" : "true",
+					),
+				);
+				if (status)
+					status.textContent = `Testimonial ${idx + 1} of ${total}`;
 			};
 
 			const applyStack = (activeIdx: number) => {
@@ -181,7 +228,7 @@ function getInitials(name: string): string {
 						opacity: 1,
 						scale: 1,
 						force3D: true,
-						transformOrigin: 'center center',
+						transformOrigin: "center center",
 					});
 				});
 			};
@@ -196,8 +243,8 @@ function getInitials(name: string): string {
 							xPercent: 0,
 							yPercent: 0,
 							duration: dur(0.35),
-							ease: 'power2.out',
-							overwrite: 'auto',
+							ease: "power2.out",
+							overwrite: "auto",
 						});
 					}
 				});
@@ -219,7 +266,7 @@ function getInitials(name: string): string {
 					xPercent: 0,
 					yPercent: 0,
 					duration: dur(0.35),
-					ease: 'power2.out',
+					ease: "power2.out",
 				});
 
 				const tiltOffset = outgoingIndex % 2 === 0 ? 9 : -9;
@@ -227,17 +274,17 @@ function getInitials(name: string): string {
 					yPercent: -140,
 					rotation: cardRotations[outgoingIndex] + tiltOffset,
 					duration: dur(0.38),
-					ease: 'power2.inOut',
+					ease: "power2.inOut",
 					onComplete: () => {
 						currentIndex = nextIndex;
 						reorderZIndices(nextIndex);
-						outgoingCard.style.zIndex = '1';
+						outgoingCard.style.zIndex = "1";
 
 						gsap.to(outgoingCard, {
 							yPercent: 0,
 							rotation: cardRotations[outgoingIndex],
 							duration: dur(0.38),
-							ease: 'power2.out',
+							ease: "power2.out",
 							onComplete: () => {
 								reorderZIndices(nextIndex);
 								isAnimating = false;
@@ -263,7 +310,7 @@ function getInitials(name: string): string {
 					xPercent: 0,
 					yPercent: 0,
 					duration: dur(0.35),
-					ease: 'power2.out',
+					ease: "power2.out",
 				});
 
 				const tiltOffset = prevIndex % 2 === 0 ? 8 : -8;
@@ -271,7 +318,7 @@ function getInitials(name: string): string {
 					yPercent: 120,
 					rotation: cardRotations[prevIndex] + tiltOffset,
 					duration: dur(0.38),
-					ease: 'power2.inOut',
+					ease: "power2.inOut",
 					onComplete: () => {
 						currentIndex = prevIndex;
 						reorderZIndices(prevIndex);
@@ -281,7 +328,7 @@ function getInitials(name: string): string {
 							yPercent: 0,
 							rotation: 0,
 							duration: dur(0.38),
-							ease: 'power2.out',
+							ease: "power2.out",
 							onComplete: () => {
 								reorderZIndices(prevIndex);
 								isAnimating = false;
@@ -295,7 +342,9 @@ function getInitials(name: string): string {
 			setActiveIndex(0);
 
 			/* Cursor-following arrow scoped strictly to .testimonials-body-bg */
-			const isTouch = window.matchMedia('(pointer: coarse)').matches || window.innerWidth < 992;
+			const isTouch =
+				window.matchMedia("(pointer: coarse)").matches ||
+				window.innerWidth < 992;
 
 			if (navArrow && !isTouch) {
 				gsap.set(navArrow, {
@@ -304,15 +353,21 @@ function getInitials(name: string): string {
 					rotation: 0,
 					xPercent: -50,
 					yPercent: -50,
-					transformOrigin: 'center center',
+					transformOrigin: "center center",
 					force3D: true,
 				});
 
-				const setX = gsap.quickTo(navArrow, 'x', { duration: 0.14, ease: 'power2.out' });
-				const setY = gsap.quickTo(navArrow, 'y', { duration: 0.14, ease: 'power2.out' });
+				const setX = gsap.quickTo(navArrow, "x", {
+					duration: 0.14,
+					ease: "power2.out",
+				});
+				const setY = gsap.quickTo(navArrow, "y", {
+					duration: 0.14,
+					ease: "power2.out",
+				});
 				let currentDir = 0;
 
-				bodyBg.addEventListener('mouseenter', (e) => {
+				bodyBg.addEventListener("mouseenter", (e) => {
 					const rect = bodyBg.getBoundingClientRect();
 					const x = e.clientX - rect.left;
 					const y = e.clientY - rect.top;
@@ -322,12 +377,12 @@ function getInitials(name: string): string {
 						scale: 1,
 						opacity: 1,
 						duration: 0.28,
-						ease: 'back.out(2)',
-						overwrite: 'auto',
+						ease: "back.out(2)",
+						overwrite: "auto",
 					});
 				});
 
-				bodyBg.addEventListener('mousemove', (e) => {
+				bodyBg.addEventListener("mousemove", (e) => {
 					const rect = bodyBg.getBoundingClientRect();
 					const x = e.clientX - rect.left;
 					const y = e.clientY - rect.top;
@@ -339,19 +394,19 @@ function getInitials(name: string): string {
 						gsap.to(navArrow, {
 							rotation: dir,
 							duration: 0.24,
-							ease: 'power2.out',
-							overwrite: 'auto',
+							ease: "power2.out",
+							overwrite: "auto",
 						});
 					}
 				});
 
-				bodyBg.addEventListener('mouseleave', () => {
+				bodyBg.addEventListener("mouseleave", () => {
 					gsap.to(navArrow, {
 						scale: 0,
 						opacity: 0,
 						duration: 0.2,
-						ease: 'power2.in',
-						overwrite: 'auto',
+						ease: "power2.in",
+						overwrite: "auto",
 					});
 				});
 			}
@@ -362,7 +417,7 @@ function getInitials(name: string): string {
 			let isSwipeAction = false;
 
 			bodyBg.addEventListener(
-				'touchstart',
+				"touchstart",
 				(e) => {
 					if (e.touches.length === 1) {
 						touchStartY = e.touches[0].clientY;
@@ -370,39 +425,61 @@ function getInitials(name: string): string {
 						isSwipeAction = false;
 					}
 				},
-				{ passive: true }
+				{ passive: true },
 			);
 
 			bodyBg.addEventListener(
-				'touchend',
+				"touchend",
 				(e) => {
 					if (e.changedTouches.length === 1) {
 						const dy = e.changedTouches[0].clientY - touchStartY;
 						const dx = e.changedTouches[0].clientX - touchStartX;
-						if (Math.abs(dy) > Math.abs(dx) && Math.abs(dy) > 30) {
+						if (Math.abs(dx) >= Math.abs(dy) && Math.abs(dx) > 28) {
+							isSwipeAction = true;
+							if (dx < 0) goToNextCard();
+							else goToPrevCard();
+						} else if (
+							Math.abs(dy) > Math.abs(dx) &&
+							Math.abs(dy) > 36
+						) {
 							isSwipeAction = true;
 							if (dy < 0) goToNextCard();
 							else goToPrevCard();
 						}
 					}
 				},
-				{ passive: true }
+				{ passive: true },
 			);
 
-			bodyBg.addEventListener('click', (e) => {
+			bodyBg.addEventListener("click", (e) => {
 				const target = e.target as HTMLElement | null;
-				if (target?.closest('a, button') || isSwipeAction) return;
+				if (target?.closest("a, button") || isSwipeAction) return;
 				const rect = bodyBg.getBoundingClientRect();
 				const isTopHalf = e.clientY - rect.top < rect.height / 2;
 				if (isTopHalf) goToNextCard();
 				else goToPrevCard();
 			});
 
-			bodyBg.addEventListener('keydown', (e) => {
-				if (e.key === 'ArrowUp' || e.key === 'ArrowRight') {
+			const prevBtn =
+				root.querySelector<HTMLButtonElement>("#reviews-prev");
+			const nextBtn =
+				root.querySelector<HTMLButtonElement>("#reviews-next");
+
+			prevBtn?.addEventListener("click", (e) => {
+				e.stopPropagation();
+				goToPrevCard();
+			});
+
+			nextBtn?.addEventListener("click", (e) => {
+				e.stopPropagation();
+				goToNextCard();
+			});
+
+			bodyBg.addEventListener("keydown", (e) => {
+				if (e.key === "ArrowUp" || e.key === "ArrowRight") {
 					e.preventDefault();
 					goToNextCard();
-				} else if (e.key === 'ArrowDown' || e.key === 'ArrowLeft') {
+				} else if (e.key === "ArrowDown" || e.key === "ArrowLeft") {
 					e.preventDefault();
 					goToPrevCard();
 				}
@@ -428,8 +505,8 @@ function getInitials(name: string): string {
 		--deck-accent: #eab65e;
 		--deck-ink: #1b2732;
 		width: 100%;
-		padding: clamp(48px, 6vw, 88px) 0 clamp(48px, 6vw, 88px);
-		font-family: 'Dubai', 'Urbanist', var(--font-sans);
+		padding: clamp(44px, 5.5vw, 76px) 0;
+		font-family: "Dubai", "Urbanist", var(--font-sans);
 	}
 
 	.section-testimonials-wrapper {
@@ -447,23 +524,23 @@ function getInitials(name: string): string {
 	}
 
 	.section-big-title {
-		font-family: 'Dubai', 'Urbanist', var(--font-sans);
+		font-family: var(--font-sans);
 		font-weight: 800;
-		font-size: clamp(32px, 4.4vw, 64px);
-		line-height: 1.04;
-		letter-spacing: -0.035em;
+		font-size: clamp(38px, 5.5vw, 72px);
+		line-height: 0.98;
+		letter-spacing: -0.04em;
 		text-align: center;
 		color: var(--ink, #1b2732);
 	}
 
 	.section-testimonials-body {
 		width: 100%;
-		height: clamp(500px, 76svh, 760px);
+		height: clamp(420px, 62svh, 580px);
 	}
 
 	.testimonials-body-bg {
 		position: relative;
-		background-color: var(--deck-accent);
+		background-color: transparent;
 		border-radius: 32px;
 		width: 100%;
 		height: 100%;
@@ -508,9 +585,9 @@ function getInitials(name: string): string {
 
 	.testimonial-card {
 		width: 100%;
-		background-color: #fffdf8;
+		background-color: #ffffff;
 		border: 2px solid var(--deck-ink);
-		border-radius: 18px;
+		border-radius: 22px;
 		padding: clamp(28px, 3.6vw, 48px);
 		display: flex;
 		flex-direction: column;
@@ -522,7 +599,7 @@ function getInitials(name: string): string {
 	.testimonial-heading {
 		width: 100%;
 		text-align: center;
-		font-family: 'Dubai', 'Urbanist', var(--font-sans);
+		font-family: "Dubai", "Urbanist", var(--font-sans);
 		color: var(--deck-ink);
 		font-size: clamp(28px, 3.3vw, 46px);
 		font-weight: 800;
@@ -578,7 +655,7 @@ function getInitials(name: string): string {
 		font-weight: 600;
 		line-height: 1.25;
 		margin-top: 4px;
-		color: rgba(27, 39, 50, 0.7);
+		color: rgba(27, 39, 50, 0.68);
 	}
 
 	.testimonial-card-para {
@@ -609,7 +686,7 @@ function getInitials(name: string): string {
 	.sidebar-tick {
 		height: 2.5px;
 		width: 14px;
-		opacity: 0.35;
+		opacity: 0.28;
 		background-color: var(--deck-ink);
 		border-radius: 2px;
 		transition:
@@ -627,8 +704,8 @@ function getInitials(name: string): string {
 		position: absolute;
 		top: 0;
 		left: 0;
-		background-color: var(--deck-ink);
-		color: var(--deck-accent);
+		background-color: var(--deck-accent);
+		color: var(--deck-ink);
 		border-radius: 999px;
 		justify-content: center;
 		align-items: center;
@@ -637,12 +714,22 @@ function getInitials(name: string): string {
 		display: flex;
 		pointer-events: none;
 		z-index: 999;
+		box-shadow: 0 10px 26px rgba(27, 39, 50, 0.28);
+	}
+
+	.mobile-nav-controls {
+		display: none;
 	}
 
 	@media (max-width: 991px) {
 		.testimonials-body-bg {
 			cursor: pointer;
 			border-radius: 24px;
+			touch-action: pan-y;
+		}
+
+		.testimonial-list-wrapper {
+			padding-bottom: 74px;
 		}
 
 		.testimonial-card-btm {
@@ -665,23 +752,29 @@ function getInitials(name: string): string {
 			max-width: none;
 		}
 
-		.side-bar {
-			bottom: 20px;
-			top: auto;
-			right: 50%;
-			transform: translateX(50%);
-			flex-direction: row;
-			width: auto;
+		.mobile-nav-controls {
+			display: flex;
 			align-items: center;
+			justify-content: center;
+			gap: 14px;
+			position: absolute;
+			bottom: 14px;
+			left: 50%;
+			transform: translateX(-50%);
+			z-index: 25;
 		}
 
-		.sidebar-tick {
-			width: 12px;
-			height: 3px;
-		}
-
-		.sidebar-tick.is-active {
-			width: 28px;
+		.mobile-nav-btn {
+			width: 44px;
+			height: 44px;
+			border-radius: 999px;
+			border: 2px solid var(--deck-ink);
+			background-color: #ffffff;
+			color: var(--deck-ink);
+			display: inline-flex;
+			align-items: center;
+			justify-content: center;
+			cursor: pointer;
 		}
 
 		.nav-arrow {

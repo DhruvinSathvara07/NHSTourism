@@ -1,0 +1,290 @@
+---
+interface GalleryItem {
+	image: string;
+	caption: string;
+	alt: string;
+	tilt: number;
+	offsetY: number;
+}
+
+const galleryItems: GalleryItem[] = [
+	{
+		image: '/images/MorningDesertSafari/56d78fbc-9251-4d08-b323-78067e57f2b8.jpg',
+		caption: 'MORNING DESERT SAFARI',
+		alt: 'NHS Tourism 4x4 SUV and camel trek on Dubai red dunes',
+		tilt: -2.4,
+		offsetY: 6,
+	},
+	{
+		image: '/images/PremiumDesert Safari/WhatsApp Image 2026-11-27 at 1.55.05 AM.jpeg',
+		caption: '4X4 DUNE BASHING',
+		alt: 'Land Cruiser kicking up golden sand in Dubai desert',
+		tilt: 1.9,
+		offsetY: -8,
+	},
+	{
+		image: '/images/Camelride/WhatsApp Image 2026-11-27 at 1.57.47 AM.jpeg',
+		caption: 'SUNSET CAMEL TREK',
+		alt: 'Guided camel ride at golden hour in Dubai',
+		tilt: -1.6,
+		offsetY: 10,
+	},
+	{
+		image: '/images/buggyrides/PolarisRZR/75b28318-8637-475d-940a-8f5f5af1d017.jpg',
+		caption: 'POLARIS RZR 1000CC',
+		alt: 'Polaris RZR 1000cc dune buggy on desert crest',
+		tilt: 2.5,
+		offsetY: -4,
+	},
+	{
+		image: '/images/buggyrides/PolarisRZR/b23645df-d586-47ef-8710-85760bb18ba7.jpg',
+		caption: 'PRIVATE BUGGY TRAILS',
+		alt: 'Polaris RZR parked overlooking Dubai dunes at sunset',
+		tilt: -2.1,
+		offsetY: 8,
+	},
+	{
+		image: '/images/quadbiking/Raptor 700 R/WhatsApp Image 2026-11-26 at 3.04.20 AM.jpeg',
+		caption: 'YAMAHA RAPTOR 700R',
+		alt: 'Lineup of Yamaha Raptor 700R quad bikes ready for ride',
+		tilt: 1.7,
+		offsetY: -6,
+	},
+	{
+		image: '/images/quadbiking/CAN-AM Maverick R/WhatsApp Image 2026-11-26 at 3.00.25 AM.jpeg',
+		caption: 'CAN-AM MAVERICK R',
+		alt: 'Yellow Can-Am Maverick R off-road buggy in Dubai desert',
+		tilt: -2.3,
+		offsetY: 5,
+	},
+	{
+		image: '/images/tours/premium-desert-safari.webp',
+		caption: 'LUXURY DESERT CAMP',
+		alt: 'Arabian desert camp with lanterns at sunset',
+		tilt: 2.1,
+		offsetY: -7,
+	},
+];
+---
+
+<section id="gallery" class="gallery-section" aria-labelledby="gallery-heading">
+	<div class="gallery-head">
+		<h2 id="gallery-heading" class="gallery-title">Gallery</h2>
+	</div>
+
+	<div id="gallery-stage" class="gallery-stage" role="region" aria-label="Desert photo gallery">
+		<div class="gallery-track">
+			{
+				galleryItems.map((item) => (
+					<figure
+						class="polaroid-card"
+						style={`--tilt: ${item.tilt}deg; --offset-y: ${item.offsetY}px;`}
+					>
+						<div class="polaroid-media">
+							<img
+								src={encodeURI(item.image)}
+								alt={item.alt}
+								width="440"
+								height="310"
+								loading="lazy"
+								decoding="async"
+								draggable="false"
+							/>
+						</div>
+						<figcaption class="polaroid-caption">{item.caption}</figcaption>
+					</figure>
+				))
+			}
+			{
+				galleryItems.map((item) => (
+					<figure
+						class="polaroid-card"
+						style={`--tilt: ${item.tilt}deg; --offset-y: ${item.offsetY}px;`}
+						aria-hidden="true"
+					>
+						<div class="polaroid-media">
+							<img
+								src={encodeURI(item.image)}
+								alt=""
+								width="440"
+								height="310"
+								loading="lazy"
+								decoding="async"
+								draggable="false"
+							/>
+						</div>
+						<figcaption class="polaroid-caption">{item.caption}</figcaption>
+					</figure>
+				))
+			}
+		</div>
+	</div>
+</section>
+
+<script>
+	const stage = document.getElementById('gallery-stage');
+	if (stage) {
+		const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+		let isDown = false;
+		let startX = 0;
+		let scrollStart = 0;
+		let touchActive = false;
+
+		const wrapScroll = () => {
+			const half = stage.scrollWidth / 2;
+			if (half <= 0) return;
+			if (stage.scrollLeft >= half) {
+				stage.scrollLeft -= half;
+			} else if (stage.scrollLeft <= 0) {
+				stage.scrollLeft += half;
+			}
+		};
+
+		// Initialize near the middle-start so user can drag both left & right immediately
+		requestAnimationFrame(() => {
+			const half = stage.scrollWidth / 2;
+			if (half > 0) stage.scrollLeft = 2;
+		});
+
+		stage.addEventListener('pointerdown', (e) => {
+			isDown = true;
+			startX = e.clientX;
+			scrollStart = stage.scrollLeft;
+			stage.classList.add('is-dragging');
+			stage.setPointerCapture(e.pointerId);
+		});
+
+		stage.addEventListener('pointermove', (e) => {
+			if (!isDown) return;
+			const walk = e.clientX - startX;
+			stage.scrollLeft = scrollStart - walk;
+			wrapScroll();
+		});
+
+		const endDrag = (e: PointerEvent) => {
+			if (!isDown) return;
+			isDown = false;
+			stage.classList.remove('is-dragging');
+			if (stage.hasPointerCapture(e.pointerId)) {
+				stage.releasePointerCapture(e.pointerId);
+			}
+		};
+
+		stage.addEventListener('pointerup', endDrag);
+		stage.addEventListener('pointercancel', endDrag);
+		stage.addEventListener('touchstart', () => { touchActive = true; }, { passive: true });
+		stage.addEventListener('touchend', () => { touchActive = false; }, { passive: true });
+
+		if (!reduceMotion) {
+			let lastTime = performance.now();
+			const speedPxPerSec = 105;
+
+			const tick = (now: number) => {
+				const dt = Math.min((now - lastTime) / 1000, 0.05);
+				lastTime = now;
+
+				if (!isDown && !touchActive) {
+					stage.scrollLeft += speedPxPerSec * dt;
+					wrapScroll();
+				}
+
+				requestAnimationFrame(tick);
+			};
+
+			requestAnimationFrame(tick);
+		}
+	}
+</script>
+
+<style>
+	.gallery-section {
+		width: 100%;
+		padding: clamp(44px, 5.5vw, 76px) 0;
+	}
+
+	.gallery-head {
+		max-width: 1680px;
+		margin: 0 auto clamp(24px, 3vw, 38px);
+		padding: 0 clamp(16px, 2.7vw, 48px);
+		text-align: center;
+	}
+
+	.gallery-title {
+		font-family: var(--font-sans);
+		font-size: clamp(38px, 5.5vw, 72px);
+		font-weight: 800;
+		line-height: 0.98;
+		letter-spacing: -0.04em;
+		color: var(--ink, #1b2732);
+		text-align: center;
+	}
+
+	/* Subtle plus-grid pattern behind the Polaroid strip, auto-scroll + drag enabled */
+	.gallery-stage {
+		width: 100%;
+		padding: clamp(28px, 3.8vw, 48px) 0;
+		overflow-x: auto;
+		scrollbar-width: none;
+		-ms-overflow-style: none;
+		cursor: grab;
+		user-select: none;
+		background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Cpath d='M14 10v8M10 14h8' stroke='%231b2732' stroke-opacity='0.14' stroke-width='1.2' stroke-linecap='round'/%3E%3C/svg%3E");
+		background-size: 28px 28px;
+	}
+
+	.gallery-stage::-webkit-scrollbar {
+		display: none;
+	}
+
+	.gallery-stage.is-dragging {
+		cursor: grabbing;
+	}
+
+	.gallery-track {
+		display: flex;
+		align-items: center;
+		gap: clamp(14px, 1.6vw, 22px);
+		width: max-content;
+		padding: 0 14px;
+	}
+
+	.polaroid-card {
+		position: relative;
+		width: clamp(270px, 25vw, 390px);
+		flex-shrink: 0;
+		background-color: #ffffff;
+		border: 1.5px solid rgba(27, 39, 50, 0.28);
+		padding: 14px 14px 0;
+		box-shadow: 0 18px 38px -22px rgba(27, 39, 50, 0.28);
+		transform: translateY(var(--offset-y, 0px)) rotate(var(--tilt, 0deg));
+	}
+
+	.polaroid-media {
+		width: 100%;
+		aspect-ratio: 16 / 11;
+		overflow: hidden;
+		background-color: #e9dfd0;
+	}
+
+	.polaroid-media img {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		object-position: center;
+		display: block;
+		pointer-events: none;
+	}
+
+	.polaroid-caption {
+		padding: 16px 8px 18px;
+		text-align: center;
+		font-size: 13px;
+		font-weight: 700;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+		color: #1b2732;
+		white-space: nowrap;
+		overflow: hidden;
+		text-overflow: ellipsis;
+	}
+</style>
