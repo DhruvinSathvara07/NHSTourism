@@ -16,5 +16,8 @@
     "astro": "^7.4.13",
     "gsap": "^3.15.1",
     "simple-icons": "^16.38.1"
+  },
+  "devDependencies": {
+    "wrangler": "^4.168.0"
   }
 }
