@@ -1,10 +1,7 @@
 ---
-import { ArrowLeft, ArrowRight, ArrowUp } from "@lucide/astro";
-
 interface Testimonial {
 	author: string;
 	role: string;
-	headline: string;
 	quote: string;
 }
 
@@ -12,48 +9,40 @@ const testimonials: Testimonial[] = [
 	{
 		author: "Oliver Bennett",
 		role: "Polaris 1000cc Tour · London",
-		headline: "Best sunset ride in Dubai",
 		quote: "Driving the Polaris 1000cc across the open red dunes at golden hour was the highlight of our entire trip. Our guide knew every ridge and kept the pace thrilling yet completely safe.",
 	},
 	{
 		author: "Aarav Mehta",
 		role: "Premium Safari · Mumbai",
-		headline: "Luxury camp without crowds",
 		quote: "Booked the Premium Desert Safari for our family. The Land Cruiser was spotless, the dune bashing was smooth, and the evening camp dinner under the stars felt genuinely peaceful.",
 	},
 	{
 		author: "Hannah Lindqvist",
 		role: "Raptor 700R Quad · Stockholm",
-		headline: "Pure adrenaline on dunes",
 		quote: "First time on a Raptor 700R and the marshals explained everything clearly. Wide open desert, brand-new safety gear, and unforgettable photos at sunset.",
 	},
 	{
 		author: "Tariq Al-Mansoor",
 		role: "Morning Safari · Riyadh",
-		headline: "Punctual, polished and pro",
 		quote: "Every detail was handled smoothly from pickup to drop-off. Our driver handled the steep red dunes effortlessly, and sandboarding down the big bowls was a blast.",
 	},
 	{
 		author: "Claire Dubois",
 		role: "Private Buggy · Paris",
-		headline: "Four rides and counting",
 		quote: "Everything was transparent from booking to finish—helmets, goggles, chilled water, and a private route far away from the busy tourist convoys.",
 	},
 	{
 		author: "Markus Weber",
 		role: "Evening Safari · Munich",
-		headline: "Hospitality done right",
 		quote: "We have done safaris before, but NHS Tourism stood out for calm professionalism and authentic Arabian hospitality. Worth every dirham.",
 	},
 	{
 		author: "Nadia Patel",
 		role: "Quad Biking · Toronto",
-		headline: "Unforgettable golden hour",
 		quote: "The machines looked brand new and well maintained. Riding along the dune crests with the sun setting behind us felt completely surreal.",
 	},
 ];
 
-const anglePalette = [-7.5, 6.5, -5.5, 8, -6.8, 5.2, -7.2];
 const avatarColors = [
 	"#C8641C",
 	"#1B2732",
@@ -76,736 +65,300 @@ function getInitials(name: string): string {
 
 <section
 	id="reviews"
-	class="section-testimonials"
+	class="reviews-section"
 	aria-labelledby="reviews-heading"
 >
-	<div class="section-testimonials-wrapper">
-		<div class="projects-header">
-			<h2 id="reviews-heading" class="section-big-title">
-				What Our Customers Say
-			</h2>
-		</div>
+	<div class="reviews-header">
+		<h2 id="reviews-heading" class="reviews-title">
+			What Our Customers Say
+		</h2>
+	</div>
 
-		<div class="section-testimonials-body">
-			<div
-				class="testimonials-body-bg"
-				role="region"
-				aria-label="Client testimonials deck"
-				tabindex="0"
-			>
-				<div class="nav-arrow" aria-hidden="true">
-					<ArrowUp size={22} stroke-width={2.4} />
-				</div>
+	<div
+		id="reviews-stage"
+		class="reviews-stage"
+		role="region"
+		aria-label="Customer reviews slider"
+	>
+		<div class="reviews-track">
+			{[0, 1].map((dupIdx) =>
+				testimonials.map((t, i) => (
+					<article
+						class="review-card"
+						aria-hidden={dupIdx === 1 ? "true" : undefined}
+					>
+						<p class="review-quote">{t.quote}</p>
 
-				<div class="testimonial-list-wrapper">
-					<div class="testimonial-list">
-						{testimonials.map((t, i) => (
+						<div class="review-author">
 							<div
-								class="testimonial-item"
-								data-angle={
-									anglePalette[i % anglePalette.length]
-								}
-								aria-hidden={i === 0 ? "false" : "true"}
+								class="review-avatar"
+								style={`background-color: ${avatarColors[i % avatarColors.length]};`}
+								aria-hidden="true"
 							>
-								<article class="testimonial-card">
-									<h3 class="testimonial-heading">
-										{t.headline}
-									</h3>
-
-									<div class="testimonial-card-btm">
-										<div class="testimonial-card-pfp">
-											<div
-												class="testimonial-img-wrap"
-												style={`background-color: ${avatarColors[i % avatarColors.length]};`}
-												aria-hidden="true"
-											>
-												<span>
-													{getInitials(t.author)}
-												</span>
-											</div>
-											<div class="testimonial-pfp-meta">
-												<div class="testimonial-pfp-name">
-													{t.author}
-												</div>
-												<div class="testimonial-pfp-designation">
-													{t.role}
-												</div>
-											</div>
-										</div>
-										<p class="testimonial-card-para">
-											{t.quote}
-										</p>
-									</div>
-								</article>
+								<span>{getInitials(t.author)}</span>
 							</div>
-						))}
-					</div>
-				</div>
-
-				<div class="mobile-nav-controls">
-					<button
-						type="button"
-						id="reviews-prev"
-						class="mobile-nav-btn"
-						aria-label="Previous testimonial"
-					>
-						<ArrowLeft
-							size={18}
-							stroke-width={2.2}
-							aria-hidden="true"
-						/>
-					</button>
-					<button
-						type="button"
-						id="reviews-next"
-						class="mobile-nav-btn"
-						aria-label="Next testimonial"
-					>
-						<ArrowRight
-							size={18}
-							stroke-width={2.2}
-							aria-hidden="true"
-						/>
-					</button>
-				</div>
-
-				<span class="sr-only" aria-live="polite">
-					Testimonial 1 of {testimonials.length}
-				</span>
-			</div>
+							<div class="review-meta">
+								<div class="review-name">{t.author}</div>
+								<div class="review-role">{t.role}</div>
+							</div>
+						</div>
+					</article>
+				))
+			)}
 		</div>
 	</div>
 </section>
 
 <script>
-	import gsap from "gsap";
+	const stage = document.getElementById("reviews-stage");
+	if (stage) {
+		const reduceMotion = window.matchMedia(
+			"(prefers-reduced-motion: reduce)",
+		).matches;
 
-	const root = document.getElementById("reviews");
-	if (root) {
-		const bodyBg = root.querySelector<HTMLElement>(".testimonials-body-bg");
-		const navArrow = root.querySelector<HTMLElement>(".nav-arrow");
-		const list = root.querySelector<HTMLElement>(".testimonial-list");
-		const status = root.querySelector<HTMLElement>(".sr-only");
+		let isDown = false;
+		let startX = 0;
+		let scrollStart = 0;
+		let lastClientX = 0;
+		let lastMoveTime = 0;
+		let velocity = 0; // px per ms for flick inertia
+		let touchActive = false;
 
-		if (bodyBg && list) {
-			const cards = Array.from(
-				list.querySelectorAll<HTMLElement>(".testimonial-item"),
-			);
-			const total = cards.length;
-			const reduceMotion = window.matchMedia(
-				"(prefers-reduced-motion: reduce)",
-			).matches;
-			const dur = (s: number) => (reduceMotion ? 0.01 : s);
+		// direction: 1 = slide left (scrollLeft increases), -1 = slide right (scrollLeft decreases)
+		let direction = -1;
+		let scrollBoost = 0;
+		let lastScrollY = window.scrollY;
 
-			const cardRotations = cards.map((card) =>
-				Number(card.dataset.angle || 0),
-			);
-
-			let currentIndex = 0;
-			let isAnimating = false;
-
-			const setActiveIndex = (idx: number) => {
-				cards.forEach((card, i) =>
-					card.setAttribute(
-						"aria-hidden",
-						i === idx ? "false" : "true",
-					),
-				);
-				if (status)
-					status.textContent = `Testimonial ${idx + 1} of ${total}`;
-			};
-
-			const applyStack = (activeIdx: number) => {
-				cards.forEach((card, i) => {
-					const order = (i - activeIdx + total) % total;
-					card.style.zIndex = String(total - order);
-					gsap.set(card, {
-						xPercent: 0,
-						yPercent: 0,
-						x: 0,
-						y: 0,
-						rotation: i === activeIdx ? 0 : cardRotations[i],
-						opacity: 1,
-						scale: 1,
-						force3D: true,
-						transformOrigin: "center center",
-					});
-				});
-			};
-
-			const reorderZIndices = (activeIdx: number) => {
-				cards.forEach((card, i) => {
-					const order = (i - activeIdx + total) % total;
-					card.style.zIndex = String(total - order);
-					if (i !== activeIdx) {
-						gsap.to(card, {
-							rotation: cardRotations[i],
-							xPercent: 0,
-							yPercent: 0,
-							duration: dur(0.35),
-							ease: "power2.out",
-							overwrite: "auto",
-						});
-					}
-				});
-			};
-
-			const goToNextCard = () => {
-				if (isAnimating || total <= 1) return;
-				isAnimating = true;
-
-				const outgoingIndex = currentIndex;
-				const outgoingCard = cards[outgoingIndex];
-				const nextIndex = (outgoingIndex + 1) % total;
-				const incomingCard = cards[nextIndex];
-
-				setActiveIndex(nextIndex);
-
-				gsap.to(incomingCard, {
-					rotation: 0,
-					xPercent: 0,
-					yPercent: 0,
-					duration: dur(0.35),
-					ease: "power2.out",
-				});
-
-				const tiltOffset = outgoingIndex % 2 === 0 ? 9 : -9;
-				gsap.to(outgoingCard, {
-					yPercent: -140,
-					rotation: cardRotations[outgoingIndex] + tiltOffset,
-					duration: dur(0.38),
-					ease: "power2.inOut",
-					onComplete: () => {
-						currentIndex = nextIndex;
-						reorderZIndices(nextIndex);
-						outgoingCard.style.zIndex = "1";
-
-						gsap.to(outgoingCard, {
-							yPercent: 0,
-							rotation: cardRotations[outgoingIndex],
-							duration: dur(0.38),
-							ease: "power2.out",
-							onComplete: () => {
-								reorderZIndices(nextIndex);
-								isAnimating = false;
-							},
-						});
-					},
-				});
-			};
-
-			const goToPrevCard = () => {
-				if (isAnimating || total <= 1) return;
-				isAnimating = true;
-
-				const curIdx = currentIndex;
-				const prevIndex = (curIdx - 1 + total) % total;
-				const incomingCard = cards[prevIndex];
-				const currentCard = cards[curIdx];
-
-				setActiveIndex(prevIndex);
-
-				gsap.to(currentCard, {
-					rotation: cardRotations[curIdx],
-					xPercent: 0,
-					yPercent: 0,
-					duration: dur(0.35),
-					ease: "power2.out",
-				});
-
-				const tiltOffset = prevIndex % 2 === 0 ? 8 : -8;
-				gsap.to(incomingCard, {
-					yPercent: 120,
-					rotation: cardRotations[prevIndex] + tiltOffset,
-					duration: dur(0.38),
-					ease: "power2.inOut",
-					onComplete: () => {
-						currentIndex = prevIndex;
-						reorderZIndices(prevIndex);
-						incomingCard.style.zIndex = String(total + 10);
-
-						gsap.to(incomingCard, {
-							yPercent: 0,
-							rotation: 0,
-							duration: dur(0.38),
-							ease: "power2.out",
-							onComplete: () => {
-								reorderZIndices(prevIndex);
-								isAnimating = false;
-							},
-						});
-					},
-				});
-			};
-
-			applyStack(0);
-			setActiveIndex(0);
-
-			/* Cursor-following arrow scoped strictly to .testimonials-body-bg */
-			const isTouch =
-				window.matchMedia("(pointer: coarse)").matches ||
-				window.innerWidth < 992;
-
-			if (navArrow && !isTouch) {
-				gsap.set(navArrow, {
-					scale: 0,
-					opacity: 0,
-					rotation: 0,
-					xPercent: -50,
-					yPercent: -50,
-					transformOrigin: "center center",
-					force3D: true,
-				});
-
-				const setX = gsap.quickTo(navArrow, "x", {
-					duration: 0.14,
-					ease: "power2.out",
-				});
-				const setY = gsap.quickTo(navArrow, "y", {
-					duration: 0.14,
-					ease: "power2.out",
-				});
-				let currentDir = 0;
-
-				bodyBg.addEventListener("mouseenter", (e) => {
-					const rect = bodyBg.getBoundingClientRect();
-					const x = e.clientX - rect.left;
-					const y = e.clientY - rect.top;
-					currentDir = y < rect.height / 2 ? 0 : 180;
-					gsap.set(navArrow, { x, y, rotation: currentDir });
-					gsap.to(navArrow, {
-						scale: 1,
-						opacity: 1,
-						duration: 0.28,
-						ease: "back.out(2)",
-						overwrite: "auto",
-					});
-				});
-
-				bodyBg.addEventListener("mousemove", (e) => {
-					const rect = bodyBg.getBoundingClientRect();
-					const x = e.clientX - rect.left;
-					const y = e.clientY - rect.top;
-					setX(x);
-					setY(y);
-					const dir = y < rect.height / 2 ? 0 : 180;
-					if (dir !== currentDir) {
-						currentDir = dir;
-						gsap.to(navArrow, {
-							rotation: dir,
-							duration: 0.24,
-							ease: "power2.out",
-							overwrite: "auto",
-						});
-					}
-				});
-
-				bodyBg.addEventListener("mouseleave", () => {
-					gsap.to(navArrow, {
-						scale: 0,
-						opacity: 0,
-						duration: 0.2,
-						ease: "power2.in",
-						overwrite: "auto",
-					});
-				});
+		const wrapScroll = () => {
+			const half = stage.scrollWidth / 2;
+			if (half <= 0) return;
+			if (stage.scrollLeft >= half) {
+				stage.scrollLeft -= half;
+				scrollStart -= half;
+			} else if (stage.scrollLeft <= 0) {
+				stage.scrollLeft += half;
+				scrollStart += half;
 			}
+		};
 
-			/* Touch swipe + click */
-			let touchStartY = 0;
-			let touchStartX = 0;
-			let isSwipeAction = false;
+		// Start inside the track so sliding right or left wraps seamlessly immediately
+		requestAnimationFrame(() => {
+			const half = stage.scrollWidth / 2;
+			if (half > 0) stage.scrollLeft = half * 0.25;
+		});
 
-			bodyBg.addEventListener(
-				"touchstart",
-				(e) => {
-					if (e.touches.length === 1) {
-						touchStartY = e.touches[0].clientY;
-						touchStartX = e.touches[0].clientX;
-						isSwipeAction = false;
+		// Scroll up -> slide left (direction = 1); Scroll down -> slide right (direction = -1)
+		window.addEventListener(
+			"scroll",
+			() => {
+				const currentY = window.scrollY;
+				const dy = currentY - lastScrollY;
+				lastScrollY = currentY;
+				if (Math.abs(dy) < 1) return;
+
+				direction = dy > 0 ? -1 : 1;
+				scrollBoost = Math.min(scrollBoost + Math.abs(dy) * 1.3, 520);
+			},
+			{ passive: true },
+		);
+
+		stage.addEventListener("pointerdown", (e) => {
+			isDown = true;
+			velocity = 0;
+			startX = e.clientX;
+			lastClientX = e.clientX;
+			lastMoveTime = performance.now();
+			scrollStart = stage.scrollLeft;
+			stage.classList.add("is-dragging");
+			stage.setPointerCapture(e.pointerId);
+		});
+
+		stage.addEventListener("pointermove", (e) => {
+			if (!isDown) return;
+			const now = performance.now();
+			const dt = Math.max(now - lastMoveTime, 1);
+			const dx = e.clientX - lastClientX;
+			velocity = (-dx * 1.45) / dt;
+			lastClientX = e.clientX;
+			lastMoveTime = now;
+
+			const walk = (e.clientX - startX) * 1.45;
+			stage.scrollLeft = scrollStart - walk;
+			wrapScroll();
+		});
+
+		const endDrag = (e: PointerEvent) => {
+			if (!isDown) return;
+			isDown = false;
+			stage.classList.remove("is-dragging");
+			if (stage.hasPointerCapture(e.pointerId)) {
+				stage.releasePointerCapture(e.pointerId);
+			}
+			if (performance.now() - lastMoveTime > 80) {
+				velocity = 0;
+			}
+		};
+
+		stage.addEventListener("pointerup", endDrag);
+		stage.addEventListener("pointercancel", endDrag);
+		stage.addEventListener(
+			"touchstart",
+			() => {
+				touchActive = true;
+			},
+			{ passive: true },
+		);
+		stage.addEventListener(
+			"touchend",
+			() => {
+				touchActive = false;
+			},
+			{ passive: true },
+		);
+
+		if (!reduceMotion) {
+			let lastTime = performance.now();
+			const baseSpeed = 130; // px per second fast continuous slide
+
+			const tick = (now: number) => {
+				const dtMs = Math.min(now - lastTime, 50);
+				const dt = dtMs / 1000;
+				lastTime = now;
+
+				if (!isDown && !touchActive) {
+					if (Math.abs(velocity) > 0.04) {
+						stage.scrollLeft += velocity * dtMs;
+						velocity *= Math.pow(0.92, dtMs / 16);
+					} else {
+						velocity = 0;
+						const speed = baseSpeed + scrollBoost;
+						stage.scrollLeft += direction * speed * dt;
+						scrollBoost *= Math.pow(0.9, dtMs / 16);
+						if (scrollBoost < 0.5) scrollBoost = 0;
 					}
-				},
-				{ passive: true },
-			);
-
-			bodyBg.addEventListener(
-				"touchend",
-				(e) => {
-					if (e.changedTouches.length === 1) {
-						const dy = e.changedTouches[0].clientY - touchStartY;
-						const dx = e.changedTouches[0].clientX - touchStartX;
-						if (Math.abs(dx) >= Math.abs(dy) && Math.abs(dx) > 28) {
-							isSwipeAction = true;
-							if (dx < 0) goToNextCard();
-							else goToPrevCard();
-						} else if (
-							Math.abs(dy) > Math.abs(dx) &&
-							Math.abs(dy) > 36
-						) {
-							isSwipeAction = true;
-							if (dy < 0) goToNextCard();
-							else goToPrevCard();
-						}
-					}
-				},
-				{ passive: true },
-			);
-
-			bodyBg.addEventListener("click", (e) => {
-				const target = e.target as HTMLElement | null;
-				if (target?.closest("a, button") || isSwipeAction) return;
-				const rect = bodyBg.getBoundingClientRect();
-				const isTopHalf = e.clientY - rect.top < rect.height / 2;
-				if (isTopHalf) goToNextCard();
-				else goToPrevCard();
-			});
-
-			const prevBtn =
-				root.querySelector<HTMLButtonElement>("#reviews-prev");
-			const nextBtn =
-				root.querySelector<HTMLButtonElement>("#reviews-next");
-
-			prevBtn?.addEventListener("click", (e) => {
-				e.stopPropagation();
-				goToPrevCard();
-			});
-
-			nextBtn?.addEventListener("click", (e) => {
-				e.stopPropagation();
-				goToNextCard();
-			});
-
-			bodyBg.addEventListener("keydown", (e) => {
-				if (e.key === "ArrowUp" || e.key === "ArrowRight") {
-					e.preventDefault();
-					goToNextCard();
-				} else if (e.key === "ArrowDown" || e.key === "ArrowLeft") {
-					e.preventDefault();
-					goToPrevCard();
+					wrapScroll();
 				}
-			});
+
+				requestAnimationFrame(tick);
+			};
+
+			requestAnimationFrame(tick);
 		}
 	}
 </script>
 
 <style>
-	.sr-only {
-		position: absolute;
-		width: 1px;
-		height: 1px;
-		margin: -1px;
-		padding: 0;
+	.reviews-section {
+		width: 100%;
+		padding: clamp(48px, 6vw, 88px) 0;
 		overflow: hidden;
-		clip: rect(0, 0, 0, 0);
-		white-space: nowrap;
-		border: 0;
 	}
 
-	.section-testimonials {
-		--deck-accent: #eab65e;
-		--deck-ink: #1b2732;
-		width: 100%;
-		padding: clamp(44px, 5.5vw, 76px) 0;
-		font-family: "Dubai", "Urbanist", var(--font-sans);
-	}
-
-	.section-testimonials-wrapper {
+	.reviews-header {
 		max-width: 1680px;
-		margin: 0 auto;
+		margin: 0 auto clamp(28px, 3.5vw, 44px);
 		padding: 0 clamp(16px, 2.7vw, 48px);
-		display: flex;
-		flex-direction: column;
-		gap: clamp(24px, 3vw, 40px);
-	}
-
-	.projects-header {
-		width: 100%;
 		text-align: center;
 	}
 
-	.section-big-title {
-		font-family: var(--font-sans);
+	.reviews-title {
+		margin: 0;
+		font-size: clamp(34px, 5vw, 64px);
 		font-weight: 800;
-		font-size: clamp(38px, 5.5vw, 72px);
-		line-height: 0.98;
+		line-height: 1.02;
 		letter-spacing: -0.04em;
-		text-align: center;
 		color: var(--ink, #1b2732);
 	}
 
-	.section-testimonials-body {
+	.reviews-stage {
 		width: 100%;
-		height: clamp(420px, 62svh, 580px);
-	}
-
-	.testimonials-body-bg {
-		position: relative;
-		background-color: transparent;
-		border-radius: 32px;
-		width: 100%;
-		height: 100%;
-		display: flex;
-		align-items: center;
-		justify-content: center;
-		overflow: hidden;
-		cursor: none;
-	}
-
-	.testimonials-body-bg:focus-visible {
-		outline: 3px solid var(--ink, #1b2732);
-		outline-offset: 4px;
-		box-shadow: 0 0 0 7px var(--gold, #eab65e);
-	}
-
-	.testimonial-list-wrapper {
-		width: 100%;
-		height: 100%;
-		display: flex;
-		justify-content: center;
-		align-items: center;
-		padding: clamp(16px, 3vw, 40px);
-	}
-
-	.testimonial-list {
-		position: relative;
-		width: 100%;
-		height: 100%;
-		display: grid;
-		place-items: center;
-	}
-
-	.testimonial-item {
-		grid-area: 1 / 1;
-		width: 100%;
-		max-width: 780px;
-		position: relative;
-		will-change: transform;
-		backface-visibility: hidden;
-	}
-
-	.testimonial-card {
-		width: 100%;
-		background-color: #ffffff;
-		border: 2px solid var(--deck-ink);
-		border-radius: 22px;
-		padding: clamp(28px, 3.6vw, 48px);
-		display: flex;
-		flex-direction: column;
-		align-items: center;
-		gap: clamp(24px, 3.2vw, 42px);
+		overflow-x: auto;
+		scrollbar-width: none;
+		-ms-overflow-style: none;
+		cursor: grab;
+		touch-action: pan-y;
 		user-select: none;
+		padding: 8px 0 20px;
 	}
 
-	.testimonial-heading {
-		width: 100%;
-		text-align: center;
-		font-family: "Dubai", "Urbanist", var(--font-sans);
-		color: var(--deck-ink);
-		font-size: clamp(28px, 3.3vw, 46px);
-		font-weight: 800;
-		line-height: 1.02;
-		letter-spacing: -0.03em;
-	}
-
-	.testimonial-card-btm {
-		display: flex;
-		justify-content: center;
-		align-items: center;
-		width: 100%;
-		gap: clamp(22px, 3.2vw, 44px);
-	}
-
-	.testimonial-card-pfp {
-		display: flex;
-		flex-direction: column;
-		justify-content: center;
-		align-items: center;
-		gap: 12px;
-		flex-shrink: 0;
-		min-width: 160px;
-	}
-
-	.testimonial-img-wrap {
-		border-radius: 999px;
-		width: clamp(72px, 6.5vw, 96px);
-		height: clamp(72px, 6.5vw, 96px);
-		display: flex;
-		align-items: center;
-		justify-content: center;
-		color: #fffdf8;
-		font-size: clamp(22px, 1.8vw, 28px);
-		font-weight: 800;
-		letter-spacing: 0.02em;
-		flex-shrink: 0;
-	}
-
-	.testimonial-pfp-meta {
-		text-align: center;
-	}
-
-	.testimonial-pfp-name {
-		font-size: clamp(18px, 1.4vw, 22px);
-		font-weight: 800;
-		line-height: 1.1;
-		color: var(--deck-ink);
-	}
-
-	.testimonial-pfp-designation {
-		font-size: 13.5px;
-		font-weight: 600;
-		line-height: 1.25;
-		margin-top: 4px;
-		color: rgba(27, 39, 50, 0.68);
-	}
-
-	.testimonial-card-para {
-		width: 100%;
-		max-width: 34ch;
-		color: rgba(27, 39, 50, 0.88);
-		font-size: clamp(16px, 1.35vw, 20px);
-		font-weight: 500;
-		line-height: 1.42;
-	}
-
-	/* Progress ticks */
-	.side-bar {
-		position: absolute;
-		right: clamp(18px, 3.5vw, 44px);
-		top: 50%;
-		transform: translateY(-50%);
-		width: 40px;
-		display: flex;
-		flex-direction: column;
-		justify-content: center;
-		align-items: flex-end;
-		gap: 14px;
-		pointer-events: none;
-		z-index: 20;
-	}
-
-	.sidebar-tick {
-		height: 2.5px;
-		width: 14px;
-		opacity: 0.28;
-		background-color: var(--deck-ink);
-		border-radius: 2px;
-		transition:
-			width 0.35s ease,
-			opacity 0.35s ease;
-	}
-
-	.sidebar-tick.is-active {
-		width: 34px;
-		opacity: 1;
-	}
-
-	/* Cursor-following arrow (desktop only, scoped to .testimonials-body-bg) */
-	.nav-arrow {
-		position: absolute;
-		top: 0;
-		left: 0;
-		background-color: var(--deck-accent);
-		color: var(--deck-ink);
-		border-radius: 999px;
-		justify-content: center;
-		align-items: center;
-		width: 58px;
-		height: 58px;
-		display: flex;
-		pointer-events: none;
-		z-index: 999;
-		box-shadow: 0 10px 26px rgba(27, 39, 50, 0.28);
-	}
-
-	.mobile-nav-controls {
+	.reviews-stage::-webkit-scrollbar {
 		display: none;
 	}
 
-	@media (max-width: 991px) {
-		.testimonials-body-bg {
-			cursor: pointer;
-			border-radius: 24px;
-			touch-action: pan-y;
-		}
-
-		.testimonial-list-wrapper {
-			padding-bottom: 74px;
-		}
-
-		.testimonial-card-btm {
-			flex-direction: column;
-			align-items: flex-start;
-			gap: 18px;
-		}
-
-		.testimonial-card-pfp {
-			flex-direction: row;
-			justify-content: flex-start;
-			min-width: 0;
-		}
-
-		.testimonial-pfp-meta {
-			text-align: left;
-		}
-
-		.testimonial-card-para {
-			max-width: none;
-		}
-
-		.mobile-nav-controls {
-			display: flex;
-			align-items: center;
-			justify-content: center;
-			gap: 14px;
-			position: absolute;
-			bottom: 14px;
-			left: 50%;
-			transform: translateX(-50%);
-			z-index: 25;
-		}
-
-		.mobile-nav-btn {
-			width: 44px;
-			height: 44px;
-			border-radius: 999px;
-			border: 2px solid var(--deck-ink);
-			background-color: #ffffff;
-			color: var(--deck-ink);
-			display: inline-flex;
-			align-items: center;
-			justify-content: center;
-			cursor: pointer;
-		}
-
-		.nav-arrow {
-			display: none;
-		}
+	.reviews-stage.is-dragging {
+		cursor: grabbing;
 	}
 
-	@media (max-width: 767px) {
-		.projects-header {
-			grid-template-columns: 1fr;
-			justify-items: center;
-			gap: 10px;
-		}
-
-		.section-testimonials-body {
-			height: 540px;
-		}
-
-		.testimonial-card {
-			padding: 24px;
-			gap: 20px;
-		}
+	.reviews-track {
+		display: flex;
+		align-items: stretch;
+		gap: clamp(16px, 1.8vw, 22px);
+		width: max-content;
+		padding: 0 16px;
 	}
 
-	@media (prefers-reduced-motion: reduce) {
-		*,
-		*::before,
-		*::after {
-			animation-duration: 0.01ms !important;
-			animation-iteration-count: 1 !important;
-			transition-duration: 0.01ms !important;
-		}
+	.review-card {
+		display: flex;
+		flex-direction: column;
+		justify-content: space-between;
+		width: clamp(300px, 29vw, 400px);
+		min-height: clamp(230px, 22vw, 275px);
+		flex-shrink: 0;
+		padding: clamp(24px, 2.5vw, 32px);
+		border-radius: 0;
+		background: #fffdf8;
+		border: 1px solid rgba(27, 39, 50, 0.12);
+		box-shadow: 0 6px 20px -12px rgba(27, 39, 50, 0.14);
+	}
+
+	.review-quote {
+		margin: 0 0 28px;
+		font-size: clamp(16px, 1.35vw, 18.5px);
+		font-weight: 400;
+		line-height: 1.5;
+		letter-spacing: -0.01em;
+		color: rgba(27, 39, 50, 0.86);
+	}
+
+	.review-author {
+		display: flex;
+		align-items: center;
+		gap: 12px;
+	}
+
+	.review-avatar {
+		width: 40px;
+		height: 40px;
+		border-radius: 999px;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		flex-shrink: 0;
+		color: #fffdf8;
+		font-size: 13.5px;
+		font-weight: 700;
+		letter-spacing: 0.02em;
+	}
+
+	.review-meta {
+		min-width: 0;
+	}
+
+	.review-name {
+		font-size: 15px;
+		font-weight: 700;
+		line-height: 1.25;
+		color: var(--ink, #1b2732);
+	}
+
+	.review-role {
+		margin-top: 2px;
+		font-size: 13px;
+		font-weight: 500;
+		line-height: 1.3;
+		color: rgba(27, 39, 50, 0.56);
+		white-space: nowrap;
+		overflow: hidden;
+		text-overflow: ellipsis;
 	}
 </style>

@@ -1,0 +1,171 @@
+---
+import { siWhatsapp } from "simple-icons";
+
+interface Props {
+	href?: string;
+	label?: string;
+}
+
+const {
+	href = "https://wa.me/971500000000",
+	label = "Book Now",
+} = Astro.props;
+---
+
+<div class="wa-float" id="wa-float">
+	<a
+		href={href}
+		target="_blank"
+		rel="noopener noreferrer"
+		class="wa-float__link"
+		aria-label="Chat on WhatsApp to Book Now"
+	>
+		<span class="wa-float__prompt" id="wa-prompt" aria-hidden="true">
+			{label}
+		</span>
+
+		<span class="wa-float__btn">
+			<span class="wa-float__halo" aria-hidden="true"></span>
+			<svg
+				class="wa-float__icon"
+				viewBox="0 0 24 24"
+				fill="currentColor"
+				aria-hidden="true"
+			>
+				<path d={siWhatsapp.path} />
+			</svg>
+		</span>
+	</a>
+</div>
+
+<script>
+	const promptEl = document.getElementById("wa-prompt");
+	if (promptEl) {
+		const showPrompt = () => {
+			promptEl.classList.add("is-visible");
+			window.setTimeout(() => {
+				promptEl.classList.remove("is-visible");
+			}, 5000);
+		};
+
+		// First "Book Now" prompt after 10 seconds, then every 15 seconds
+		window.setTimeout(() => {
+			showPrompt();
+			window.setInterval(showPrompt, 15000);
+		}, 10000);
+	}
+</script>
+
+<style>
+	.wa-float {
+		position: fixed;
+		right: clamp(18px, 2.5vw, 28px);
+		bottom: clamp(18px, 2.5vw, 28px);
+		z-index: 90;
+	}
+
+	.wa-float__link {
+		display: inline-flex;
+		align-items: center;
+		gap: 12px;
+		text-decoration: none;
+		-webkit-tap-highlight-color: transparent;
+	}
+
+	.wa-float__prompt {
+		padding: 10px 18px;
+		border-radius: 999px;
+		background: #fffdf8;
+		color: var(--ink, #1b2732);
+		border: 1px solid rgba(27, 39, 50, 0.12);
+		font-size: 14.5px;
+		font-weight: 700;
+		letter-spacing: -0.015em;
+		white-space: nowrap;
+		box-shadow: 0 10px 26px -6px rgba(14, 18, 24, 0.24);
+		opacity: 0;
+		transform: translateX(10px) scale(0.95);
+		pointer-events: none;
+		transition:
+			opacity 360ms cubic-bezier(0.22, 1, 0.36, 1),
+			transform 360ms cubic-bezier(0.22, 1, 0.36, 1);
+	}
+
+	.wa-float__prompt.is-visible {
+		opacity: 1;
+		transform: translateX(0) scale(1);
+	}
+
+	.wa-float__btn {
+		position: relative;
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		width: 68px;
+		height: 68px;
+		border-radius: 999px;
+		background: #25d366;
+		color: #ffffff;
+		box-shadow: 0 12px 28px -8px rgba(37, 211, 102, 0.55);
+	}
+
+	.wa-float__halo {
+		position: absolute;
+		inset: -13px;
+		border-radius: 999px;
+		background: rgba(37, 211, 102, 0.34);
+		z-index: -1;
+		animation: wa-halo-pulse 2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+		pointer-events: none;
+	}
+
+	.wa-float__icon {
+		width: 35px;
+		height: 35px;
+		display: block;
+	}
+
+	@keyframes wa-halo-pulse {
+		0% {
+			transform: scale(0.82);
+			opacity: 0.75;
+		}
+		70%,
+		100% {
+			transform: scale(1.24);
+			opacity: 0;
+		}
+	}
+
+	@media (max-width: 540px) {
+		.wa-float__btn {
+			width: 60px;
+			height: 60px;
+		}
+
+		.wa-float__halo {
+			inset: -11px;
+		}
+
+		.wa-float__icon {
+			width: 31px;
+			height: 31px;
+		}
+
+		.wa-float__prompt {
+			padding: 8px 14px;
+			font-size: 13.5px;
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.wa-float__halo {
+			animation: none;
+		}
+
+		.wa-float__prompt,
+		.wa-float__btn {
+			transition: none;
+		}
+	}
+</style>

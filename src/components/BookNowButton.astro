@@ -1,0 +1,122 @@
+---
+import { ArrowUpRight } from "@lucide/astro";
+
+interface Props {
+	href?: string;
+	label?: string;
+	asSpan?: boolean;
+	class?: string;
+}
+
+const {
+	href = "#contact",
+	label = "Book Now",
+	asSpan = false,
+	class: className = "",
+} = Astro.props;
+
+const Tag = asSpan ? "span" : "a";
+const linkProps = asSpan ? {} : { href, "aria-label": label };
+---
+
+<Tag class={`circle-arrow-btn ${className}`.trim()} {...linkProps}>
+	<span class="circle-arrow-btn__inner" aria-hidden="true">
+		<ArrowUpRight
+			size={26}
+			stroke-width={2}
+			class="circle-arrow-btn__icon circle-arrow-btn__icon--out"
+		/>
+		<ArrowUpRight
+			size={26}
+			stroke-width={2}
+			class="circle-arrow-btn__icon circle-arrow-btn__icon--in"
+		/>
+	</span>
+</Tag>
+
+<style>
+	.circle-arrow-btn {
+		position: relative;
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		width: clamp(52px, 4.6vw, 64px);
+		height: clamp(52px, 4.6vw, 64px);
+		border-radius: 999px;
+		border: 2px solid rgba(255, 253, 248, 0.92);
+		background: rgba(14, 18, 24, 0.22);
+		backdrop-filter: blur(8px);
+		-webkit-backdrop-filter: blur(8px);
+		color: #fffdf8;
+		text-decoration: none;
+		cursor: pointer;
+		flex-shrink: 0;
+		overflow: hidden;
+		transition:
+			background-color 320ms cubic-bezier(0.22, 1, 0.36, 1),
+			border-color 320ms cubic-bezier(0.22, 1, 0.36, 1),
+			color 320ms cubic-bezier(0.22, 1, 0.36, 1),
+			transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+	}
+
+	.circle-arrow-btn__inner {
+		position: relative;
+		display: grid;
+		place-items: center;
+		width: clamp(24px, 2.1vw, 28px);
+		height: clamp(24px, 2.1vw, 28px);
+		overflow: hidden;
+	}
+
+	.circle-arrow-btn__icon {
+		grid-area: 1 / 1;
+		width: 100%;
+		height: 100%;
+		display: block;
+		transition: transform 380ms cubic-bezier(0.22, 1, 0.36, 1);
+	}
+
+	.circle-arrow-btn__icon--in {
+		transform: translate(-120%, 120%);
+	}
+
+	.circle-arrow-btn:hover,
+	a:hover .circle-arrow-btn,
+	a:focus-visible .circle-arrow-btn {
+		background: #fffdf8;
+		border-color: #fffdf8;
+		color: var(--ink, #1b2732);
+		transform: scale(1.06);
+	}
+
+	.circle-arrow-btn:hover .circle-arrow-btn__icon--out,
+	a:hover .circle-arrow-btn .circle-arrow-btn__icon--out,
+	a:focus-visible .circle-arrow-btn .circle-arrow-btn__icon--out {
+		transform: translate(120%, -120%);
+	}
+
+	.circle-arrow-btn:hover .circle-arrow-btn__icon--in,
+	a:hover .circle-arrow-btn .circle-arrow-btn__icon--in,
+	a:focus-visible .circle-arrow-btn .circle-arrow-btn__icon--in {
+		transform: translate(0, 0);
+	}
+
+	@media (max-width: 480px) {
+		.circle-arrow-btn {
+			width: 48px;
+			height: 48px;
+		}
+
+		.circle-arrow-btn__inner {
+			width: 22px;
+			height: 22px;
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.circle-arrow-btn,
+		.circle-arrow-btn__icon {
+			transition: none;
+		}
+	}
+</style>
