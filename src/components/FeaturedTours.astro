@@ -1,0 +1,395 @@
+---
+import { ArrowRight } from '@lucide/astro';
+
+interface TourCard {
+	num: string;
+	title: string;
+	price: string;
+	description: string;
+	image: string;
+	alt: string;
+	ctaText: string;
+	href: string;
+	bg: string;
+}
+
+const tours: TourCard[] = [
+	{
+		num: '01',
+		title: 'Desert Safari',
+		price: 'AED 120 / person',
+		description:
+			'Thrilling 4x4 dune bashing across golden red sands with sandboarding, camel stops, and door-to-door hotel pickup.',
+		image: '/images/MorningDesertSafari/56d78fbc-9251-4d08-b323-78067e57f2b8.jpg',
+		alt: 'Morning Desert Safari 4x4 SUV across golden Dubai dunes',
+		ctaText: 'Book Desert Safari',
+		href: '#contact',
+		bg: '#2956A3',
+	},
+	{
+		num: '02',
+		title: 'Premium Desert Safari',
+		price: 'AED 150 / person',
+		description:
+			'Sunset dune drive followed by a luxury Arabian desert camp, VIP majlis seating, live BBQ dinner, and stargazing.',
+		image: '/images/PremiumDesert Safari/WhatsApp Image 2026-11-27 at 1.55.05 AM.jpeg',
+		alt: 'Premium Desert Safari luxury camp and sunset experience in Dubai',
+		ctaText: 'Book Premium Safari',
+		href: '#contact',
+		bg: '#0F7B6C',
+	},
+	{
+		num: '03',
+		title: 'Buggy Rides',
+		price: 'AED 799 / buggy',
+		description:
+			'Self-drive Polaris RZR 1000cc dune buggies through open desert trails with certified guides and full safety gear.',
+		image: '/images/buggyrides/PolarisRZR/75b28318-8637-475d-940a-8f5f5af1d017.jpg',
+		alt: 'Polaris RZR 1000cc Dune Buggy in Dubai desert',
+		ctaText: 'Book Buggy Ride',
+		href: '#contact',
+		bg: '#7A2E8E',
+	},
+	{
+		num: '04',
+		title: 'Quad Biking',
+		price: 'AED 700 / rider',
+		description:
+			'High-adrenaline Yamaha Raptor 700R quad biking across steep desert ridges, tailored for beginners and pro riders.',
+		image: '/images/quadbiking/Raptor 700 R/WhatsApp Image 2026-11-26 at 3.04.20 AM.jpeg',
+		alt: 'Yamaha Raptor 700R Quad Bike on Dubai sand dunes',
+		ctaText: 'Book Quad Bike',
+		href: '#contact',
+		bg: '#9E4726',
+	},
+];
+---
+
+<section class="services" aria-labelledby="featured-tours-heading">
+	<div class="services__container">
+		<div class="sv-head">
+			<h2 id="featured-tours-heading" class="services__title">
+				Our <span class="accent">Adventures</span>
+			</h2>
+			<p class="services__subtitle">
+				Desert safari, luxury camps, dune buggies and quad biking for every journey.
+			</p>
+		</div>
+
+		<div class="services__grid">
+			{
+				tours.map((tour) => (
+					<article class="sv-card" style={`--card-bg: ${tour.bg};`}>
+						<div class="sv-card__media">
+							<img
+								src={encodeURI(tour.image)}
+								alt={tour.alt}
+								width="515"
+								height="320"
+								loading="lazy"
+								decoding="async"
+							/>
+							<div class="sv-card__fallback" aria-hidden="true">
+								<span class="stripe-a" />
+								<span class="stripe-b" />
+								<span class="num">{tour.num}</span>
+							</div>
+						</div>
+
+						<div class="sv-card__head-row">
+							<h3 class="sv-card__title">{tour.title}</h3>
+							<span class="sv-card__price">{tour.price}</span>
+						</div>
+
+						<p class="sv-card__text">{tour.description}</p>
+
+						<a href={tour.href} class="btn">
+							<span class="btn__inner">
+								<span>{tour.ctaText}</span>
+								<ArrowRight size={20} stroke-width={2.2} class="btn__arrow" aria-hidden="true" />
+							</span>
+						</a>
+					</article>
+				))
+			}
+		</div>
+	</div>
+</section>
+
+<script>
+	document.querySelectorAll<HTMLImageElement>('.sv-card__media img').forEach((img) => {
+		const fail = () => img.parentElement?.classList.add('is-fallback');
+		img.addEventListener('error', fail);
+		if (img.complete && img.naturalWidth === 0) fail();
+	});
+</script>
+
+<style>
+	.services {
+		--sv-border: #0b2d55;
+		width: 100%;
+		padding: 32px 0 80px;
+	}
+
+	.services__container {
+		width: 100%;
+		max-width: 1680px;
+		margin: 0 auto;
+		padding: 0 clamp(16px, 2.7vw, 48px);
+	}
+
+	/* ---------- Heading ---------- */
+	.sv-head {
+		text-align: center;
+	}
+
+	.services__title {
+		margin: 0 0 14px;
+		font-size: clamp(38px, 5.5vw, 72px);
+		font-weight: 800;
+		line-height: 0.98;
+		letter-spacing: -0.04em;
+		color: var(--ink, #1b2732);
+	}
+
+	.services__title .accent {
+		display: inline-block;
+		color: inherit;
+	}
+
+	.services__subtitle {
+		max-width: 780px;
+		margin: 0 auto 44px;
+		font-size: clamp(18px, 1.8vw, 24px);
+		font-weight: 600;
+		line-height: 1.28;
+		letter-spacing: -0.02em;
+		color: rgba(27, 39, 50, 0.82);
+	}
+
+	@media (min-width: 640px) {
+		.services__subtitle {
+			margin-bottom: 52px;
+		}
+	}
+
+	/* ---------- 2x2 Cards Grid ---------- */
+	.services__grid {
+		display: grid;
+		grid-template-columns: 1fr;
+		gap: 28px;
+		width: 100%;
+	}
+
+	@media (min-width: 900px) {
+		.services__grid {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			gap: clamp(24px, 2.5vw, 36px);
+		}
+	}
+
+	.sv-card {
+		display: flex;
+		flex-direction: column;
+		width: 100%;
+		padding: 18px;
+		border: 3px solid var(--sv-border);
+		border-radius: 26px;
+		background: var(--card-bg);
+		color: #fff;
+		box-shadow: 0 24px 60px -30px rgba(6, 29, 59, 0.55);
+		transition:
+			transform 500ms ease-out,
+			box-shadow 500ms ease-out;
+	}
+
+	.sv-card:hover {
+		transform: translateY(-8px);
+		box-shadow: 0 36px 70px -30px rgba(6, 29, 59, 0.7);
+	}
+
+	.sv-card__media {
+		position: relative;
+		width: 100%;
+		aspect-ratio: 16 / 11;
+		overflow: hidden;
+		border-radius: 18px;
+		background: linear-gradient(135deg, #f5faff, #d9eeff, #60b5f5);
+	}
+
+	.sv-card__media img {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		transition: transform 700ms ease-out;
+	}
+
+	.sv-card:hover .sv-card__media img {
+		transform: scale(1.05);
+	}
+
+	/* Fallback shown if the image fails to load */
+	.sv-card__fallback {
+		position: absolute;
+		inset: 0;
+		display: none;
+	}
+
+	.sv-card__media.is-fallback img {
+		display: none;
+	}
+
+	.sv-card__media.is-fallback .sv-card__fallback {
+		display: block;
+	}
+
+	.sv-card__fallback .stripe-a {
+		position: absolute;
+		right: -6%;
+		top: -20%;
+		width: 48%;
+		height: 140%;
+		background: var(--card-bg);
+		opacity: 0.8;
+		transform: skewX(-12deg);
+	}
+
+	.sv-card__fallback .stripe-b {
+		position: absolute;
+		right: 10%;
+		top: 0;
+		width: 8%;
+		height: 100%;
+		background: rgba(11, 45, 85, 0.9);
+		transform: skewX(-12deg);
+	}
+
+	.sv-card__fallback .num {
+		position: absolute;
+		left: 24px;
+		bottom: 18px;
+		z-index: 1;
+		font-size: clamp(54px, 8vw, 96px);
+		font-weight: 800;
+		line-height: 1;
+		letter-spacing: -0.05em;
+		color: #061d3b;
+	}
+
+	.sv-card__head-row {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 12px;
+		flex-wrap: wrap;
+		margin: 22px 0 12px;
+	}
+
+	.sv-card__title {
+		margin: 0;
+		font-size: clamp(26px, 2.5vw, 34px);
+		font-weight: 700;
+		line-height: 1.05;
+		letter-spacing: -0.035em;
+		color: #fff;
+	}
+
+	.sv-card__price {
+		display: inline-flex;
+		align-items: center;
+		padding: 6px 16px;
+		border-radius: 999px;
+		background: #fffdf8;
+		color: var(--card-bg);
+		font-size: clamp(18px, 1.5vw, 22px);
+		font-weight: 800;
+		letter-spacing: -0.02em;
+		white-space: nowrap;
+		box-shadow: 0 4px 12px rgba(6, 29, 59, 0.18);
+	}
+
+	.sv-card__text {
+		margin: 0 0 24px;
+		font-size: clamp(15.5px, 1.2vw, 18px);
+		font-weight: 500;
+		line-height: 1.42;
+		letter-spacing: -0.01em;
+		color: rgba(255, 255, 255, 0.9);
+	}
+
+	/* Desktop: fixed-height cards, image fills remaining space */
+	@media (min-width: 900px) {
+		.sv-card {
+			height: 620px;
+			padding: 22px;
+		}
+
+		.sv-card__media {
+			aspect-ratio: auto;
+			min-height: 0;
+			flex: 1;
+		}
+
+		.sv-card__head-row {
+			margin-top: 24px;
+		}
+
+		.sv-card__text {
+			margin-bottom: 26px;
+		}
+	}
+
+	/* ---------- Button ---------- */
+	.btn {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		width: 100%;
+		margin-top: auto;
+		padding: 16px 28px;
+		border: 2px solid #fff;
+		border-radius: 999px;
+		background: transparent;
+		color: #fff;
+		font: inherit;
+		font-size: 17.5px;
+		font-weight: 700;
+		text-decoration: none;
+		cursor: pointer;
+		transition:
+			background-color 400ms cubic-bezier(0.22, 1, 0.36, 1),
+			color 400ms cubic-bezier(0.22, 1, 0.36, 1);
+	}
+
+	.btn:hover,
+	.btn:focus-visible {
+		background: #fff;
+		color: var(--card-bg);
+	}
+
+	.btn__inner {
+		display: inline-flex;
+		align-items: center;
+		gap: 10px;
+	}
+
+	.btn__arrow {
+		flex-shrink: 0;
+		transition: transform 300ms ease;
+	}
+
+	.btn:hover .btn__arrow {
+		transform: translateX(6px);
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.sv-card,
+		.sv-card__media img,
+		.btn,
+		.btn__arrow {
+			transition: none;
+		}
+	}
+</style>

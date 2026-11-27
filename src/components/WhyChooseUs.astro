@@ -1,0 +1,231 @@
+---
+interface ColumnData {
+	statFirst: boolean;
+	statValue: string;
+	statLabel: string;
+	image: string;
+	alt: string;
+}
+
+const columns: ColumnData[] = [
+	{
+		statFirst: false,
+		statValue: "10+",
+		statLabel: "Years in Dubai Dunes",
+		image: "/images/Camelride/WhatsApp Image 2026-11-27 at 1.57.47 AM.jpeg",
+		alt: "Guided desert camel ride and 4x4 safari experience in Dubai",
+	},
+	{
+		statFirst: true,
+		statValue: "15,000+",
+		statLabel: "Happy Riders",
+		image: "/images/tours/premium-desert-safari.webp",
+		alt: "Luxury Arabian desert safari camp at golden hour sunset in Dubai",
+	},
+	{
+		statFirst: false,
+		statValue: "100%",
+		statLabel: "Licensed & Insured",
+		image: "/images/buggyrides/PolarisRZR/b23645df-d586-47ef-8710-85760bb18ba7.jpg",
+		alt: "Polaris RZR dune buggy parked on Dubai desert ridge",
+	},
+	{
+		statFirst: true,
+		statValue: "4.9 ★",
+		statLabel: "Guest Rating",
+		image: "/images/quadbiking/CAN-AM Maverick R/WhatsApp Image 2026-11-26 at 3.00.25 AM.jpeg",
+		alt: "Can-Am Maverick off-road desert adventure in Dubai",
+	},
+];
+---
+
+<section id="about" class="why-section" aria-labelledby="why-choose-heading">
+	<div class="why-head">
+		<h2 id="why-choose-heading">Why Choose Us</h2>
+	</div>
+
+	<div class="bento-frame">
+		<div class="bento-inner">
+			<div class="bento-grid">
+				{columns.map((col) => (
+					<div
+						class:list={[
+							"bento-col",
+							{ "is-stat-first": col.statFirst },
+						]}
+					>
+						<div class="bento-photo">
+							<img
+								src={encodeURI(col.image)}
+								alt={col.alt}
+								width="420"
+								height="460"
+								loading="lazy"
+								decoding="async"
+							/>
+						</div>
+
+						<div class="bento-stat">
+							<span class="stat-value">{col.statValue}</span>
+							<span class="stat-label">{col.statLabel}</span>
+						</div>
+					</div>
+				))}
+			</div>
+		</div>
+	</div>
+</section>
+
+<style>
+	.why-section {
+		width: 100%;
+		padding: clamp(16px, 2.5vw, 32px) 0 clamp(48px, 6vw, 80px);
+		font-family: "Dubai", "Urbanist", var(--font-sans);
+	}
+
+	.why-head {
+		text-align: center;
+		max-width: 680px;
+		margin: 0 auto clamp(28px, 3.2vw, 44px);
+		padding: 0 clamp(16px, 2.7vw, 48px);
+	}
+
+	.why-head h2 {
+		font-family: "Dubai", "Urbanist", var(--font-sans);
+		font-size: clamp(36px, 5vw, 64px);
+		font-weight: 800;
+		line-height: 1.02;
+		letter-spacing: -0.04em;
+		color: var(--ink, #1b2732);
+	}
+
+	.bento-frame {
+		width: 100%;
+		background-color: #161618;
+		border-radius: 0;
+		padding: clamp(24px, 3vw, 44px) 0;
+	}
+
+	.bento-inner {
+		max-width: 1680px;
+		margin: 0 auto;
+		padding: 0 clamp(16px, 2.7vw, 48px);
+	}
+
+	.bento-grid {
+		display: grid;
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+		gap: clamp(14px, 1.6vw, 22px);
+	}
+
+	.bento-col {
+		display: flex;
+		flex-direction: column;
+		gap: clamp(14px, 1.6vw, 22px);
+		height: clamp(440px, 36vw, 540px);
+	}
+
+	.bento-col.is-stat-first {
+		flex-direction: column-reverse;
+	}
+
+	.bento-photo {
+		position: relative;
+		flex: 2.15;
+		min-height: 0;
+		border-radius: 0;
+		overflow: hidden;
+		background-color: #242427;
+	}
+
+	.bento-photo img {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		object-position: center;
+		display: block;
+		transition: transform 500ms cubic-bezier(0.22, 1, 0.36, 1);
+	}
+
+	.bento-photo:hover img {
+		transform: scale(1.04);
+	}
+
+	.bento-stat {
+		flex: 1;
+		min-height: 0;
+		border-radius: 0;
+		background-color: #232326;
+		border: 1px solid rgba(255, 255, 255, 0.08);
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		justify-content: center;
+		text-align: center;
+		padding: 16px 12px;
+		gap: 6px;
+	}
+
+	.stat-value {
+		font-family: "Dubai", "Urbanist", var(--font-sans);
+		font-size: clamp(28px, 2.6vw, 40px);
+		font-weight: 800;
+		line-height: 1.05;
+		letter-spacing: -0.03em;
+		color: #ffffff;
+	}
+
+	.stat-label {
+		font-family: "Dubai", "Urbanist", var(--font-sans);
+		font-size: clamp(14px, 1.15vw, 17px);
+		font-weight: 500;
+		line-height: 1.25;
+		letter-spacing: -0.01em;
+		color: rgba(255, 255, 255, 0.78);
+	}
+
+	@media (max-width: 1024px) {
+		.bento-grid {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+
+		.bento-col {
+			height: 440px;
+		}
+	}
+
+	@media (max-width: 560px) {
+		.bento-frame {
+			padding: 18px 0;
+		}
+
+		.bento-grid {
+			grid-template-columns: 1fr;
+			gap: 16px;
+		}
+
+		.bento-col {
+			height: auto;
+		}
+
+		.bento-col.is-stat-first {
+			flex-direction: column;
+		}
+
+		.bento-photo {
+			flex: none;
+			aspect-ratio: 4 / 3;
+		}
+
+		.bento-stat {
+			flex: none;
+			padding: 22px 16px;
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.bento-photo img {
+			transition: none;
+		}
+	}
+</style>
