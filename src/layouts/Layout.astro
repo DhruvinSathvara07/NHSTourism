@@ -21,14 +21,9 @@ const {
 		<meta name="description" content={description} />
 		<title>{title}</title>
 
-		<!-- Inter, Urbanist & Dubai Font Families -->
-		<link rel="preconnect" href="https://fonts.googleapis.com" />
-		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-		<link
-			rel="stylesheet"
-			href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Urbanist:wght@500;600;700;800&display=swap"
-		/>
-		<link rel="stylesheet" href="https://fonts.cdnfonts.com/css/dubai" />
+		<!-- Preconnect Cloudinary video CDN & preload hero poster for instant mobile LCP -->
+		<link rel="preconnect" href="https://res.cloudinary.com" crossorigin />
+		<link rel="preload" as="image" href="/images/hero-poster.webp" fetchpriority="high" />
 	</head>
 	<body>
 		<slot />
@@ -36,6 +31,92 @@ const {
 </html>
 
 <style is:global>
+	/* Self-hosted Inter, Urbanist & Dubai fonts (zero render-blocking external CSS) */
+	@font-face {
+		font-family: 'Inter';
+		font-style: normal;
+		font-weight: 400;
+		font-display: swap;
+		src: url('/fonts/inter-400.woff2') format('woff2');
+	}
+	@font-face {
+		font-family: 'Inter';
+		font-style: normal;
+		font-weight: 500;
+		font-display: swap;
+		src: url('/fonts/inter-500.woff2') format('woff2');
+	}
+	@font-face {
+		font-family: 'Inter';
+		font-style: normal;
+		font-weight: 600;
+		font-display: swap;
+		src: url('/fonts/inter-600.woff2') format('woff2');
+	}
+	@font-face {
+		font-family: 'Inter';
+		font-style: normal;
+		font-weight: 700;
+		font-display: swap;
+		src: url('/fonts/inter-700.woff2') format('woff2');
+	}
+	@font-face {
+		font-family: 'Inter';
+		font-style: normal;
+		font-weight: 800;
+		font-display: swap;
+		src: url('/fonts/inter-800.woff2') format('woff2');
+	}
+	@font-face {
+		font-family: 'Urbanist';
+		font-style: normal;
+		font-weight: 500;
+		font-display: swap;
+		src: url('/fonts/urbanist-500.woff2') format('woff2');
+	}
+	@font-face {
+		font-family: 'Urbanist';
+		font-style: normal;
+		font-weight: 600;
+		font-display: swap;
+		src: url('/fonts/urbanist-600.woff2') format('woff2');
+	}
+	@font-face {
+		font-family: 'Urbanist';
+		font-style: normal;
+		font-weight: 700;
+		font-display: swap;
+		src: url('/fonts/urbanist-700.woff2') format('woff2');
+	}
+	@font-face {
+		font-family: 'Urbanist';
+		font-style: normal;
+		font-weight: 800;
+		font-display: swap;
+		src: url('/fonts/urbanist-800.woff2') format('woff2');
+	}
+	@font-face {
+		font-family: 'Dubai';
+		font-style: normal;
+		font-weight: 400;
+		font-display: swap;
+		src: url('/fonts/dubai-400.woff') format('woff');
+	}
+	@font-face {
+		font-family: 'Dubai';
+		font-style: normal;
+		font-weight: 500;
+		font-display: swap;
+		src: url('/fonts/dubai-500.woff') format('woff');
+	}
+	@font-face {
+		font-family: 'Dubai';
+		font-style: normal;
+		font-weight: 700;
+		font-display: swap;
+		src: url('/fonts/dubai-700.woff') format('woff');
+	}
+
 	:root {
 		--bg: #f6f1e7;
 		--surface: rgba(246, 241, 231, 0.9);

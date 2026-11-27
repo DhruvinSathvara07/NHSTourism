@@ -14,7 +14,7 @@ const {
 	subtitle = "We've selected the best Dubai tour for you.",
 	ctaText = 'Book Your Best Tour',
 	ctaHref = '#contact',
-	videoSrc = '/video/video.mp4',
+	videoSrc = 'https://res.cloudinary.com/dpqdendsm/video/upload/v1795784154/video_fgf1us.mp4',
 } = Astro.props;
 ---
 
@@ -27,7 +27,8 @@ const {
 			muted
 			loop
 			playsinline
-			preload="metadata"
+			preload="auto"
+			poster="/images/hero-poster.webp"
 			aria-hidden="true"
 		>
 			<source src={videoSrc} type="video/mp4" />
