@@ -5,15 +5,17 @@ import Reviews from "../../components/Reviews.astro";
 import Footer from "../../components/Footer.astro";
 import { toursData, type TourItem } from "../../data/tours";
 import { allCountries } from "country-telephone-data";
+import { cloudinaryVideoPoster, optimizeCloudinaryVideo } from "../../utils/media";
 import {
 	Check,
 	ChevronDown,
+	ChevronLeft,
+	ChevronRight,
 	Clock,
 	Compass,
+	Flame,
 	Globe,
-	MapPin,
 	Search,
-	ShieldCheck,
 	Tag,
 	Users,
 	UserCheck,
@@ -34,8 +36,38 @@ interface Props {
 
 const { tour } = Astro.props;
 const otherTours = toursData.filter((t) => t.slug !== tour.slug);
-const videoUrl =
-	"https://res.cloudinary.com/dpqdendsm/video/upload/v1795784154/video_fgf1us.mp4";
+const tourVideos = tour.videos?.length
+	? tour.videos
+	: ["https://res.cloudinary.com/dpqdendsm/video/upload/v1795784154/video_fgf1us.mp4"];
+
+type MediaSlide =
+	| { kind: "image"; src: string; alt: string; imgIdx: number }
+	| { kind: "video"; src: string; poster: string };
+
+// Interleave: start with 2 car/tour images, then 1 video every 2 images
+const mediaSlides: MediaSlide[] = [];
+let vCursor = 0;
+tour.images.forEach((img, idx) => {
+	mediaSlides.push({ kind: "image", src: img.src, alt: img.alt, imgIdx: idx });
+	if ((idx + 1) % 2 === 0 && vCursor < tourVideos.length) {
+		const vUrl = tourVideos[vCursor++];
+		mediaSlides.push({
+			kind: "video",
+			src: optimizeCloudinaryVideo(vUrl, { width: 720, quality: "auto:good" }),
+			poster: cloudinaryVideoPoster(vUrl, 720),
+		});
+	}
+});
+while (vCursor < tourVideos.length) {
+	const vUrl = tourVideos[vCursor++];
+	mediaSlides.push({
+		kind: "video",
+		src: optimizeCloudinaryVideo(vUrl, { width: 720, quality: "auto:good" }),
+		poster: cloudinaryVideoPoster(vUrl, 720),
+	});
+}
+const firstVideoIdx = mediaSlides.findIndex((s) => s.kind === "video");
+const firstPreloadImage = encodeURI(tour.images[0]?.src ?? tour.heroImage);
 
 const defaultVehicle = tour.vehicles?.[0];
 const initialPrice = defaultVehicle ? defaultVehicle.price : tour.basePrice;
@@ -67,51 +99,95 @@ const uaeCountry = countries.find((c) => c.iso2 === "ae") ?? {
 <Layout
 	title={`${tour.title} – NHS Tourism Dubai`}
 	description={`${tour.title}: ${tour.subtitle}. Starting at ${tour.priceDisplay}. Book now with NHS Tourism Dubai.`}
+	preloadImage={firstPreloadImage}
 >
 	<Navbar />
 
 	<main class="tour-page">
 		<!-- Top Full-Width Auto-Sliding & Draggable Media Strip (Video + Images) -->
 		<section class="top-slider-wrap" aria-label={`${tour.title} media gallery`}>
+			<button
+				type="button"
+				class="slider-arrow slider-arrow--prev"
+				id="tour-slider-prev"
+				aria-label="Previous slide"
+			>
+				<ChevronLeft size={22} stroke-width={2.4} aria-hidden="true" />
+			</button>
+
 			<div id="tour-media-stage" class="top-slider-stage" role="region" aria-label="Tour photos and video">
 				<div class="top-slider-track" id="top-slider-track">
-					{[0, 1].map((dupIdx) => (
-						<>
-							<div class="top-slide top-slide--video" aria-hidden={dupIdx === 1 ? "true" : undefined}>
-								<video
-									autoplay
-									muted
-									loop
-									playsinline
-									preload={dupIdx === 0 ? "auto" : "metadata"}
-									poster="/images/DesertSafari/1.webp"
-									aria-hidden="true"
-								>
-									<source src={videoUrl} type="video/mp4" />
-								</video>
-							</div>
-							{tour.images.map((img, i) => (
+					{[0, 1].map((dupIdx) =>
+						mediaSlides.map((slide, sIdx) =>
+							slide.kind === "video" ? (
+								<div class="top-slide top-slide--video" aria-hidden={dupIdx === 1 ? "true" : undefined}>
+									{slide.poster && (
+										<img
+											class="video-poster"
+											src={slide.poster}
+											alt=""
+											width="900"
+											height="600"
+											loading={dupIdx === 0 && sIdx <= 3 ? "eager" : "lazy"}
+											decoding="async"
+											draggable="false"
+											aria-hidden="true"
+										/>
+									)}
+									{dupIdx === 0 && sIdx === firstVideoIdx ? (
+										<video
+											src={slide.src}
+											autoplay
+											muted
+											loop
+											playsinline
+											preload="auto"
+											poster={slide.poster}
+											aria-hidden="true"
+										/>
+									) : (
+										<video
+											data-src={slide.src}
+											muted
+											loop
+											playsinline
+											preload="none"
+											poster={slide.poster}
+											aria-hidden="true"
+										/>
+									)}
+								</div>
+							) : (
 								<div
 									class="top-slide"
-									data-slide-idx={i}
+									data-slide-idx={slide.imgIdx}
 									aria-hidden={dupIdx === 1 ? "true" : undefined}
 								>
 									<img
-										src={encodeURI(img.src)}
-										alt={dupIdx === 0 ? img.alt : ""}
+										src={encodeURI(slide.src)}
+										alt={dupIdx === 0 ? slide.alt : ""}
 										width="900"
 										height="600"
-										loading={dupIdx === 0 && i === 0 ? "eager" : "lazy"}
-										fetchpriority={dupIdx === 0 && i === 0 ? "high" : undefined}
+										loading={dupIdx === 0 && slide.imgIdx < 2 ? "eager" : "lazy"}
+										fetchpriority={dupIdx === 0 && slide.imgIdx === 0 ? "high" : undefined}
 										decoding="async"
 										draggable="false"
 									/>
 								</div>
-							))}
-						</>
-					))}
+							),
+						),
+					)}
 				</div>
 			</div>
+
+			<button
+				type="button"
+				class="slider-arrow slider-arrow--next"
+				id="tour-slider-next"
+				aria-label="Next slide"
+			>
+				<ChevronRight size={22} stroke-width={2.4} aria-hidden="true" />
+			</button>
 		</section>
 
 		<!-- Summary Header Strip -->
@@ -303,26 +379,45 @@ const uaeCountry = countries.find((c) => c.iso2 === "ae") ?? {
 						))}
 					</div>
 
-					<!-- Included / Excluded right after About -->
+					<!-- Framed Luxury Menu-Style Included / Excluded -->
 					<div class="body-block">
-						<h3 class="body-heading">Included / Excluded</h3>
-						<div class="inc-exc-grid">
-							<ul class="inc-list" id="dynamic-included">
-								{(defaultVehicle?.included ?? tour.included).map((item) => (
-									<li>
-										<Check size={18} stroke-width={2.5} aria-hidden="true" />
-										<span>{item}</span>
-									</li>
-								))}
-							</ul>
-							<ul class="exc-list">
-								{tour.excluded.map((item) => (
-									<li>
-										<X size={18} stroke-width={2.5} aria-hidden="true" />
-										<span>{item}</span>
-									</li>
-								))}
-							</ul>
+						<div class="menu-card">
+							<div class="menu-card__inner">
+								<div class="menu-card__header">
+									<span class="menu-card__kicker">INCLUDED / EXCLUDED</span>
+									<div class="menu-card__divider" aria-hidden="true">
+										<span></span>
+										<i>◆</i>
+										<span></span>
+									</div>
+								</div>
+
+								<div class="menu-card__cols">
+									<div class="menu-card__col">
+										<span class="menu-card__sub">WHAT IS INCLUDED</span>
+										<ul class="inc-list" id="dynamic-included">
+											{(defaultVehicle?.included ?? tour.included).map((item) => (
+												<li>
+													<Check size={17} stroke-width={2.5} aria-hidden="true" />
+													<span>{item}</span>
+												</li>
+											))}
+										</ul>
+									</div>
+
+									<div class="menu-card__col">
+										<span class="menu-card__sub">EXCLUDED</span>
+										<ul class="exc-list">
+											{tour.excluded.map((item) => (
+												<li>
+													<X size={17} stroke-width={2.5} aria-hidden="true" />
+													<span>{item}</span>
+												</li>
+											))}
+										</ul>
+									</div>
+								</div>
+							</div>
 						</div>
 					</div>
 
@@ -355,7 +450,17 @@ const uaeCountry = countries.find((c) => c.iso2 === "ae") ?? {
 							{tour.highlights.map((h) => (
 								<div class="details-table__row">
 									<dt>{h.label}</dt>
-									<dd>{h.value}</dd>
+									<dd>
+										{h.items ? (
+											<ul class="detail-stack">
+												{h.items.map((line) => (
+													<li>{line}</li>
+												))}
+											</ul>
+										) : (
+											h.value
+										)}
+									</dd>
 								</div>
 							))}
 						</dl>
@@ -377,27 +482,39 @@ const uaeCountry = countries.find((c) => c.iso2 === "ae") ?? {
 								</div>
 							</li>
 						)}
-						<li>
-							<ShieldCheck size={24} stroke-width={1.9} aria-hidden="true" />
-							<div>
-								<span>Safety &amp; Gear</span>
-								<strong>Included with Licensed Marshal</strong>
-							</div>
-						</li>
+						{(tour.slug === "desert-safari" || tour.slug === "premium-desert-safari") && (
+							<li>
+								<Flame size={24} stroke-width={1.9} aria-hidden="true" />
+								<div>
+									<span>Camp &amp; Shows</span>
+									<strong>
+										{tour.slug === "premium-desert-safari"
+											? "VIP Majlis, BBQ & Live Shows"
+											: "Live BBQ Dinner & 3 Shows"}
+									</strong>
+								</div>
+							</li>
+						)}
 						<li>
 							<Users size={24} stroke-width={1.9} aria-hidden="true" />
 							<div>
 								<span>Booking Options</span>
-								<strong>Shared &amp; Private Tours</strong>
+								<strong>
+									{tour.slug === "buggy-rides"
+										? "2 Seater & 4 Seater"
+										: "Shared & Private Tours"}
+								</strong>
 							</div>
 						</li>
-						<li>
-							<UserCheck size={24} stroke-width={1.9} aria-hidden="true" />
-							<div>
-								<span>Age &amp; License</span>
-								<strong>12+ Years (No License Required)</strong>
-							</div>
-						</li>
+						{(tour.slug === "buggy-rides" || tour.slug === "quad-biking") && (
+							<li>
+								<UserCheck size={24} stroke-width={1.9} aria-hidden="true" />
+								<div>
+									<span>Age &amp; Eligibility</span>
+									<strong>12+ Years (No License Required)</strong>
+								</div>
+							</li>
+						)}
 						<li>
 							<Globe size={24} stroke-width={1.9} aria-hidden="true" />
 							<div>
@@ -461,14 +578,18 @@ const uaeCountry = countries.find((c) => c.iso2 === "ae") ?? {
 </Layout>
 
 <script>
-	// 1. Top Auto-Sliding & User-Scrollable / Draggable Media Slider
+	// 1. Top Auto-Sliding + Button + Mouse Drag + Touch Swipe + Trackpad Media Slider
 	const stage = document.getElementById("tour-media-stage");
 	if (stage) {
 		const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 		let isDown = false;
 		let startX = 0;
 		let scrollStart = 0;
+		let lastClientX = 0;
+		let lastMoveTime = 0;
+		let velocity = 0;
 		let touchActive = false;
+		let animTargetDelta = 0;
 
 		const wrapScroll = () => {
 			const half = stage.scrollWidth / 2;
@@ -487,9 +608,23 @@ const uaeCountry = countries.find((c) => c.iso2 === "ae") ?? {
 			if (half > 0) stage.scrollLeft = 4;
 		});
 
+		const stepSlide = (dir: -1 | 1) => {
+			const firstSlide = stage.querySelector<HTMLElement>(".top-slide");
+			const step = firstSlide ? firstSlide.offsetWidth + 4 : 360;
+			animTargetDelta += dir * step;
+			velocity = 0;
+		};
+
+		document.getElementById("tour-slider-prev")?.addEventListener("click", () => stepSlide(-1));
+		document.getElementById("tour-slider-next")?.addEventListener("click", () => stepSlide(1));
+
 		stage.addEventListener("pointerdown", (e) => {
 			isDown = true;
+			velocity = 0;
+			animTargetDelta = 0;
 			startX = e.clientX;
+			lastClientX = e.clientX;
+			lastMoveTime = performance.now();
 			scrollStart = stage.scrollLeft;
 			stage.classList.add("is-dragging");
 			stage.setPointerCapture(e.pointerId);
@@ -497,7 +632,14 @@ const uaeCountry = countries.find((c) => c.iso2 === "ae") ?? {
 
 		stage.addEventListener("pointermove", (e) => {
 			if (!isDown) return;
-			const walk = (e.clientX - startX) * 1.25;
+			const now = performance.now();
+			const dt = Math.max(now - lastMoveTime, 1);
+			const dx = e.clientX - lastClientX;
+			velocity = (-dx * 1.35) / dt;
+			lastClientX = e.clientX;
+			lastMoveTime = now;
+
+			const walk = (e.clientX - startX) * 1.35;
 			stage.scrollLeft = scrollStart - walk;
 			wrapScroll();
 		});
@@ -509,30 +651,87 @@ const uaeCountry = countries.find((c) => c.iso2 === "ae") ?? {
 			if (stage.hasPointerCapture(e.pointerId)) {
 				stage.releasePointerCapture(e.pointerId);
 			}
+			if (performance.now() - lastMoveTime > 80) {
+				velocity = 0;
+			}
 		};
 
 		stage.addEventListener("pointerup", endDrag);
 		stage.addEventListener("pointercancel", endDrag);
 		stage.addEventListener("touchstart", () => { touchActive = true; }, { passive: true });
 		stage.addEventListener("touchend", () => { touchActive = false; }, { passive: true });
+		stage.addEventListener("scroll", wrapScroll, { passive: true });
 
-		if (!reduceMotion) {
-			let lastTime = performance.now();
-			const speedPxPerSec = 75;
+		let lastTime = performance.now();
+		const speedPxPerSec = 75;
 
-			const tick = (now: number) => {
-				const dt = Math.min((now - lastTime) / 1000, 0.05);
-				lastTime = now;
+		const tick = (now: number) => {
+			const dtMs = Math.min(now - lastTime, 50);
+			const dt = dtMs / 1000;
+			lastTime = now;
 
-				if (!isDown && !touchActive) {
+			if (!isDown && !touchActive) {
+				if (Math.abs(animTargetDelta) > 0.5) {
+					const step = animTargetDelta * Math.min(0.22, dtMs / 45);
+					stage.scrollLeft += step;
+					animTargetDelta -= step;
+					wrapScroll();
+				} else if (Math.abs(velocity) > 0.04) {
+					animTargetDelta = 0;
+					stage.scrollLeft += velocity * dtMs;
+					velocity *= Math.pow(0.92, dtMs / 16);
+					wrapScroll();
+				} else if (!reduceMotion) {
+					animTargetDelta = 0;
+					velocity = 0;
 					stage.scrollLeft += speedPxPerSec * dt;
 					wrapScroll();
 				}
-
-				requestAnimationFrame(tick);
-			};
+			}
 
 			requestAnimationFrame(tick);
+		};
+
+		requestAnimationFrame(tick);
+
+		// 1b. Lazy-load & reveal slider videos over crisp WebP posters (zero blank frames)
+		const sliderVideos = Array.from(stage.querySelectorAll<HTMLVideoElement>(".top-slide--video video"));
+		const revealVideo = (v: HTMLVideoElement) => {
+			if (v.readyState >= 2) {
+				v.classList.add("is-ready");
+				return;
+			}
+			const onReady = () => v.classList.add("is-ready");
+			v.addEventListener("loadeddata", onReady, { once: true });
+			v.addEventListener("playing", onReady, { once: true });
+		};
+
+		sliderVideos.forEach((v) => {
+			if (v.getAttribute("src")) {
+				revealVideo(v);
+			}
+		});
+
+		if ("IntersectionObserver" in window) {
+			const videoObserver = new IntersectionObserver(
+				(entries) => {
+					for (const entry of entries) {
+						const v = entry.target as HTMLVideoElement;
+						if (entry.isIntersecting) {
+							if (!v.getAttribute("src") && v.dataset.src) {
+								v.src = v.dataset.src;
+								v.load();
+								revealVideo(v);
+							}
+							v.play().catch(() => {});
+						} else {
+							v.pause();
+						}
+					}
+				},
+				{ root: stage, rootMargin: "0px 480px 0px 480px", threshold: 0.01 },
+			);
+			sliderVideos.forEach((v) => videoObserver.observe(v));
 		}
 	}
 
@@ -782,8 +981,43 @@ const uaeCountry = countries.find((c) => c.iso2 === "ae") ?? {
 
 	/* ---------- Top Auto-Sliding & Scrollable Media Strip ---------- */
 	.top-slider-wrap {
+		position: relative;
 		width: 100%;
 		background: #131b24;
+	}
+
+	.slider-arrow {
+		position: absolute;
+		top: 50%;
+		transform: translateY(-50%);
+		z-index: 6;
+		width: 44px;
+		height: 44px;
+		border-radius: 999px;
+		border: 0;
+		background: rgba(255, 253, 248, 0.94);
+		color: var(--ink, #1b2732);
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		cursor: pointer;
+		box-shadow: 0 8px 22px rgba(14, 18, 24, 0.28);
+		transition:
+			transform 200ms ease,
+			background-color 200ms ease;
+	}
+
+	.slider-arrow:hover {
+		background: #ffffff;
+		transform: translateY(-50%) scale(1.06);
+	}
+
+	.slider-arrow--prev {
+		left: clamp(10px, 2vw, 24px);
+	}
+
+	.slider-arrow--next {
+		right: clamp(10px, 2vw, 24px);
 	}
 
 	.top-slider-stage {
@@ -811,12 +1045,25 @@ const uaeCountry = countries.find((c) => c.iso2 === "ae") ?? {
 	}
 
 	.top-slide {
+		position: relative;
 		width: clamp(320px, 42vw, 620px);
-		height: clamp(250px, 31vw, 430px);
+		height: clamp(270px, 31vw, 430px);
 		flex-shrink: 0;
 		overflow: hidden;
 		border-radius: 0;
 		background: #131b24;
+	}
+
+	@media (max-width: 640px) {
+		.top-slide {
+			width: clamp(310px, 84vw, 440px);
+			height: clamp(290px, 70vw, 390px);
+		}
+
+		.slider-arrow {
+			width: 38px;
+			height: 38px;
+		}
 	}
 
 	.top-slide img,
@@ -827,6 +1074,23 @@ const uaeCountry = countries.find((c) => c.iso2 === "ae") ?? {
 		object-position: center;
 		display: block;
 		pointer-events: none;
+	}
+
+	.top-slide--video .video-poster {
+		position: relative;
+		z-index: 1;
+	}
+
+	.top-slide--video video {
+		position: absolute;
+		inset: 0;
+		z-index: 2;
+		opacity: 0;
+		transition: opacity 260ms ease;
+	}
+
+	.top-slide--video video.is-ready {
+		opacity: 1;
 	}
 
 	/* ---------- Summary Header Strip ---------- */
@@ -1205,18 +1469,76 @@ const uaeCountry = countries.find((c) => c.iso2 === "ae") ?? {
 		color: #1b2732;
 	}
 
-	.inc-exc-grid {
+	/* ---------- Luxury Menu-Style Included / Excluded Card ---------- */
+	.menu-card {
+		background: #f9f4eb;
+		border: 1px solid rgba(184, 116, 22, 0.42);
+		padding: 8px;
+	}
+
+	.menu-card__inner {
+		border: 1px solid rgba(184, 116, 22, 0.28);
+		padding: clamp(24px, 3vw, 38px) clamp(20px, 3vw, 36px);
+	}
+
+	.menu-card__header {
+		text-align: center;
+		margin-bottom: clamp(20px, 2.5vw, 28px);
+	}
+
+	.menu-card__kicker {
+		display: block;
+		font-size: 13px;
+		font-weight: 700;
+		letter-spacing: 0.2em;
+		text-transform: uppercase;
+		color: #8f5812;
+	}
+
+	.menu-card__divider {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		gap: 10px;
+		margin: 12px auto 0;
+		max-width: 220px;
+		color: #b87416;
+	}
+
+	.menu-card__divider span {
+		flex: 1;
+		height: 1px;
+		background: rgba(184, 116, 22, 0.4);
+	}
+
+	.menu-card__divider i {
+		font-style: normal;
+		font-size: 10px;
+		line-height: 1;
+	}
+
+	.menu-card__cols {
 		display: grid;
 		grid-template-columns: 1fr;
-		gap: 18px 28px;
-		padding-bottom: 20px;
-		border-bottom: 1px solid rgba(27, 39, 50, 0.12);
+		gap: 24px 32px;
 	}
 
 	@media (min-width: 640px) {
-		.inc-exc-grid {
+		.menu-card__cols {
 			grid-template-columns: 1fr 1fr;
 		}
+	}
+
+	.menu-card__sub {
+		display: block;
+		margin-bottom: 14px;
+		font-size: 11.5px;
+		font-weight: 700;
+		letter-spacing: 0.16em;
+		text-transform: uppercase;
+		color: #b87416;
+		padding-bottom: 8px;
+		border-bottom: 1px solid rgba(184, 116, 22, 0.22);
 	}
 
 	.inc-list,
@@ -1312,8 +1634,9 @@ const uaeCountry = countries.find((c) => c.iso2 === "ae") ?? {
 	.details-table__row {
 		display: flex;
 		justify-content: space-between;
+		align-items: flex-start;
 		gap: 16px;
-		padding: 13px 0;
+		padding: 15px 0;
 		border-bottom: 1px solid rgba(27, 39, 50, 0.1);
 		font-size: clamp(15px, 1.2vw, 16.5px);
 	}
@@ -1321,6 +1644,7 @@ const uaeCountry = countries.find((c) => c.iso2 === "ae") ?? {
 	.details-table__row dt {
 		font-weight: 700;
 		color: var(--ink, #1b2732);
+		flex-shrink: 0;
 	}
 
 	.details-table__row dd {
@@ -1328,6 +1652,20 @@ const uaeCountry = countries.find((c) => c.iso2 === "ae") ?? {
 		font-weight: 500;
 		color: rgba(27, 39, 50, 0.85);
 		text-align: right;
+	}
+
+	.detail-stack {
+		margin: 0;
+		padding: 0;
+		list-style: none;
+		display: flex;
+		flex-direction: column;
+		gap: 5px;
+		align-items: flex-end;
+	}
+
+	.detail-stack li {
+		line-height: 1.45;
 	}
 
 	/* ---------- Right Sticky Sidebar ---------- */

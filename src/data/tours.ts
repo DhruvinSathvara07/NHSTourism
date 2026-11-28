@@ -18,6 +18,7 @@ export interface TourVehicleOption {
 export interface TourHighlight {
 	label: string;
 	value: string;
+	items?: string[];
 }
 
 export interface TourItem {
@@ -33,6 +34,7 @@ export interface TourItem {
 	tourType: string;
 	heroImage: string;
 	images: { src: string; alt: string }[];
+	videos?: string[];
 	vehicles?: TourVehicleOption[];
 	overview: string[];
 	sections: TourSection[];
@@ -45,7 +47,7 @@ export const toursData: TourItem[] = [
 	{
 		slug: "desert-safari",
 		title: "Desert Safari",
-		subtitle: "4x4 Dune Bashing · Sunset Views · Desert Camp",
+		subtitle: "4x4 Dune Bashing · Sunset Views · BBQ Dinner · Live Shows",
 		priceDisplay: "AED 120",
 		originalPrice: 150,
 		basePrice: 120,
@@ -54,31 +56,33 @@ export const toursData: TourItem[] = [
 		pickup: "Dubai",
 		tourType: "4x4 Desert Adventure",
 		heroImage: "/images/DesertSafari/7.webp",
+		videos: [
+			"https://res.cloudinary.com/dpqdendsm/video/upload/v1795872265/1_eelrdz.mp4",
+			"https://res.cloudinary.com/dpqdendsm/video/upload/v1795872456/1127_4_az89by.mov",
+			"https://res.cloudinary.com/dpqdendsm/video/upload/v1795872459/1127_2_knnhdz.mov",
+			"https://res.cloudinary.com/dpqdendsm/video/upload/v1795872463/1127_1_wmpmkp.mov",
+			"https://res.cloudinary.com/dpqdendsm/video/upload/v1795872465/1127_zjemux.mov",
+			"https://res.cloudinary.com/dpqdendsm/video/upload/v1795872463/1127_3_oqvw9y.mov",
+		],
 		images: [
-			{
-				src: "/images/DesertSafari/5.webp",
-				alt: "4x4 Land Cruiser dune bashing across Dubai red sand dunes",
-			},
-			{
-				src: "/images/DesertSafari/4.webp",
-				alt: "Desert safari 4x4 adventure in golden Dubai sands",
-			},
-			{
-				src: "/images/DesertSafari/7.webp",
-				alt: "NHS Tourism 4x4 SUV across golden Dubai dunes",
-			},
-			{
-				src: "/images/DesertSafari/6.webp",
-				alt: "Sunset desert safari ridge view in Dubai",
-			},
-			{
-				src: "/images/DesertSafari/8.webp",
-				alt: "Guided 4x4 desert tour in Dubai",
-			},
+			{ src: "/images/DesertSafari/1.webp", alt: "4x4 Land Cruiser dune bashing across Dubai red sand dunes" },
+			{ src: "/images/DesertSafari/4.webp", alt: "Desert safari 4x4 adventure in golden Dubai sands" },
+			{ src: "/images/DesertSafari/7.webp", alt: "NHS Tourism 4x4 SUV across golden Dubai dunes" },
+			{ src: "/images/DesertSafari/8.webp", alt: "Guided 4x4 desert tour in Dubai" },
+			{ src: "/images/DesertSafari/14.webp", alt: "4x4 Land Cruiser climbing Dubai red sand dunes" },
+			{ src: "/images/DesertSafari/11.webp", alt: "Evening desert safari landscape in Dubai" },
+			{ src: "/images/DesertSafari/12.webp", alt: "Dubai desert safari ridge adventure" },
+			{ src: "/images/DesertSafari/13.webp", alt: "4x4 desert safari fleet on golden dunes" },
+			{ src: "/images/DesertSafari/5.webp", alt: "Desert sunset dunes and camp view in Dubai" },
+			{ src: "/images/DesertSafari/6.webp", alt: "Sunset desert safari ridge view in Dubai" },
+			{ src: "/images/DesertSafari/9.webp", alt: "Golden hour desert ridge views in Dubai" },
+			{ src: "/images/DesertSafari/10.webp", alt: "Arabian desert safari camp experience in Dubai" },
+			{ src: "/images/DesertSafari/2.webp", alt: "Dubai red sand dunes 4x4 adventure" },
+			{ src: "/images/DesertSafari/3.webp", alt: "Arabian desert safari experience in Dubai" },
 		],
 		overview: [
-			"Experience the thrill of Dubai’s red sand dunes aboard an air-conditioned 4x4 Land Cruiser driven by a licensed desert marshal.",
-			"Enjoy exhilarating dune bashing across sweeping red sands, scenic ridge photo stops, and authentic desert hospitality.",
+			"Rated #1 for value and authentic Arabian hospitality—experience Dubai’s best all-in-one Desert Safari aboard an air-conditioned 4x4 Land Cruiser driven by a experienced desert guide.",
+			"We deliver more benefits in one seamless 8-hour journey than standard tours: 4x4 hotel pickup and drop-off, thrilling red-dune bashing, sandboarding, a short camel ride, traditional camp welcome, henna painting, live BBQ dinner, and three iconic evening shows (Belly Dance, Fire Show, and Tanura).",
 		],
 		vehicles: [
 			{
@@ -108,38 +112,62 @@ export const toursData: TourItem[] = [
 						src: "/images/DesertSafari/8.webp",
 						alt: "Guided 4x4 desert tour in Dubai",
 					},
+					{
+						src: "/images/DesertSafari/9.webp",
+						alt: "Golden hour desert ridge views in Dubai",
+					},
+					{
+						src: "/images/DesertSafari/10.webp",
+						alt: "Arabian desert safari camp experience in Dubai",
+					},
+					{
+						src: "/images/DesertSafari/11.webp",
+						alt: "Evening desert safari landscape in Dubai",
+					},
+					{
+						src: "/images/DesertSafari/2.webp",
+						alt: "Dubai red sand dunes 4x4 adventure",
+					},
 				],
 				overview: [
-					"Experience the thrill of Dubai’s red sand dunes aboard an air-conditioned 4x4 Land Cruiser driven by a licensed desert marshal.",
-					"Enjoy exhilarating dune bashing across sweeping red sands, scenic ridge photo stops, and authentic desert hospitality.",
+					"Rated #1 for value and authentic Arabian hospitality—experience Dubai’s best all-in-one Desert Safari aboard an air-conditioned 4x4 Land Cruiser driven by a experienced desert guide.",
+					"We deliver more benefits in one seamless 8-hour journey than standard tours: 4x4 hotel pickup and drop-off, thrilling red-dune bashing, sandboarding, a short camel ride, traditional camp welcome, henna painting, live BBQ dinner, and three iconic evening shows (Belly Dance, Fire Show, and Tanura).",
 				],
 				sections: [
 					{
-						heading: "What is a Desert Safari Experience in Dubai?",
+						heading: "What Makes Our Dubai Desert Safari Experience #1",
 						paragraphs: [
-							"Venture into the sweeping red dunes of the Lahbab desert aboard a spacious 4x4 Land Cruiser. Your marshal adjusts tire pressure for deep sand traction before taking you on an exciting dune bashing session across towering ridges and open desert bowls.",
-							"Between dune runs, we pause at elevated desert overlooks so you can capture panoramic photos across the open red dunes.",
+							"Your journey begins in a spacious, climate-controlled 4x4 Land Cruiser heading straight into Dubai’s iconic red sand dunes. Our experienced desert guides adjust tire pressure for deep-sand grip before taking you on an adrenaline-filled dune bashing session across towering crests and golden bowls.",
+							"We pause on scenic high-dune ridges for unforgettable sunset photography and sandboarding before welcoming you into our traditional Arabian desert camp—complete with Arabic hospitality, chilled soft drinks, water bottles, henna painting, and a short camel ride around the track.",
 						],
 					},
 					{
-						heading: "Why Choose NHS Tourism Desert Safari?",
+						heading: "Why Choose NHS Tourism for Your Desert Safari",
 						paragraphs: [
-							"Every 4x4 Land Cruiser in our fleet is maintained to strict safety standards with roll-bar protection, air conditioning, and licensed desert drivers who tailor the pace to your comfort—ideal for families, couples, and first-time visitors.",
-							"Our desert guides know the finest dune routes away from crowded convoys, giving you clear horizons and unhurried time to soak in the Arabian Desert landscape.",
+							"Most standard safaris rush you through crowded stops or charge extra for camp activities. With NHS Tourism, you get maximum value and transparent inclusions from start to finish: well-maintained 4x4 Land Cruisers with full roll-bar safety, experienced multilingual guides, and a relaxed pace tailored for families, couples, and solo travelers.",
+							"From the moment our 4x4 arrives at your hotel until your evening drop-off, every detail is handled with calm professionalism so you can simply enjoy the magic of the Arabian Desert.",
 						],
 					},
 					{
-						heading: "What to Expect During Your 8-Hour Adventure",
+						heading: "Inside Your 8-Hour Desert Adventure",
 						paragraphs: [
-							"From high-energy 4x4 dune climbs to relaxing with chilled refreshments and evening desert camp hospitality, this full-length experience lets you enjoy every highlight of Dubai’s desert at an easy, memorable pace.",
+							"Hour 1–3 (4x4 Pickup & Red Dune Thrills): Convenient 4x4 pickup from your Dubai hotel, scenic drive to the Lahbab red dunes, exhilarating dune bashing, sunset ridge photo stops, and sandboarding.",
+							"Hour 4–8 (Arabian Camp, BBQ & Live Shows): Traditional welcome in camp with soft drinks and water, short camel ride, henna painting, freshly grilled live BBQ dinner (veg & non-veg), followed by Belly Dance, Fire Show, and Tanura Show under the desert stars before your comfortable 4x4 return.",
 						],
 					},
 				],
 				included: [
-					"4x4 red dune bashing with licensed marshal",
-					"Panoramic desert ridge photo stops",
-					"Desert camp hospitality & refreshments",
-					"Chilled bottled water & soft drinks",
+					"Hotel pickup and drop-off in a 4x4 vehicle",
+					"Short camel ride around a track",
+					"Traditional welcome in camp",
+					"Soft drinks, water bottles",
+					"Dune bashing",
+					"Sand boarding",
+					"Henna painting",
+					"BBQ dinner",
+					"Belly dance",
+					"Fire show",
+					"Tanura show",
 				],
 			},
 			{
@@ -171,76 +199,112 @@ export const toursData: TourItem[] = [
 					},
 				],
 				overview: [
-					"Enjoy an exclusive private 4x4 Land Cruiser reserved solely for your family or group—with flexible dune pace, dedicated photo stops, and complete privacy.",
-					"Perfect for couples, families with children, or small groups seeking an unhurried, personalized escape across Dubai’s red sand dunes.",
+					"Rated #1 for private families and groups—reserve an exclusive 4x4 Land Cruiser for up to 6 guests with full access to our 8-hour Dubai Desert Safari, BBQ dinner, and live evening shows.",
+					"Enjoy custom-paced dune bashing, unhurried sunset photo stops, sandboarding, camel ride, henna painting, and authentic camp hospitality in total privacy.",
 				],
 				sections: [
 					{
-						heading: "Exclusive Private 4x4 Desert Experience",
+						heading: "What Makes Our Private 4x4 Safari #1",
 						paragraphs: [
-							"Travel exclusively with your own group in a private air-conditioned Land Cruiser. Your dedicated marshal customizes the dune bashing intensity—gentle and scenic for families or thrilling for adventure seekers.",
+							"Travel exclusively with your own family or friends in a private air-conditioned 4x4 Land Cruiser. Your dedicated guide customizes the dune bashing intensity—gentle and smooth for kids or thrilling for adventure seekers.",
 						],
 					},
 					{
-						heading: "Why Book a Private 4x4 Safari?",
+						heading: "Why Choose a Private 4x4 Safari with NHS Tourism",
 						paragraphs: [
-							"No waiting for other guests, unhurried desert ridge photo stops, and complete flexibility on routes and stops throughout your 8-hour desert escape.",
+							"Zero waiting for other guests, private hotel pickup and drop-off, unhurried sunset ridge photography, and every signature camp experience included at one transparent vehicle rate.",
 						],
 					},
 					{
-						heading: "What to Expect on a Private Tour",
+						heading: "Inside Your 8-Hour Private Desert Adventure",
 						paragraphs: [
-							"Includes up to 6 guests in one private 4x4 vehicle, chilled bottled water, soft drinks, and desert camp access.",
+							"Covers private 4x4 transfers, custom red-dune bashing, sandboarding, camel ride around the camp track, henna painting, soft drinks & water, live BBQ dinner, and Belly Dance, Fire Show, and Tanura Show.",
 						],
 					},
 				],
 				included: [
-					"Private 4x4 Land Cruiser (up to 6 guests)",
-					"Custom-paced 4x4 red dune bashing",
-					"Panoramic desert ridge photo stops",
-					"Desert camp hospitality & refreshments",
-					"Chilled bottled water & soft drinks",
+					"Private 4x4 hotel pickup and drop-off (up to 6 guests)",
+					"Custom-paced 4x4 dune bashing",
+					"Short camel ride around a track",
+					"Traditional welcome in camp & henna painting",
+					"Soft drinks, water bottles & sand boarding",
+					"BBQ dinner, Belly dance, Fire show & Tanura show",
 				],
 			},
 		],
 		sections: [
 			{
-				heading: "What is a Desert Safari Experience in Dubai?",
+				heading: "What Makes Our Dubai Desert Safari Experience #1",
 				paragraphs: [
-					"Venture into the sweeping red dunes of the Lahbab desert aboard a spacious 4x4 Land Cruiser. Your marshal adjusts tire pressure for deep sand traction before taking you on an exciting dune bashing session across towering ridges and open desert bowls.",
-					"Between dune runs, we pause at elevated desert overlooks so you can capture panoramic photos across the open red dunes.",
+					"Your journey begins in a spacious, climate-controlled 4x4 Land Cruiser heading straight into Dubai’s iconic red sand dunes. Our experienced desert guides adjust tire pressure for deep-sand grip before taking you on an adrenaline-filled dune bashing session across towering crests and golden bowls.",
+					"We pause on scenic high-dune ridges for unforgettable sunset photography and sandboarding before welcoming you into our traditional Arabian desert camp—complete with Arabic hospitality, chilled soft drinks, water bottles, henna painting, and a short camel ride around the track.",
 				],
 			},
 			{
-				heading: "Why Choose NHS Tourism Desert Safari?",
+				heading: "Why Choose NHS Tourism for Your Desert Safari",
 				paragraphs: [
-					"Every 4x4 Land Cruiser in our fleet is maintained to strict safety standards with roll-bar protection, air conditioning, and licensed desert drivers who tailor the pace to your comfort—ideal for families, couples, and first-time visitors.",
-					"Our desert guides know the finest dune routes away from crowded convoys, giving you clear horizons and unhurried time to soak in the Arabian Desert landscape.",
+					"Most standard safaris rush you through crowded stops or charge extra for camp activities. With NHS Tourism, you get maximum value and transparent inclusions from start to finish: well-maintained 4x4 Land Cruisers with full roll-bar safety, experienced multilingual guides, and a relaxed pace tailored for families, couples, and solo travelers.",
+					"From the moment our 4x4 arrives at your hotel until your evening drop-off, every detail is handled with calm professionalism so you can simply enjoy the magic of the Arabian Desert.",
 				],
 			},
 			{
-				heading: "What to Expect During Your 8-Hour Adventure",
+				heading: "Inside Your 8-Hour Desert Adventure",
 				paragraphs: [
-					"From high-energy 4x4 dune climbs to relaxing with chilled refreshments and evening desert camp hospitality, this full-length experience lets you enjoy every highlight of Dubai’s desert at an easy, memorable pace.",
+					"Hour 1–3 (4x4 Pickup & Red Dune Thrills): Convenient 4x4 pickup from your Dubai hotel, scenic drive to the Lahbab red dunes, exhilarating dune bashing, sunset ridge photo stops, and sandboarding.",
+					"Hour 4–8 (Arabian Camp, BBQ & Live Shows): Traditional welcome in camp with soft drinks and water, short camel ride, henna painting, freshly grilled live BBQ dinner (veg & non-veg), followed by Belly Dance, Fire Show, and Tanura Show under the desert stars before your comfortable 4x4 return.",
 				],
 			},
 		],
 		highlights: [
-			{ label: "Vehicle", value: "Air-conditioned 4x4 Land Cruiser" },
-			{ label: "Duration", value: "8 Hours" },
-			{ label: "Activities", value: "4x4 dune bashing & desert camp" },
-			{ label: "Experience", value: "Shared or private 4x4 options" },
+			{
+				label: "Vehicle",
+				value: "Air-conditioned 4x4 Land Cruiser",
+				items: ["Air-conditioned 4x4 Land Cruiser", "Shared or Private 4x4 options"],
+			},
+			{
+				label: "Duration",
+				value: "8 Hours",
+				items: ["8 Hours"],
+			},
+			{
+				label: "Dune Activities",
+				value: "4x4 Dune Bashing",
+				items: ["4x4 Red Dune Bashing", "Sandboarding on golden slopes", "Sunset high-dune photo stops"],
+			},
+			{
+				label: "Camp Experience",
+				value: "Arabian Camp",
+				items: ["Traditional welcome in camp", "Short camel ride around track", "Henna painting"],
+			},
+			{
+				label: "Dining & Drinks",
+				value: "Live BBQ Dinner",
+				items: ["Live BBQ dinner (Veg & Non-Veg)", "Soft drinks & chilled water bottles"],
+			},
+			{
+				label: "Live Entertainment",
+				value: "3 Evening Shows",
+				items: ["Belly Dance Show", "Fire Show", "Tanura Show"],
+			},
 		],
 		included: [
-			"4x4 red dune bashing with licensed marshal",
-			"Panoramic desert ridge photo stops",
-			"Desert camp hospitality & refreshments",
-			"Chilled bottled water & soft drinks",
+			"Hotel pickup and drop-off in a 4x4 vehicle",
+			"Short camel ride around a track",
+			"Traditional welcome in camp",
+			"Soft drinks, water bottles",
+			"Dune bashing",
+			"Sand boarding",
+			"Henna painting",
+			"BBQ dinner",
+			"Belly dance",
+			"Fire show",
+			"Tanura show",
 		],
 		excluded: [
-			"Personal travel and accident insurance",
-			"Quad biking or dune buggy add-ons",
-			"Gratuities for the driver (optional)",
+			"Quad bike ride (Optional)",
+			"Waiter service",
+			"Souvenir",
+			"Beverage alcohol",
 		],
 	},
 	{
@@ -401,10 +465,31 @@ export const toursData: TourItem[] = [
 			},
 		],
 		highlights: [
-			{ label: "Vehicle", value: "Luxury 4x4 Land Cruiser" },
-			{ label: "Duration", value: "Approx. 6 hours (afternoon to evening)" },
-			{ label: "Dining", value: "Live BBQ buffet (veg & non-veg) + Arabic sweets" },
-			{ label: "Camp", value: "VIP majlis seating & evening live shows" },
+			{
+				label: "Vehicle",
+				value: "Luxury 4x4 Land Cruiser",
+				items: ["Luxury 4x4 Land Cruiser", "Shared VIP or Private 4x4 options"],
+			},
+			{
+				label: "Duration",
+				value: "6 Hours",
+				items: ["6 Hours", "Golden-hour departure to evening return"],
+			},
+			{
+				label: "Dune & Sunset",
+				value: "Sunset Dune Drive",
+				items: ["Sunset 4x4 dune bashing", "High-dune golden hour photography"],
+			},
+			{
+				label: "Camp & Dining",
+				value: "VIP Majlis & BBQ",
+				items: ["VIP majlis seating", "Arabic coffee (Gahwa) & dates", "Live BBQ buffet (Veg & Non-Veg)"],
+			},
+			{
+				label: "Entertainment",
+				value: "Evening Shows",
+				items: ["Tanoura Show", "Fire Show", "Henna painting"],
+			},
 		],
 		included: [
 			"Door-to-door Dubai hotel pickup & drop-off",
@@ -482,7 +567,7 @@ export const toursData: TourItem[] = [
 					{
 						heading: "What is a Dune Buggy 2 Seater Experience in Dubai?",
 						paragraphs: [
-							"Embark on an exhilarating adventure through the Arabian Desert in a 2-Seater dune buggy. Enjoy the freedom of driving your own automatic buggy across open dunes and desert ridges with a dedicated marshal guiding the route.",
+							"Embark on an exhilarating adventure through the Arabian Desert in a 2-Seater dune buggy. Enjoy the freedom of driving your own automatic buggy across open dunes and desert ridges with a dedicated guide guiding the route.",
 							"Before departure, our team provides a thorough safety briefing, sanitized helmet, dust goggles, and gloves so you can ride with complete confidence.",
 						],
 					},
@@ -501,7 +586,7 @@ export const toursData: TourItem[] = [
 				],
 				included: [
 					"2-seater dune buggy rental",
-					"Professional marshal & lead desert guide",
+					"Professional lead desert guide",
 					"Safety briefing, helmet, goggles & gloves",
 					"Full roll cage & 4-point racing harness",
 					"Short breaks for photos & refreshments",
@@ -540,7 +625,7 @@ export const toursData: TourItem[] = [
 						heading: "What is a Dune Buggy 4 Seater Experience in Dubai?",
 						paragraphs: [
 							"Designed for up to four guests in a single high-performance cockpit, the 4-Seater dune buggy lets friends or family experience Dubai’s towering red dunes side-by-side behind one wheel.",
-							"Your dedicated desert marshal leads you along private, crowd-free trails tailored to your group’s comfort and pace.",
+							"Your dedicated desert guide leads you along private, crowd-free trails tailored to your group’s comfort and pace.",
 						],
 					},
 					{
@@ -558,7 +643,7 @@ export const toursData: TourItem[] = [
 				],
 				included: [
 					"4-seater dune buggy rental",
-					"Professional marshal & lead desert guide",
+					"Professional lead desert guide",
 					"Helmets, goggles & gloves for all riders",
 					"Full roll cage & 4-point racing harness",
 					"Short breaks for photos & refreshments",
@@ -573,7 +658,7 @@ export const toursData: TourItem[] = [
 			{
 				heading: "What is a Dune Buggy 2 Seater Experience in Dubai?",
 				paragraphs: [
-					"Embark on an exhilarating adventure through the Arabian Desert in a 2-Seater dune buggy. Enjoy the freedom of driving your own automatic buggy across open dunes and desert ridges with a dedicated marshal guiding the route.",
+					"Embark on an exhilarating adventure through the Arabian Desert in a 2-Seater dune buggy. Enjoy the freedom of driving your own automatic buggy across open dunes and desert ridges with a dedicated guide guiding the route.",
 					"Before departure, our team provides a thorough safety briefing, sanitized helmet, dust goggles, and gloves so you can ride with complete confidence.",
 				],
 			},
@@ -585,14 +670,30 @@ export const toursData: TourItem[] = [
 			},
 		],
 		highlights: [
-			{ label: "Seating", value: "2 Seater or 4 Seater Buggy" },
-			{ label: "License", value: "No driving license required (12+)" },
-			{ label: "Safety", value: "Roll cage, 4-point harness & protective gear" },
-			{ label: "Activities", value: "Private dune trail & scenic photo stops" },
+			{
+				label: "Seating",
+				value: "2 Seater or 4 Seater Buggy",
+				items: ["2 Seater Dune Buggy", "4 Seater Dune Buggy"],
+			},
+			{
+				label: "License & Age",
+				value: "No driving license required",
+				items: ["No driving license required", "12+ years to ride"],
+			},
+			{
+				label: "Safety & Gear",
+				value: "Full Protective Gear",
+				items: ["Full steel roll cage & 4-point harness", "Sanitized helmet, goggles & gloves"],
+			},
+			{
+				label: "Activities",
+				value: "Private Dune Trail",
+				items: ["Self-drive open red dune trail", "Guided ridge & scenic photo stops"],
+			},
 		],
 		included: [
 			"2-seater dune buggy rental",
-			"Professional marshal & lead desert guide",
+			"Professional lead desert guide",
 			"Safety briefing, helmet, goggles & gloves",
 			"Full roll cage & 4-point racing harness",
 			"Short breaks for photos & refreshments",
@@ -630,7 +731,7 @@ export const toursData: TourItem[] = [
 		],
 		overview: [
 			"Feel pure desert adrenaline on a Yamaha Raptor 700R, engineered for steep climbs, sweeping dune ridges, and responsive off-road handling.",
-			"Tailored for both first-time riders and experienced enthusiasts, every session begins with a hands-on orientation and safety briefing from our desert marshals before heading into the open sands.",
+			"Tailored for both first-time riders and experienced enthusiasts, every session begins with a hands-on orientation and safety briefing from our desert guides before heading into the open sands.",
 		],
 		vehicles: [
 			{
@@ -655,20 +756,20 @@ export const toursData: TourItem[] = [
 				],
 				overview: [
 					"Feel pure desert adrenaline on a Yamaha Raptor 700R, engineered for steep climbs, sweeping dune ridges, and responsive off-road handling.",
-					"Tailored for both first-time riders and experienced enthusiasts, every session begins with a hands-on orientation and safety briefing from our desert marshals before heading into the open sands.",
+					"Tailored for both first-time riders and experienced enthusiasts, every session begins with a hands-on orientation and safety briefing from our desert guides before heading into the open sands.",
 				],
 				sections: [
 					{
 						heading: "Yamaha Raptor 700R Open-Dune Performance",
 						paragraphs: [
-							"The Raptor 700R delivers crisp torque and agile balance across soft desert sand. Our marshals inspect every machine before your ride and guide you along scenic open-desert loops with plenty of room to climb and carve.",
+							"The Raptor 700R delivers crisp torque and agile balance across soft desert sand. Our guides inspect every machine before your ride and guide you along scenic open-desert loops with plenty of room to climb and carve.",
 							"Halfway through the session, we pause at a high dune ridge for chilled water and sunset or morning desert photography.",
 						],
 					},
 					{
 						heading: "Guided Routes for Beginners & Pros",
 						paragraphs: [
-							"New riders start on wide, forgiving sand flats to build confidence before tackling larger dunes, while experienced riders can opt for a faster-paced ridge route—all with full helmet, goggles, and marshal escort included.",
+							"New riders start on wide, forgiving sand flats to build confidence before tackling larger dunes, while experienced riders can opt for a faster-paced ridge route—all with full helmet, goggles, and guide escort included.",
 						],
 					},
 					{
@@ -707,14 +808,14 @@ export const toursData: TourItem[] = [
 					},
 				],
 				overview: [
-					"Prefer a roll-cage off-road trail? Experience our Polaris RZR 1000cc across 60 minutes of open desert ridges with a dedicated marshal.",
+					"Prefer a roll-cage off-road trail? Experience our Polaris RZR 1000cc across 60 minutes of open desert ridges with a dedicated guide.",
 					"Equipped with bucket seats, 4-point harnesses, and automatic transmission for effortless dune handling.",
 				],
 				sections: [
 					{
 						heading: "Polaris RZR 1000cc Trail Experience",
 						paragraphs: [
-							"Carve through sweeping desert valleys and high dune crests in a responsive 1000cc Polaris RZR guided by our experienced desert marshals.",
+							"Carve through sweeping desert valleys and high dune crests in a responsive 1000cc Polaris RZR guided by our experienced desert guides.",
 						],
 					},
 					{
@@ -743,14 +844,14 @@ export const toursData: TourItem[] = [
 			{
 				heading: "Yamaha Raptor 700R Open-Dune Performance",
 				paragraphs: [
-					"The Raptor 700R delivers crisp torque and agile balance across soft desert sand. Our marshals inspect every machine before your ride and guide you along scenic open-desert loops with plenty of room to climb and carve.",
+					"The Raptor 700R delivers crisp torque and agile balance across soft desert sand. Our guides inspect every machine before your ride and guide you along scenic open-desert loops with plenty of room to climb and carve.",
 					"Halfway through the session, we pause at a high dune ridge for chilled water and sunset or morning desert photography.",
 				],
 			},
 			{
 				heading: "Guided Routes for Beginners & Pros",
 				paragraphs: [
-					"New riders start on wide, forgiving sand flats to build confidence before tackling larger dunes, while experienced riders can opt for a faster-paced ridge route—all with full helmet, goggles, and marshal escort included.",
+					"New riders start on wide, forgiving sand flats to build confidence before tackling larger dunes, while experienced riders can opt for a faster-paced ridge route—all with full helmet, goggles, and guide escort included.",
 				],
 			},
 			{
@@ -761,10 +862,26 @@ export const toursData: TourItem[] = [
 			},
 		],
 		highlights: [
-			{ label: "Machine", value: "Yamaha Raptor 700R Sport Quad" },
-			{ label: "Riding Duration", value: "60 minutes open desert trail" },
-			{ label: "Skill Level", value: "Beginner-friendly & pro routes" },
-			{ label: "Safety", value: "Full protective gear & marshal escort" },
+			{
+				label: "Machine",
+				value: "Sport Quad & Off-Road",
+				items: ["Yamaha Raptor 700R Sport Quad", "Polaris RZR 1000cc option"],
+			},
+			{
+				label: "Riding Duration",
+				value: "60 Minutes",
+				items: ["60 minutes open desert trail", "Morning, afternoon & sunset slots"],
+			},
+			{
+				label: "Skill Level",
+				value: "All Skill Levels",
+				items: ["Beginner-friendly sand flats", "Fast-paced ridge routes for pros"],
+			},
+			{
+				label: "Safety & Gear",
+				value: "Full Protective Gear",
+				items: ["Sanitized helmet, goggles & gloves", "Hands-on safety briefing"],
+			},
 		],
 		included: [
 			"Round-trip Dubai hotel pickup & drop-off",

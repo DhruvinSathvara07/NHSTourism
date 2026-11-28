@@ -4,11 +4,13 @@ import WhatsAppFloat from '../components/WhatsAppFloat.astro';
 interface Props {
 	title?: string;
 	description?: string;
+	preloadImage?: string;
 }
 
 const {
 	title = 'NHS Tourism – Guided Desert UTV Rides',
 	description = 'Guided desert UTV adventures and off-road tourism experiences.',
+	preloadImage = '/images/DesertSafari/1.webp',
 } = Astro.props;
 ---
 
@@ -25,7 +27,8 @@ const {
 
 		<!-- Preconnect Cloudinary video CDN & preload hero poster for instant mobile LCP -->
 		<link rel="preconnect" href="https://res.cloudinary.com" crossorigin />
-		<link rel="preload" as="image" href="/images/DesertSafari/1.webp" fetchpriority="high" />
+		<link rel="dns-prefetch" href="https://res.cloudinary.com" />
+		{preloadImage && <link rel="preload" as="image" href={preloadImage} fetchpriority="high" />}
 	</head>
 	<body>
 		<slot />

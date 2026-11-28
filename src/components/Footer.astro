@@ -1,8 +1,13 @@
 ---
 import { ArrowRight } from '@lucide/astro';
 import { siFacebook, siInstagram, siWhatsapp, siYoutube } from 'simple-icons';
+import { optimizeCloudinaryVideo } from '../utils/media';
 
 const year = new Date().getFullYear();
+const wordmarkVideoSrc = optimizeCloudinaryVideo(
+	'https://res.cloudinary.com/dpqdendsm/video/upload/v1795784154/video_fgf1us.mp4',
+	{ width: 640, quality: 'auto:eco' },
+);
 
 const colOneLinks = [
 	{ label: 'Home', href: '#home' },
@@ -104,9 +109,15 @@ const socials = [
 	<!-- Giant Italic NHS wordmark masked with live desert video -->
 	<div class="footer-wordmark-band" aria-hidden="true">
 		<div class="footer-wordmark">
-			<video class="wordmark-video" autoplay muted loop playsinline preload="metadata">
-				<source src="https://res.cloudinary.com/dpqdendsm/video/upload/v1795784154/video_fgf1us.mp4" type="video/mp4" />
-			</video>
+			<video
+				id="footer-wordmark-video"
+				class="wordmark-video"
+				muted
+				loop
+				playsinline
+				preload="none"
+				data-src={wordmarkVideoSrc}
+			></video>
 
 			<svg
 				class="wordmark-mask-svg"
@@ -293,3 +304,26 @@ const socials = [
 		}
 	}
 </style>
+
+<script>
+	const footerVideo = document.getElementById('footer-wordmark-video') as HTMLVideoElement | null;
+	if (footerVideo && 'IntersectionObserver' in window) {
+		const observer = new IntersectionObserver(
+			(entries) => {
+				for (const entry of entries) {
+					if (entry.isIntersecting) {
+						if (!footerVideo.getAttribute('src') && footerVideo.dataset.src) {
+							footerVideo.src = footerVideo.dataset.src;
+							footerVideo.load();
+						}
+						footerVideo.play().catch(() => {});
+					} else {
+						footerVideo.pause();
+					}
+				}
+			},
+			{ rootMargin: '300px 0px' },
+		);
+		observer.observe(footerVideo);
+	}
+</script>
