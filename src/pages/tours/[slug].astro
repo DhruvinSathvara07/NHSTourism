@@ -1,0 +1,1470 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import Navbar from "../../components/Navbar.astro";
+import Reviews from "../../components/Reviews.astro";
+import Footer from "../../components/Footer.astro";
+import { toursData, type TourItem } from "../../data/tours";
+import { allCountries } from "country-telephone-data";
+import {
+	Check,
+	ChevronDown,
+	Clock,
+	Compass,
+	Globe,
+	MapPin,
+	Search,
+	ShieldCheck,
+	Tag,
+	Users,
+	UserCheck,
+	X,
+} from "@lucide/astro";
+import { siWhatsapp } from "simple-icons";
+
+export function getStaticPaths() {
+	return toursData.map((tour) => ({
+		params: { slug: tour.slug },
+		props: { tour },
+	}));
+}
+
+interface Props {
+	tour: TourItem;
+}
+
+const { tour } = Astro.props;
+const otherTours = toursData.filter((t) => t.slug !== tour.slug);
+const videoUrl =
+	"https://res.cloudinary.com/dpqdendsm/video/upload/v1795784154/video_fgf1us.mp4";
+
+const defaultVehicle = tour.vehicles?.[0];
+const initialPrice = defaultVehicle ? defaultVehicle.price : tour.basePrice;
+const initialOriginalPrice = defaultVehicle
+	? defaultVehicle.originalPrice
+	: tour.originalPrice;
+
+function isoToFlag(iso2: string): string {
+	return iso2
+		.toUpperCase()
+		.replace(/./g, (c) => String.fromCodePoint(127397 + c.charCodeAt(0)));
+}
+
+const countries = allCountries.map((c: { name: string; iso2: string; dialCode: string }) => ({
+	name: c.name.replace(/\s*\([^)]*\)/g, "").trim(),
+	iso2: c.iso2,
+	dialCode: `+${c.dialCode}`,
+	flag: isoToFlag(c.iso2),
+}));
+
+const uaeCountry = countries.find((c) => c.iso2 === "ae") ?? {
+	name: "United Arab Emirates",
+	iso2: "ae",
+	dialCode: "+971",
+	flag: "🇦🇪",
+};
+---
+
+<Layout
+	title={`${tour.title} – NHS Tourism Dubai`}
+	description={`${tour.title}: ${tour.subtitle}. Starting at ${tour.priceDisplay}. Book now with NHS Tourism Dubai.`}
+>
+	<Navbar />
+
+	<main class="tour-page">
+		<!-- Top Full-Width Auto-Sliding & Draggable Media Strip (Video + Images) -->
+		<section class="top-slider-wrap" aria-label={`${tour.title} media gallery`}>
+			<div id="tour-media-stage" class="top-slider-stage" role="region" aria-label="Tour photos and video">
+				<div class="top-slider-track" id="top-slider-track">
+					{[0, 1].map((dupIdx) => (
+						<>
+							<div class="top-slide top-slide--video" aria-hidden={dupIdx === 1 ? "true" : undefined}>
+								<video
+									autoplay
+									muted
+									loop
+									playsinline
+									preload={dupIdx === 0 ? "auto" : "metadata"}
+									poster="/images/DesertSafari/1.webp"
+									aria-hidden="true"
+								>
+									<source src={videoUrl} type="video/mp4" />
+								</video>
+							</div>
+							{tour.images.map((img, i) => (
+								<div
+									class="top-slide"
+									data-slide-idx={i}
+									aria-hidden={dupIdx === 1 ? "true" : undefined}
+								>
+									<img
+										src={encodeURI(img.src)}
+										alt={dupIdx === 0 ? img.alt : ""}
+										width="900"
+										height="600"
+										loading={dupIdx === 0 && i === 0 ? "eager" : "lazy"}
+										fetchpriority={dupIdx === 0 && i === 0 ? "high" : undefined}
+										decoding="async"
+										draggable="false"
+									/>
+								</div>
+							))}
+						</>
+					))}
+				</div>
+			</div>
+		</section>
+
+		<!-- Summary Header Strip -->
+		<section class="summary-bar">
+			<div class="shell summary-bar__inner">
+				<h1 class="tour-title">{tour.title}</h1>
+
+				<div class="summary-bar__specs">
+					<div class="spec-item">
+						<Tag size={26} stroke-width={2} aria-hidden="true" />
+						<div>
+							<span class="spec-label">From</span>
+							<strong class="spec-value" id="summary-price">
+								AED {initialPrice.toLocaleString("en-US")}
+							</strong>
+						</div>
+					</div>
+					{tour.slug !== "buggy-rides" && (
+						<div class="spec-item">
+							<Clock size={26} stroke-width={2} aria-hidden="true" />
+							<div>
+								<span class="spec-label">Duration</span>
+								<strong class="spec-value">{tour.duration}</strong>
+							</div>
+						</div>
+					)}
+					<div class="spec-item">
+						<Compass size={26} stroke-width={2} aria-hidden="true" />
+						<div>
+							<span class="spec-label">Tour Type</span>
+							<strong class="spec-value">{tour.tourType}</strong>
+						</div>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<!-- Main 2-Column Editorial Content -->
+		<div class="shell content-grid">
+			<!-- Left Main Column: Booking Box + Tour Information -->
+			<div class="main-col">
+				<section class="booking-card" aria-labelledby="booking-heading">
+					<h2 id="booking-heading" class="section-label">
+						Booking Tour
+					</h2>
+
+					<form
+						class="booking-form"
+						id="booking-form"
+						data-tour-title={tour.title}
+						data-base-price={initialPrice}
+						data-original-price={initialOriginalPrice ?? 0}
+						data-vehicles={tour.vehicles ? JSON.stringify(tour.vehicles) : ""}
+					>
+						<div class="form-row">
+							<label for="tour-date" class="row-label">Date</label>
+							<input type="date" id="tour-date" class="row-control" required />
+						</div>
+
+						{tour.vehicles && (
+							<div class="form-row">
+								<label for="vehicle-select" class="row-label">
+									{tour.slug === "buggy-rides" ? "Seater" : "Package"}
+								</label>
+								<select id="vehicle-select" class="row-control">
+									{tour.vehicles.map((v) => (
+										<option value={v.id}>{v.label}</option>
+									))}
+								</select>
+							</div>
+						)}
+
+						<div class="form-row">
+							<label for="tour-time" class="row-label">Preferred Time</label>
+							<input
+								type="time"
+								id="tour-time"
+								class="row-control"
+								value="09:00"
+								required
+							/>
+						</div>
+
+						<div class="form-row">
+							<label for="adults-select" class="row-label">Adults</label>
+							<select id="adults-select" class="row-control" aria-label="Number of adults">
+								{[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((n) => (
+									<option value={n} selected={n === 1}>{n}</option>
+								))}
+							</select>
+						</div>
+
+						<div class="form-row">
+							<label for="children-select" class="row-label">Children</label>
+							<select id="children-select" class="row-control" aria-label="Number of children">
+								{[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((n) => (
+									<option value={n} selected={n === 0}>{n}</option>
+								))}
+							</select>
+						</div>
+
+						<div class="form-row">
+							<label for="contact-phone" class="row-label">Contact Number</label>
+							<div class="phone-field">
+								<div class="country-picker" id="country-picker">
+									<button
+										type="button"
+										class="country-trigger"
+										id="country-trigger"
+										aria-haspopup="listbox"
+										aria-expanded="false"
+									>
+										<span id="selected-flag">{uaeCountry.flag}</span>
+										<span id="selected-dial">{uaeCountry.dialCode}</span>
+										<ChevronDown size={14} stroke-width={2.2} aria-hidden="true" />
+									</button>
+
+									<div class="country-dropdown" id="country-dropdown" hidden>
+										<div class="country-search-wrap">
+											<Search size={14} stroke-width={2} aria-hidden="true" />
+											<input
+												type="search"
+												id="country-search"
+												class="country-search"
+												placeholder="Search country or code..."
+												autocomplete="off"
+											/>
+										</div>
+										<ul class="country-list" id="country-list" role="listbox">
+											{countries.map((c) => (
+												<li
+													role="option"
+													class={`country-option ${c.iso2 === uaeCountry.iso2 ? "is-selected" : ""}`}
+													data-name={c.name.toLowerCase()}
+													data-iso={c.iso2.toLowerCase()}
+													data-dial={c.dialCode}
+													data-flag={c.flag}
+												>
+													<span class="c-flag">{c.flag}</span>
+													<span class="c-name">{c.name}</span>
+													<span class="c-dial">({c.dialCode})</span>
+												</li>
+											))}
+										</ul>
+									</div>
+								</div>
+
+								<input
+									type="tel"
+									id="contact-phone"
+									class="phone-input"
+									placeholder="50 123 4567"
+									required
+								/>
+							</div>
+						</div>
+
+						<div class="form-total-row">
+							<span class="total-label">Total</span>
+							<div class="total-values">
+								<s
+									class="total-strike"
+									id="live-original-price"
+									hidden={!(initialOriginalPrice && initialOriginalPrice > initialPrice)}
+								>
+									AED {(initialOriginalPrice ?? 0).toLocaleString("en-US")}
+								</s>
+								<strong class="total-amount" id="live-price">
+									AED {initialPrice.toLocaleString("en-US")}
+								</strong>
+							</div>
+						</div>
+
+						<button type="submit" class="book-btn">
+							<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+								<path d={siWhatsapp.path} />
+							</svg>
+							<span>Book Now</span>
+						</button>
+					</form>
+				</section>
+
+				<!-- Scrollable Tour Description & Details -->
+				<article class="editorial-body">
+					<div class="body-block" id="dynamic-overview">
+						<h2 class="body-heading">About This Experience</h2>
+						{(defaultVehicle?.overview ?? tour.overview).map((para) => (
+							<p class="body-copy">{para}</p>
+						))}
+					</div>
+
+					<!-- Included / Excluded right after About -->
+					<div class="body-block">
+						<h3 class="body-heading">Included / Excluded</h3>
+						<div class="inc-exc-grid">
+							<ul class="inc-list" id="dynamic-included">
+								{(defaultVehicle?.included ?? tour.included).map((item) => (
+									<li>
+										<Check size={18} stroke-width={2.5} aria-hidden="true" />
+										<span>{item}</span>
+									</li>
+								))}
+							</ul>
+							<ul class="exc-list">
+								{tour.excluded.map((item) => (
+									<li>
+										<X size={18} stroke-width={2.5} aria-hidden="true" />
+										<span>{item}</span>
+									</li>
+								))}
+							</ul>
+						</div>
+					</div>
+
+					<!-- Dynamic Vehicle / Tour Sections -->
+					<div class="dynamic-sections" id="dynamic-sections">
+						{(defaultVehicle?.sections ?? tour.sections).map((sec) => (
+							<div class="body-block">
+								<h3 class="body-heading">{sec.heading}</h3>
+								{sec.paragraphs.map((para) => (
+									<p class="body-copy">{para}</p>
+								))}
+							</div>
+						))}
+					</div>
+
+					<!-- Inline Reading-Flow Book Now CTA -->
+					<div class="inline-book-cta">
+						<div class="inline-book-cta__copy">
+							<strong>Ready to reserve your {tour.title}?</strong>
+							<span>Instant WhatsApp confirmation with Dubai hotel pickup.</span>
+						</div>
+						<a href="#booking-heading" class="inline-book-cta__btn">
+							Book Now
+						</a>
+					</div>
+
+					<div class="body-block">
+						<h3 class="body-heading">Key Details</h3>
+						<dl class="details-table">
+							{tour.highlights.map((h) => (
+								<div class="details-table__row">
+									<dt>{h.label}</dt>
+									<dd>{h.value}</dd>
+								</div>
+							))}
+						</dl>
+					</div>
+				</article>
+			</div>
+
+			<!-- Right Sticky Sidebar: Tour Information -->
+			<aside class="side-col" aria-label="Tour information">
+				<div class="side-box">
+					<h2 class="section-label">Tour Information</h2>
+					<ul class="info-list">
+						{tour.slug !== "buggy-rides" && (
+							<li>
+								<Clock size={24} stroke-width={1.9} aria-hidden="true" />
+								<div>
+									<span>Duration</span>
+									<strong>{tour.duration}</strong>
+								</div>
+							</li>
+						)}
+						<li>
+							<ShieldCheck size={24} stroke-width={1.9} aria-hidden="true" />
+							<div>
+								<span>Safety &amp; Gear</span>
+								<strong>Included with Licensed Marshal</strong>
+							</div>
+						</li>
+						<li>
+							<Users size={24} stroke-width={1.9} aria-hidden="true" />
+							<div>
+								<span>Booking Options</span>
+								<strong>Shared &amp; Private Tours</strong>
+							</div>
+						</li>
+						<li>
+							<UserCheck size={24} stroke-width={1.9} aria-hidden="true" />
+							<div>
+								<span>Age &amp; License</span>
+								<strong>12+ Years (No License Required)</strong>
+							</div>
+						</li>
+						<li>
+							<Globe size={24} stroke-width={1.9} aria-hidden="true" />
+							<div>
+								<span>Languages</span>
+								<strong>English, Arabic, Hindi</strong>
+							</div>
+						</li>
+					</ul>
+				</div>
+
+				<div class="side-box side-box--desktop-only">
+					<h2 class="section-label">More Dubai Tours</h2>
+					<div class="side-tours-stack">
+						{otherTours.map((other) => (
+							<a href={`/tours/${other.slug}`} class="other-card other-card--compact">
+								<img
+									src={encodeURI(other.heroImage)}
+									alt={other.title}
+									width="420"
+									height="240"
+									loading="lazy"
+									decoding="async"
+								/>
+								<div class="other-card__scrim" aria-hidden="true" />
+								<div class="other-card__caption">
+									<strong class="other-card__title">{other.title}</strong>
+								</div>
+							</a>
+						))}
+					</div>
+				</div>
+			</aside>
+		</div>
+
+		<!-- More Dubai Tours (Full-width bottom grid on all screens) -->
+		<section class="shell more-tours-section" aria-labelledby="more-tours-heading">
+			<h2 id="more-tours-heading" class="section-label">More Dubai Tours</h2>
+			<div class="other-tours-grid">
+				{otherTours.map((other) => (
+					<a href={`/tours/${other.slug}`} class="other-card">
+						<img
+							src={encodeURI(other.heroImage)}
+							alt={other.title}
+							width="460"
+							height="320"
+							loading="lazy"
+							decoding="async"
+						/>
+						<div class="other-card__scrim" aria-hidden="true" />
+						<div class="other-card__caption">
+							<strong class="other-card__title">{other.title}</strong>
+						</div>
+					</a>
+				))}
+			</div>
+		</section>
+	</main>
+
+	<Reviews />
+	<Footer />
+</Layout>
+
+<script>
+	// 1. Top Auto-Sliding & User-Scrollable / Draggable Media Slider
+	const stage = document.getElementById("tour-media-stage");
+	if (stage) {
+		const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+		let isDown = false;
+		let startX = 0;
+		let scrollStart = 0;
+		let touchActive = false;
+
+		const wrapScroll = () => {
+			const half = stage.scrollWidth / 2;
+			if (half <= 0) return;
+			if (stage.scrollLeft >= half) {
+				stage.scrollLeft -= half;
+				scrollStart -= half;
+			} else if (stage.scrollLeft <= 0) {
+				stage.scrollLeft += half;
+				scrollStart += half;
+			}
+		};
+
+		requestAnimationFrame(() => {
+			const half = stage.scrollWidth / 2;
+			if (half > 0) stage.scrollLeft = 4;
+		});
+
+		stage.addEventListener("pointerdown", (e) => {
+			isDown = true;
+			startX = e.clientX;
+			scrollStart = stage.scrollLeft;
+			stage.classList.add("is-dragging");
+			stage.setPointerCapture(e.pointerId);
+		});
+
+		stage.addEventListener("pointermove", (e) => {
+			if (!isDown) return;
+			const walk = (e.clientX - startX) * 1.25;
+			stage.scrollLeft = scrollStart - walk;
+			wrapScroll();
+		});
+
+		const endDrag = (e: PointerEvent) => {
+			if (!isDown) return;
+			isDown = false;
+			stage.classList.remove("is-dragging");
+			if (stage.hasPointerCapture(e.pointerId)) {
+				stage.releasePointerCapture(e.pointerId);
+			}
+		};
+
+		stage.addEventListener("pointerup", endDrag);
+		stage.addEventListener("pointercancel", endDrag);
+		stage.addEventListener("touchstart", () => { touchActive = true; }, { passive: true });
+		stage.addEventListener("touchend", () => { touchActive = false; }, { passive: true });
+
+		if (!reduceMotion) {
+			let lastTime = performance.now();
+			const speedPxPerSec = 75;
+
+			const tick = (now: number) => {
+				const dt = Math.min((now - lastTime) / 1000, 0.05);
+				lastTime = now;
+
+				if (!isDown && !touchActive) {
+					stage.scrollLeft += speedPxPerSec * dt;
+					wrapScroll();
+				}
+
+				requestAnimationFrame(tick);
+			};
+
+			requestAnimationFrame(tick);
+		}
+	}
+
+	// 2. Searchable Country Code Picker (with alias + CSS [hidden] fix)
+	const picker = document.getElementById("country-picker");
+	const trigger = document.getElementById("country-trigger");
+	const dropdown = document.getElementById("country-dropdown");
+	const searchInput = document.getElementById("country-search") as HTMLInputElement | null;
+	const countryList = document.getElementById("country-list");
+	const selectedFlagEl = document.getElementById("selected-flag");
+	const selectedDialEl = document.getElementById("selected-dial");
+	let activeDial = selectedDialEl?.textContent?.trim() || "+971";
+
+	const countryAliases: Record<string, string> = {
+		usa: "united states",
+		uk: "united kingdom",
+		uae: "united arab emirates",
+		ksa: "saudi arabia",
+	};
+
+	if (picker && trigger && dropdown && countryList) {
+		const options = Array.from(countryList.querySelectorAll<HTMLElement>(".country-option"));
+
+		const toggleDropdown = (open?: boolean) => {
+			const next = open ?? dropdown.hidden;
+			dropdown.hidden = !next;
+			trigger.setAttribute("aria-expanded", String(next));
+			if (next && searchInput) {
+				searchInput.value = "";
+				options.forEach((o) => (o.hidden = false));
+				setTimeout(() => searchInput.focus(), 10);
+			}
+		};
+
+		trigger.addEventListener("click", (e) => {
+			e.stopPropagation();
+			toggleDropdown();
+		});
+
+		searchInput?.addEventListener("input", () => {
+			const raw = searchInput.value.trim().toLowerCase();
+			const q = countryAliases[raw] || raw;
+			options.forEach((opt) => {
+				const name = opt.dataset.name || "";
+				const iso = opt.dataset.iso || "";
+				const dial = opt.dataset.dial || "";
+				const match =
+					!q || name.includes(q) || iso.includes(raw) || dial.includes(raw);
+				opt.hidden = !match;
+			});
+		});
+
+		options.forEach((opt) => {
+			opt.addEventListener("click", () => {
+				options.forEach((o) => o.classList.remove("is-selected"));
+				opt.classList.add("is-selected");
+				activeDial = opt.dataset.dial || "+971";
+				if (selectedFlagEl) selectedFlagEl.textContent = opt.dataset.flag || "🇦🇪";
+				if (selectedDialEl) selectedDialEl.textContent = activeDial;
+				toggleDropdown(false);
+			});
+		});
+
+		document.addEventListener("click", (e) => {
+			if (!picker.contains(e.target as Node)) {
+				toggleDropdown(false);
+			}
+		});
+	}
+
+	// 3. Dynamic Vehicle Slider + Content Swap + Guest Pricing + WhatsApp Booking
+	const form = document.getElementById("booking-form") as HTMLFormElement | null;
+	if (form) {
+		const tourTitle = form.dataset.tourTitle || "Dubai Tour";
+		const vehicleSelect = document.getElementById("vehicle-select") as HTMLSelectElement | null;
+		const dateInput = document.getElementById("tour-date") as HTMLInputElement | null;
+		const timeInput = document.getElementById("tour-time") as HTMLInputElement | null;
+		const adultsSelect = document.getElementById("adults-select") as HTMLSelectElement | null;
+		const childrenSelect = document.getElementById("children-select") as HTMLSelectElement | null;
+		const phoneInput = document.getElementById("contact-phone") as HTMLInputElement | null;
+
+		const livePriceEl = document.getElementById("live-price");
+		const liveOriginalEl = document.getElementById("live-original-price");
+		const summaryPriceEl = document.getElementById("summary-price");
+		const overviewEl = document.getElementById("dynamic-overview");
+		const includedEl = document.getElementById("dynamic-included");
+		const sectionsEl = document.getElementById("dynamic-sections");
+
+		let unitPrice = Number(form.dataset.basePrice || 0);
+		let unitOriginal = Number(form.dataset.originalPrice || 0);
+		let selectedVehicleLabel = "";
+
+		type VehicleData = {
+			id: string;
+			label: string;
+			price: number;
+			originalPrice: number;
+			images: { src: string; alt: string }[];
+			overview: string[];
+			sections: { heading: string; paragraphs: string[] }[];
+			included: string[];
+		};
+
+		const vehicles = form.dataset.vehicles
+			? (JSON.parse(form.dataset.vehicles) as VehicleData[])
+			: [];
+
+		if (vehicles.length > 0) {
+			selectedVehicleLabel = vehicles[0].label;
+		}
+
+		if (dateInput) {
+			const today = new Date().toISOString().split("T")[0];
+			dateInput.min = today;
+			dateInput.value = today;
+		}
+
+		const updateRatesAndTotals = () => {
+			const adults = Number(adultsSelect?.value || 0);
+			const children = Number(childrenSelect?.value || 0);
+			const qty = Math.max(adults + children, 0);
+
+			const total = qty * unitPrice;
+			const totalOriginal = qty * unitOriginal;
+
+			if (livePriceEl) {
+				livePriceEl.textContent = `AED ${total.toLocaleString("en-US")}`;
+			}
+			if (liveOriginalEl) {
+				if (unitOriginal > unitPrice && qty > 0) {
+					liveOriginalEl.hidden = false;
+					liveOriginalEl.textContent = `AED ${totalOriginal.toLocaleString("en-US")}`;
+				} else {
+					liveOriginalEl.hidden = true;
+				}
+			}
+		};
+
+		const swapSliderImages = (images: { src: string; alt: string }[]) => {
+			const track = document.getElementById("top-slider-track");
+			if (!track) return;
+			const slides = Array.from(track.querySelectorAll<HTMLElement>(".top-slide[data-slide-idx]"));
+			slides.forEach((slide) => {
+				const idx = Number(slide.dataset.slideIdx || 0);
+				const imgData = images[idx % images.length];
+				const imgEl = slide.querySelector("img");
+				if (imgEl && imgData) {
+					imgEl.src = encodeURI(imgData.src);
+					if (imgEl.getAttribute("alt")) {
+						imgEl.alt = imgData.alt;
+					}
+				}
+			});
+		};
+
+		const swapVehicleContent = (v: VehicleData) => {
+			if (overviewEl) {
+				const paras = v.overview
+					.map((p) => `<p class="body-copy">${p}</p>`)
+					.join("");
+				overviewEl.innerHTML = `<h2 class="body-heading">About This Experience</h2>${paras}`;
+			}
+
+			if (includedEl) {
+				const firstSvg = includedEl.querySelector("svg")?.outerHTML || "✓";
+				includedEl.innerHTML = v.included
+					.map((item) => `<li>${firstSvg}<span>${item}</span></li>`)
+					.join("");
+			}
+
+			if (sectionsEl) {
+				sectionsEl.innerHTML = v.sections
+					.map(
+						(sec) =>
+							`<div class="body-block"><h3 class="body-heading">${sec.heading}</h3>${sec.paragraphs
+								.map((p) => `<p class="body-copy">${p}</p>`)
+								.join("")}</div>`,
+					)
+					.join("");
+			}
+		};
+
+		vehicleSelect?.addEventListener("change", () => {
+			const v = vehicles.find((item) => item.id === vehicleSelect.value);
+			if (!v) return;
+			unitPrice = v.price;
+			unitOriginal = v.originalPrice;
+			selectedVehicleLabel = v.label;
+
+			if (summaryPriceEl) {
+				summaryPriceEl.textContent = `AED ${unitPrice.toLocaleString("en-US")}`;
+			}
+
+			swapSliderImages(v.images);
+			swapVehicleContent(v);
+			updateRatesAndTotals();
+		});
+
+		adultsSelect?.addEventListener("change", updateRatesAndTotals);
+		childrenSelect?.addEventListener("change", updateRatesAndTotals);
+
+		form.addEventListener("submit", (e) => {
+			e.preventDefault();
+			const adults = Number(adultsSelect?.value || 0);
+			const children = Number(childrenSelect?.value || 0);
+			if (adults + children === 0) {
+				adultsSelect?.focus();
+				return;
+			}
+
+			const dateVal = dateInput?.value || "Flexible";
+			const timeVal = timeInput?.value || "Flexible";
+			const phoneVal = `${activeDial} ${phoneInput?.value?.trim() || ""}`.trim();
+			const total = (adults + children) * unitPrice;
+
+			const lines = [`Hello NHS Tourism! I'd like to book:`, `Tour: ${tourTitle}`];
+			if (selectedVehicleLabel) lines.push(`Seater: ${selectedVehicleLabel}`);
+			lines.push(
+				`Date: ${dateVal}`,
+				`Preferred Time: ${timeVal}`,
+				`Adults: ${adults} | Children: ${children}`,
+				`Contact: ${phoneVal}`,
+				`Total: AED ${total.toLocaleString("en-US")}`,
+			);
+
+			window.open(
+				`https://wa.me/971500000000?text=${encodeURIComponent(lines.join("\n"))}`,
+				"_blank",
+				"noopener,noreferrer",
+			);
+		});
+	}
+</script>
+
+<style>
+	.tour-page {
+		width: 100%;
+		padding-bottom: clamp(56px, 7vw, 96px);
+	}
+
+	.shell {
+		width: 100%;
+		max-width: 1440px;
+		margin: 0 auto;
+		padding: 0 clamp(16px, 2.8vw, 40px);
+	}
+
+	/* ---------- Top Auto-Sliding & Scrollable Media Strip ---------- */
+	.top-slider-wrap {
+		width: 100%;
+		background: #131b24;
+	}
+
+	.top-slider-stage {
+		width: 100%;
+		overflow-x: auto;
+		scrollbar-width: none;
+		-ms-overflow-style: none;
+		cursor: grab;
+		touch-action: pan-y;
+		user-select: none;
+	}
+
+	.top-slider-stage::-webkit-scrollbar {
+		display: none;
+	}
+
+	.top-slider-stage.is-dragging {
+		cursor: grabbing;
+	}
+
+	.top-slider-track {
+		display: flex;
+		gap: 4px;
+		width: max-content;
+	}
+
+	.top-slide {
+		width: clamp(320px, 42vw, 620px);
+		height: clamp(250px, 31vw, 430px);
+		flex-shrink: 0;
+		overflow: hidden;
+		border-radius: 0;
+		background: #131b24;
+	}
+
+	.top-slide img,
+	.top-slide video {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		object-position: center;
+		display: block;
+		pointer-events: none;
+	}
+
+	/* ---------- Summary Header Strip ---------- */
+	.summary-bar {
+		width: 100%;
+		background: #fffdf8;
+		border-bottom: 1px solid rgba(27, 39, 50, 0.12);
+		padding: clamp(16px, 2vw, 24px) 0;
+	}
+
+	.summary-bar__inner {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 24px;
+		flex-wrap: wrap;
+	}
+
+	.tour-title {
+		margin: 0;
+		font-family: "Dubai", var(--font-sans);
+		font-size: clamp(34px, 4.2vw, 54px);
+		font-weight: 700;
+		line-height: 1.04;
+		letter-spacing: -0.025em;
+		color: var(--ink, #1b2732);
+	}
+
+	.summary-bar__specs {
+		display: flex;
+		align-items: center;
+		gap: clamp(22px, 3.2vw, 44px);
+		flex-wrap: wrap;
+	}
+
+	.spec-item {
+		display: flex;
+		align-items: center;
+		gap: 12px;
+		color: #b87416;
+	}
+
+	.spec-item div {
+		display: flex;
+		flex-direction: column;
+	}
+
+	.spec-label {
+		font-size: 12.5px;
+		font-weight: 700;
+		letter-spacing: 0.02em;
+		color: rgba(27, 39, 50, 0.62);
+		line-height: 1.2;
+	}
+
+	.spec-value {
+		font-size: clamp(15.5px, 1.3vw, 18px);
+		font-weight: 800;
+		color: var(--ink, #1b2732);
+		line-height: 1.3;
+	}
+
+	/* ---------- Main 2-Column Editorial Layout ---------- */
+	.content-grid {
+		margin-top: clamp(20px, 2.4vw, 30px);
+		display: grid;
+		grid-template-columns: 1fr;
+		gap: clamp(24px, 3vw, 40px);
+		align-items: start;
+	}
+
+	@media (min-width: 960px) {
+		.content-grid {
+			grid-template-columns: minmax(0, 1.75fr) minmax(0, 0.78fr);
+		}
+
+		.side-col {
+			position: sticky;
+			top: 92px;
+		}
+	}
+
+	.section-label {
+		margin: 0 0 20px;
+		padding-left: 12px;
+		border-left: 3px solid #b87416;
+		font-size: 20px;
+		font-weight: 800;
+		letter-spacing: -0.015em;
+		color: var(--ink, #1b2732);
+	}
+
+	/* ---------- Booking Form Card ---------- */
+	.booking-card {
+		background: #fffdf8;
+		border: 1px solid rgba(27, 39, 50, 0.14);
+		border-radius: 0;
+		padding: clamp(22px, 2.8vw, 32px);
+	}
+
+	.booking-form {
+		display: flex;
+		flex-direction: column;
+	}
+
+	.form-row {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 16px;
+		padding: 13px 0;
+		border-bottom: 1px solid rgba(27, 39, 50, 0.1);
+	}
+
+	.row-label {
+		font-size: 15px;
+		font-weight: 700;
+		color: var(--ink, #1b2732);
+		flex-shrink: 0;
+	}
+
+	.row-control {
+		box-sizing: border-box;
+		width: min(360px, 62%);
+		height: 44px;
+		padding: 0 14px;
+		border: 1px solid rgba(27, 39, 50, 0.2);
+		border-radius: 0;
+		background: #ffffff;
+		color: var(--ink, #1b2732);
+		font: inherit;
+		font-size: 14.5px;
+		font-weight: 600;
+		outline: none;
+	}
+
+	select.row-control {
+		appearance: none;
+		-webkit-appearance: none;
+		padding-right: 40px;
+		background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%231b2732' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+		background-repeat: no-repeat;
+		background-position: right 14px center;
+		background-size: 16px 16px;
+		cursor: pointer;
+	}
+
+	.row-control:focus,
+	.row-control:focus-visible {
+		outline: none !important;
+		box-shadow: none !important;
+		border-color: rgba(27, 39, 50, 0.25);
+	}
+
+	/* ---------- Searchable Country Phone Field ---------- */
+	.phone-field {
+		box-sizing: border-box;
+		width: min(360px, 62%);
+		height: 44px;
+		display: flex;
+		align-items: stretch;
+		border: 1px solid rgba(27, 39, 50, 0.2);
+		background: #ffffff;
+		position: relative;
+	}
+
+	.phone-field:focus-within {
+		border-color: rgba(27, 39, 50, 0.52);
+	}
+
+	.country-picker {
+		position: relative;
+		display: flex;
+		align-items: stretch;
+		border-right: 1px solid rgba(27, 39, 50, 0.14);
+	}
+
+	.country-trigger {
+		display: inline-flex;
+		align-items: center;
+		gap: 6px;
+		padding: 0 12px;
+		border: 0;
+		background: rgba(27, 39, 50, 0.04);
+		color: var(--ink, #1b2732);
+		font: inherit;
+		font-size: 14px;
+		font-weight: 700;
+		cursor: pointer;
+		white-space: nowrap;
+		outline: none;
+	}
+
+	.country-dropdown {
+		position: absolute;
+		top: calc(100% + 4px);
+		left: 0;
+		width: 300px;
+		max-width: calc(100vw - 48px);
+		background: #ffffff;
+		border: 1px solid rgba(27, 39, 50, 0.2);
+		box-shadow: 0 16px 36px -10px rgba(17, 25, 34, 0.25);
+		z-index: 40;
+	}
+
+	.country-search-wrap {
+		display: flex;
+		align-items: center;
+		gap: 8px;
+		padding: 10px 12px;
+		border-bottom: 1px solid rgba(27, 39, 50, 0.1);
+		color: rgba(27, 39, 50, 0.55);
+	}
+
+	.country-search {
+		width: 100%;
+		border: 0;
+		background: transparent;
+		font: inherit;
+		font-size: 13.5px;
+		color: var(--ink, #1b2732);
+		outline: none;
+	}
+
+	.country-list {
+		margin: 0;
+		padding: 4px 0;
+		list-style: none;
+		max-height: 220px;
+		overflow-y: auto;
+	}
+
+	.country-option {
+		display: flex;
+		align-items: center;
+		gap: 8px;
+		padding: 9px 12px;
+		font-size: 13.5px;
+		cursor: pointer;
+		color: var(--ink, #1b2732);
+	}
+
+	.country-option[hidden] {
+		display: none !important;
+	}
+
+	.country-option:hover,
+	.country-option.is-selected {
+		background: rgba(27, 39, 50, 0.06);
+	}
+
+	.c-name {
+		flex: 1;
+		white-space: nowrap;
+		overflow: hidden;
+		text-overflow: ellipsis;
+		font-weight: 500;
+	}
+
+	.c-dial {
+		color: rgba(27, 39, 50, 0.6);
+		font-weight: 600;
+		flex-shrink: 0;
+	}
+
+	.phone-input {
+		flex: 1;
+		min-width: 0;
+		border: 0;
+		padding: 0 12px;
+		background: transparent;
+		font: inherit;
+		font-size: 14.5px;
+		font-weight: 600;
+		color: var(--ink, #1b2732);
+		outline: none;
+	}
+
+	@media (max-width: 560px) {
+		.form-row {
+			flex-direction: column;
+			align-items: stretch;
+			gap: 8px;
+		}
+
+		.row-control,
+		.phone-field {
+			width: 100%;
+		}
+	}
+
+	.form-total-row {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		padding: 18px 0 20px;
+	}
+
+	.total-label {
+		font-size: 17px;
+		font-weight: 700;
+		color: var(--ink, #1b2732);
+	}
+
+	.total-values {
+		display: flex;
+		align-items: baseline;
+		gap: 10px;
+	}
+
+	.total-strike {
+		font-size: 17px;
+		font-weight: 600;
+		color: rgba(27, 39, 50, 0.45);
+	}
+
+	.total-amount {
+		font-size: 24px;
+		font-weight: 800;
+		letter-spacing: -0.02em;
+		color: var(--ink, #1b2732);
+	}
+
+	.book-btn {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		gap: 10px;
+		width: 100%;
+		height: 52px;
+		border: 0;
+		border-radius: 0;
+		background: var(--ink, #1b2732);
+		color: #fffdf8;
+		font: inherit;
+		font-size: 15.5px;
+		font-weight: 700;
+		letter-spacing: 0.03em;
+		text-transform: uppercase;
+		cursor: pointer;
+		transition: background-color 200ms ease;
+	}
+
+	.book-btn:hover {
+		background: #273746;
+	}
+
+	/* ---------- Editorial Body & Included/Excluded ---------- */
+	.editorial-body {
+		margin-top: 28px;
+		display: flex;
+		flex-direction: column;
+		gap: 24px;
+	}
+
+	.dynamic-sections {
+		display: flex;
+		flex-direction: column;
+		gap: 24px;
+	}
+
+	.tour-page :global(.body-heading) {
+		margin: 0 0 12px;
+		font-family: "Dubai", var(--font-sans);
+		font-size: clamp(24px, 2.2vw, 30px);
+		font-weight: 700;
+		letter-spacing: -0.02em;
+		color: #b87416;
+	}
+
+	.tour-page :global(.body-copy) {
+		margin: 0 0 12px;
+		font-size: clamp(16.5px, 1.35vw, 18.5px);
+		font-weight: 500;
+		line-height: 1.65;
+		color: #1b2732;
+	}
+
+	.inc-exc-grid {
+		display: grid;
+		grid-template-columns: 1fr;
+		gap: 18px 28px;
+		padding-bottom: 20px;
+		border-bottom: 1px solid rgba(27, 39, 50, 0.12);
+	}
+
+	@media (min-width: 640px) {
+		.inc-exc-grid {
+			grid-template-columns: 1fr 1fr;
+		}
+	}
+
+	.inc-list,
+	.exc-list {
+		margin: 0;
+		padding: 0;
+		list-style: none;
+		display: grid;
+		gap: 11px;
+		align-content: start;
+	}
+
+	.tour-page :global(.inc-list li),
+	.exc-list li {
+		display: flex;
+		align-items: flex-start;
+		gap: 10px;
+		font-size: clamp(15px, 1.2vw, 16.5px);
+		font-weight: 500;
+		line-height: 1.45;
+		color: #1b2732;
+	}
+
+	.tour-page :global(.inc-list li svg) {
+		color: #b87416;
+		flex-shrink: 0;
+		margin-top: 2px;
+	}
+
+	.exc-list li :global(svg) {
+		color: #1b2732;
+		flex-shrink: 0;
+		margin-top: 2px;
+	}
+
+	/* ---------- Inline Book Now CTA inside details ---------- */
+	.inline-book-cta {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 18px;
+		flex-wrap: wrap;
+		padding: 22px 26px;
+		background: #fffdf8;
+		border: 1px solid rgba(27, 39, 50, 0.14);
+		border-left: 4px solid #b87416;
+	}
+
+	.inline-book-cta__copy {
+		display: flex;
+		flex-direction: column;
+		gap: 3px;
+	}
+
+	.inline-book-cta__copy strong {
+		font-size: 18px;
+		font-weight: 800;
+		color: var(--ink, #1b2732);
+	}
+
+	.inline-book-cta__copy span {
+		font-size: 14.5px;
+		font-weight: 500;
+		color: rgba(27, 39, 50, 0.72);
+	}
+
+	.inline-book-cta__btn {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		height: 46px;
+		padding: 0 28px;
+		background: var(--ink, #1b2732);
+		color: #fffdf8;
+		font-size: 14.5px;
+		font-weight: 700;
+		letter-spacing: 0.03em;
+		text-transform: uppercase;
+		text-decoration: none;
+		white-space: nowrap;
+		transition: background-color 200ms ease;
+	}
+
+	.inline-book-cta__btn:hover {
+		background: #273746;
+	}
+
+	.details-table {
+		margin: 0;
+		border-top: 1px solid rgba(27, 39, 50, 0.14);
+	}
+
+	.details-table__row {
+		display: flex;
+		justify-content: space-between;
+		gap: 16px;
+		padding: 13px 0;
+		border-bottom: 1px solid rgba(27, 39, 50, 0.1);
+		font-size: clamp(15px, 1.2vw, 16.5px);
+	}
+
+	.details-table__row dt {
+		font-weight: 700;
+		color: var(--ink, #1b2732);
+	}
+
+	.details-table__row dd {
+		margin: 0;
+		font-weight: 500;
+		color: rgba(27, 39, 50, 0.85);
+		text-align: right;
+	}
+
+	/* ---------- Right Sticky Sidebar ---------- */
+	.side-col {
+		display: flex;
+		flex-direction: column;
+		gap: 24px;
+	}
+
+	.side-box {
+		background: #fffdf8;
+		border: 1px solid rgba(27, 39, 50, 0.14);
+		border-radius: 0;
+		padding: clamp(20px, 2.2vw, 26px);
+	}
+
+	.info-list {
+		margin: 0;
+		padding: 0;
+		list-style: none;
+		display: grid;
+		gap: 16px;
+	}
+
+	.info-list li {
+		display: flex;
+		align-items: flex-start;
+		gap: 14px;
+		color: #b87416;
+	}
+
+	.info-list li div {
+		display: flex;
+		flex-direction: column;
+	}
+
+	.info-list li span {
+		font-size: 13px;
+		font-weight: 600;
+		color: rgba(27, 39, 50, 0.6);
+	}
+
+	.info-list li strong {
+		font-size: 15.5px;
+		font-weight: 700;
+		color: var(--ink, #1b2732);
+		line-height: 1.35;
+	}
+
+	/* ---------- Desktop Sidebar More Tours ---------- */
+	.side-box--desktop-only {
+		display: none;
+	}
+
+	@media (min-width: 960px) {
+		.side-box--desktop-only {
+			display: block;
+		}
+	}
+
+	.side-tours-stack {
+		display: grid;
+		gap: 14px;
+	}
+
+	.other-card--compact {
+		aspect-ratio: 16 / 9;
+	}
+
+	.other-card--compact .other-card__title {
+		font-size: 19px;
+	}
+
+	/* ---------- Full-Width More Tours Section ---------- */
+	.more-tours-section {
+		margin-top: clamp(48px, 5.5vw, 72px);
+		margin-bottom: clamp(16px, 2.5vw, 32px);
+	}
+
+	.other-tours-grid {
+		display: grid;
+		grid-template-columns: 1fr;
+		gap: 22px;
+	}
+
+	@media (min-width: 680px) {
+		.other-tours-grid {
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+			gap: clamp(22px, 2.4vw, 32px);
+		}
+	}
+
+	.other-card {
+		position: relative;
+		display: block;
+		width: 100%;
+		aspect-ratio: 16 / 10;
+		overflow: hidden;
+		border-radius: 10px;
+		text-decoration: none;
+		background: #131b24;
+	}
+
+	.other-card img {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		object-position: center;
+		display: block;
+	}
+
+	.other-card__scrim {
+		position: absolute;
+		inset: 0;
+		background: linear-gradient(
+			180deg,
+			rgba(14, 18, 24, 0.05) 35%,
+			rgba(14, 18, 24, 0.82) 100%
+		);
+		pointer-events: none;
+	}
+
+	.other-card__caption {
+		position: absolute;
+		left: 16px;
+		right: 16px;
+		bottom: 14px;
+		z-index: 2;
+	}
+
+	.other-card__title {
+		font-size: clamp(22px, 2vw, 27px);
+		font-weight: 800;
+		line-height: 1.15;
+		color: #fffdf8;
+		letter-spacing: -0.02em;
+	}
+</style>

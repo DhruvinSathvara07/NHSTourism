@@ -13,30 +13,30 @@ const tours: TourCard[] = [
 	{
 		title: "Desert Safari",
 		price: "AED 120 / person",
-		image: "/images/MorningDesertSafari/56d78fbc-9251-4d08-b323-78067e57f2b8.webp",
+		image: "/images/DesertSafari/7.webp",
 		alt: "Morning Desert Safari 4x4 SUV across golden Dubai dunes",
-		href: "#contact",
+		href: "/tours/desert-safari",
 	},
 	{
 		title: "Premium Desert Safari",
 		price: "AED 150 / person",
 		image: "/images/PremiumDesert Safari/WhatsApp Image 2026-11-27 at 1.55.05 AM.webp",
 		alt: "Premium Desert Safari luxury camp and sunset experience in Dubai",
-		href: "#contact",
+		href: "/tours/premium-desert-safari",
 	},
 	{
 		title: "Buggy Rides",
 		price: "AED 799 / buggy",
-		image: "/images/buggyrides/PolarisRZR/75b28318-8637-475d-940a-8f5f5af1d017.webp",
+		image: "/images/buggyrides/CAN-AM Maverick R/buggyrides1.webp",
 		alt: "Polaris RZR 1000cc Dune Buggy in Dubai desert",
-		href: "#contact",
+		href: "/tours/buggy-rides",
 	},
 	{
 		title: "Quad Biking",
 		price: "AED 700 / rider",
 		image: "/images/quadbiking/Raptor 700 R/WhatsApp Image 2026-11-26 at 3.04.20 AM.webp",
 		alt: "Yamaha Raptor 700R Quad Bike on Dubai sand dunes",
-		href: "#contact",
+		href: "/tours/quad-biking",
 	},
 ];
 ---
@@ -55,7 +55,11 @@ const tours: TourCard[] = [
 
 		<div class="services__grid">
 			{tours.map((tour) => (
-				<a href={tour.href} class="tour-tile" aria-label={`Book ${tour.title} - ${tour.price}`}>
+				<a
+					href={tour.href}
+					class="tour-tile"
+					aria-label={`Book ${tour.title} - ${tour.price}`}
+				>
 					<img
 						src={encodeURI(tour.image)}
 						alt={tour.alt}
