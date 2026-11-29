@@ -1,0 +1,97 @@
+.gallery-section {
+	width: 100%;
+	padding: clamp(44px, 5.5vw, 76px) 0;
+}
+
+.gallery-head {
+	max-width: 1680px;
+	margin: 0 auto clamp(24px, 3vw, 38px);
+	padding: 0 clamp(16px, 2.7vw, 48px);
+	text-align: center;
+}
+
+.gallery-title {
+	font-family: var(--font-sans);
+	font-size: clamp(38px, 5.5vw, 72px);
+	font-weight: 800;
+	line-height: 0.98;
+	letter-spacing: -0.04em;
+	color: var(--ink, #1b2732);
+	text-align: center;
+}
+
+/* Subtle plus-grid pattern behind the Polaroid strip, auto-scroll + drag enabled */
+.gallery-stage {
+	width: 100%;
+	padding: clamp(28px, 3.8vw, 48px) 0;
+	overflow-x: auto;
+	scrollbar-width: none;
+	-ms-overflow-style: none;
+	cursor: grab;
+	touch-action: pan-y;
+	user-select: none;
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Cpath d='M14 10v8M10 14h8' stroke='%231b2732' stroke-opacity='0.14' stroke-width='1.2' stroke-linecap='round'/%3E%3C/svg%3E");
+	background-size: 28px 28px;
+}
+
+.gallery-stage::-webkit-scrollbar {
+	display: none;
+}
+
+.gallery-stage.is-dragging {
+	cursor: grabbing;
+}
+
+.gallery-track {
+	display: flex;
+	align-items: center;
+	gap: clamp(14px, 1.6vw, 22px);
+	width: max-content;
+	padding: 0 14px;
+}
+
+.polaroid-card {
+	position: relative;
+	width: clamp(320px, 31vw, 480px);
+	flex-shrink: 0;
+	background-color: #ffffff;
+	border: 1.5px solid rgba(27, 39, 50, 0.24);
+	padding: 14px;
+	box-shadow: 0 18px 38px -22px rgba(27, 39, 50, 0.28);
+	transform: translateY(var(--offset-y, 0px)) rotate(var(--tilt, 0deg));
+}
+
+.polaroid-media {
+	position: relative;
+	width: 100%;
+	aspect-ratio: 16 / 11;
+	overflow: hidden;
+	background-color: #e9dfd0;
+}
+
+.polaroid-media img,
+.polaroid-media video {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	object-position: center;
+	display: block;
+	pointer-events: none;
+}
+
+.polaroid-media--video .gallery-video-poster {
+	position: relative;
+	z-index: 1;
+}
+
+.polaroid-media--video video {
+	position: absolute;
+	inset: 0;
+	z-index: 2;
+	opacity: 0;
+	transition: opacity 280ms ease;
+}
+
+.polaroid-media--video video.is-ready {
+	opacity: 1;
+}

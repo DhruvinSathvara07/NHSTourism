@@ -1,0 +1,118 @@
+.cta-section {
+	width: 100%;
+	padding: clamp(32px, 4vw, 56px) 0 0;
+}
+
+.cta-box {
+	width: 100%;
+	border-top: 1px solid rgba(27, 39, 50, 0.1);
+	border-bottom: 1px solid rgba(27, 39, 50, 0.1);
+	padding: clamp(56px, 8vw, 110px) clamp(20px, 4vw, 48px);
+	text-align: center;
+}
+
+.cta-inner {
+	max-width: 1200px;
+	margin: 0 auto;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+}
+
+/* Title: always 2 lines on tablet/desktop */
+.cta-title {
+	font-family: var(--font-sans);
+	font-size: clamp(28px, 4.6vw, 64px);
+	font-weight: 800;
+	line-height: 1.12;
+	letter-spacing: -0.025em;
+	color: var(--ink, #1b2732);
+	margin: 0;
+	text-wrap: balance;
+}
+
+.cta-title .line {
+	display: inline;
+}
+
+@media (min-width: 768px) {
+	.cta-title .line {
+		display: block;
+		white-space: nowrap;
+	}
+}
+
+/* Smaller, calmer description */
+.cta-sub {
+	margin: clamp(20px, 2.4vw, 30px) 0 0;
+	font-size: clamp(18px, 2vw, 28px);
+	font-weight: 600;
+	line-height: 1.35;
+	letter-spacing: -0.015em;
+	color: rgba(27, 39, 50, 0.78);
+	max-width: 32ch;
+	text-wrap: balance;
+}
+
+.cta-actions {
+	margin-top: clamp(28px, 3.4vw, 44px);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+
+.cta-btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 9px;
+	height: 56px;
+	padding: 0 32px;
+	border-radius: 999px;
+	font-size: 16px;
+	font-weight: 700;
+	letter-spacing: -0.01em;
+	text-decoration: none;
+	transition:
+		transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+		background-color 220ms cubic-bezier(0.22, 1, 0.36, 1),
+		box-shadow 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cta-btn.primary {
+	background-color: var(--ink, #1b2732);
+	color: var(--cream-white, #fffdf8);
+}
+
+.cta-btn.primary:hover {
+	background-color: #273746;
+	transform: translateY(-2px);
+	box-shadow: 0 12px 26px -10px rgba(27, 39, 50, 0.4);
+}
+
+.cta-icon {
+	transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cta-btn.primary:hover .cta-icon {
+	transform: translateX(4px);
+}
+
+.cta-btn.whatsapp {
+	background-color: #16a34a;
+	color: #ffffff;
+}
+
+.cta-btn.whatsapp:hover {
+	background-color: #15803d;
+	transform: translateY(-2px);
+	box-shadow: 0 12px 26px -10px rgba(22, 163, 74, 0.45);
+}
+
+@media (max-width: 560px) {
+
+	.cta-actions,
+	.cta-btn {
+		width: 100%;
+	}
+}

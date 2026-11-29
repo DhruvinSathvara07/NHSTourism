@@ -1,130 +1,199 @@
 ---
-interface GalleryItem {
-	image: string;
-	caption: string;
-	alt: string;
-	tilt: number;
-	offsetY: number;
-}
+import "../styles/Gallery.css";
+import {
+	cloudinaryVideoPoster,
+	optimizeCloudinaryVideo,
+} from "../utils/media";
 
-const galleryItems: GalleryItem[] = [
-	{
-		image: '/images/DesertSafari/7.webp',
-		caption: 'MORNING DESERT SAFARI',
-		alt: 'NHS Tourism 4x4 SUV and camel trek on Dubai red dunes',
-		tilt: -2.4,
-		offsetY: 6,
-	},
-	{
-		image: '/images/PremiumDesert Safari/WhatsApp Image 2026-11-27 at 1.55.05 AM.webp',
-		caption: '4X4 DUNE BASHING',
-		alt: 'Land Cruiser kicking up golden sand in Dubai desert',
-		tilt: 1.9,
-		offsetY: -8,
-	},
-	{
-		image: '/images/Camelride/1.webp',
-		caption: 'SUNSET CAMEL TREK',
-		alt: 'Guided camel ride at golden hour in Dubai',
-		tilt: -1.6,
-		offsetY: 10,
-	},
-	{
-		image: '/images/quadbiking/PolarisRZR/75b28318-8637-475d-940a-8f5f5af1d017.webp',
-		caption: 'POLARIS RZR 1000CC',
-		alt: 'Polaris RZR 1000cc dune buggy on desert crest',
-		tilt: 2.5,
-		offsetY: -4,
-	},
-	{
-		image: '/images/quadbiking/PolarisRZR/b23645df-d586-47ef-8710-85760bb18ba7.webp',
-		caption: 'PRIVATE BUGGY TRAILS',
-		alt: 'Polaris RZR parked overlooking Dubai dunes at sunset',
-		tilt: -2.1,
-		offsetY: 8,
-	},
-	{
-		image: '/images/quadbiking/Raptor 700 R/WhatsApp Image 2026-11-26 at 3.04.20 AM.webp',
-		caption: 'YAMAHA RAPTOR 700R',
-		alt: 'Lineup of Yamaha Raptor 700R quad bikes ready for ride',
-		tilt: 1.7,
-		offsetY: -6,
-	},
-	{
-		image: '/images/buggyrides/CAN-AM Maverick R/buggyrides1.webp',
-		caption: 'CAN-AM MAVERICK R',
-		alt: 'Yellow Can-Am Maverick R off-road buggy in Dubai desert',
-		tilt: -2.3,
-		offsetY: 5,
-	},
-	{
-		image: '/images/tours/premium-desert-safari.webp',
-		caption: 'LUXURY DESERT CAMP',
-		alt: 'Arabian desert camp with lanterns at sunset',
-		tilt: 2.1,
-		offsetY: -7,
-	},
+type GalleryItem =
+	| {
+			kind: "image";
+			src: string;
+			alt: string;
+			tilt: number;
+			offsetY: number;
+	  }
+	| {
+			kind: "video";
+			src: string;
+			poster: string;
+			tilt: number;
+			offsetY: number;
+	  };
+
+const rawItems: Array<
+	| { kind: "image"; src: string; alt: string }
+	| { kind: "video"; url: string }
+> = [
+	// Best showcase images first: Premium Desert Safari, Quad Biking, Camel Ride, Buggy Rides, Desert Safari
+	{ kind: "image", src: "/images/tours/premium-desert-safari.webp", alt: "Luxury Arabian desert camp at golden hour sunset in Dubai" },
+	{ kind: "image", src: "/images/PremiumDesert Safari/1.webp", alt: "4x4 Land Cruiser kicking up golden sand in Dubai desert" },
+	{ kind: "image", src: "/images/quadbiking/Raptor 700 R/1.webp", alt: "Yamaha Raptor 700R quad bike lineup in Dubai desert" },
+	{ kind: "video", url: "https://res.cloudinary.com/dpqdendsm/video/upload/v1795872265/1_eelrdz.mp4" },
+	{ kind: "image", src: "/images/Camelride/1.webp", alt: "Guided camel ride across golden Dubai red dunes" },
+	{ kind: "image", src: "/images/buggyrides/CAN-AM Maverick R/buggyrides1.webp", alt: "Can-Am Maverick R dune buggy carving Dubai sand dunes" },
+	{ kind: "image", src: "/images/quadbiking/PolarisRZR/1.webp", alt: "Polaris RZR 1000cc dune buggy on desert crest" },
+	{ kind: "video", url: "https://res.cloudinary.com/dpqdendsm/video/upload/v1795872456/1127_4_az89by.mov" },
+	{ kind: "image", src: "/images/PremiumDesert Safari/2.webp", alt: "Premium desert safari evening camp experience in Dubai" },
+	{ kind: "image", src: "/images/Camelride/2.webp", alt: "Sunset camel trek in Dubai desert safari" },
+	{ kind: "image", src: "/images/quadbiking/Raptor 700 R/2.webp", alt: "Sport quad biking across open Dubai sand dunes" },
+	{ kind: "video", url: "https://res.cloudinary.com/dpqdendsm/video/upload/v1795884745/1128_1_f99nkr.mov" },
+	{ kind: "image", src: "/images/DesertSafari/1.webp", alt: "4x4 Land Cruiser dune bashing across Dubai red dunes" },
+	{ kind: "image", src: "/images/buggyrides/CAN-AM Maverick R/buggyrides4.webp", alt: "Can-Am Maverick R off-road desert adventure" },
+	{ kind: "image", src: "/images/PremiumDesert Safari/3.webp", alt: "Luxury Arabian desert safari sunset lounge" },
+	{ kind: "video", url: "https://res.cloudinary.com/dpqdendsm/video/upload/v1795883330/1128_ufyurd.mov" },
+	{ kind: "image", src: "/images/Camelride/3.webp", alt: "Traditional Bedouin camel caravan in Dubai" },
+	{ kind: "image", src: "/images/quadbiking/PolarisRZR/2.webp", alt: "Polaris RZR parked overlooking Dubai dunes at sunset" },
+	{ kind: "image", src: "/images/buggyrides/CAN-AM Maverick/buggyride1.webp", alt: "Can-Am Maverick desert buggy tour in Dubai" },
+	{ kind: "video", url: "https://res.cloudinary.com/dpqdendsm/video/upload/v1795872465/1127_zjemux.mov" },
+	{ kind: "image", src: "/images/PremiumDesert Safari/4.webp", alt: "Premium desert safari camp dining and entertainment" },
+	{ kind: "image", src: "/images/quadbiking/Raptor 700 R/3.webp", alt: "Yamaha Raptor 700R climbing red sand dunes" },
+	{ kind: "image", src: "/images/Camelride/4.webp", alt: "Golden hour camel riding experience in Dubai" },
+	{ kind: "video", url: "https://res.cloudinary.com/dpqdendsm/video/upload/v1795884052/1128_2_m6pemg.mov" },
+	{ kind: "image", src: "/images/DesertSafari/4.webp", alt: "Desert safari 4x4 adventure in golden Dubai sands" },
+	{ kind: "image", src: "/images/buggyrides/CAN-AM Maverick R/buggyrides12.webp", alt: "Can-Am Maverick R tackling high desert dunes" },
+	{ kind: "image", src: "/images/PremiumDesert Safari/5.webp", alt: "VIP desert safari camp setup in Dubai" },
+	{ kind: "video", url: "https://res.cloudinary.com/dpqdendsm/video/upload/v1795872463/1127_3_oqvw9y.mov" },
+	{ kind: "image", src: "/images/Camelride/5.webp", alt: "Family camel ride with experienced handler in Dubai" },
+	{ kind: "image", src: "/images/quadbiking/PolarisRZR/3.webp", alt: "Polaris RZR carving high desert ridges in Dubai" },
+	{ kind: "image", src: "/images/DesertSafari/5.webp", alt: "Desert sunset dunes and camp view in Dubai" },
+	{ kind: "video", url: "https://res.cloudinary.com/dpqdendsm/video/upload/v1795872459/1127_2_knnhdz.mov" },
+	{ kind: "image", src: "/images/buggyrides/CAN-AM Maverick/buggyride2.webp", alt: "Guided Can-Am Maverick dune ride in Dubai" },
+	{ kind: "image", src: "/images/PremiumDesert Safari/6.webp", alt: "Premium desert safari live cultural show" },
+	{ kind: "image", src: "/images/quadbiking/Raptor 700 R/5.webp", alt: "Yamaha Raptor 700R desert trail in Dubai" },
+	{ kind: "video", url: "https://res.cloudinary.com/dpqdendsm/video/upload/v1795872463/1127_1_wmpmkp.mov" },
+	{ kind: "image", src: "/images/DesertSafari/7.webp", alt: "NHS Tourism 4x4 SUV and camel trek on Dubai dunes" },
+	{ kind: "image", src: "/images/buggyrides/CAN-AM Maverick R/buggyrides13.webp", alt: "Can-Am Maverick R desert ridge views" },
+	{ kind: "image", src: "/images/PremiumDesert Safari/8.webp", alt: "Premium desert safari sunset views in Dubai" },
+	{ kind: "video", url: "https://res.cloudinary.com/dpqdendsm/video/upload/v1795884009/1128_1_mq1b6v.mov" },
+	{ kind: "image", src: "/images/quadbiking/PolarisRZR/4.webp", alt: "Guided Polaris RZR off-road desert adventure" },
+	{ kind: "image", src: "/images/DesertSafari/8.webp", alt: "Guided 4x4 desert tour in Dubai" },
+	{ kind: "image", src: "/images/PremiumDesert Safari/9.webp", alt: "Luxury desert safari hospitality in Dubai" },
+	{ kind: "image", src: "/images/quadbiking/Raptor 700 R/6.webp", alt: "Quad biking adventure across golden Dubai sands" },
+	{ kind: "image", src: "/images/buggyrides/CAN-AM Maverick/buggyride3.webp", alt: "Can-Am Maverick off-road buggy on dunes" },
+	{ kind: "image", src: "/images/DesertSafari/9.webp", alt: "Golden hour desert ridge views in Dubai" },
+	{ kind: "image", src: "/images/PremiumDesert Safari/10.webp", alt: "Evening camp lighting at Premium Desert Safari" },
+	{ kind: "image", src: "/images/quadbiking/PolarisRZR/5.webp", alt: "Polaris RZR 1000cc tackling steep sand dunes" },
+	{ kind: "image", src: "/images/DesertSafari/10.webp", alt: "Arabian desert safari camp experience in Dubai" },
+	{ kind: "image", src: "/images/PremiumDesert Safari/11.webp", alt: "Premium desert safari dunes and camp" },
+	{ kind: "image", src: "/images/quadbiking/Raptor 700 R/7.webp", alt: "Yamaha Raptor 700R open-desert trail" },
+	{ kind: "image", src: "/images/buggyrides/CAN-AM Maverick/buggyride4.webp", alt: "Can-Am Maverick sunset dune ride" },
+	{ kind: "image", src: "/images/DesertSafari/11.webp", alt: "Evening desert safari landscape in Dubai" },
+	{ kind: "image", src: "/images/PremiumDesert Safari/12.webp", alt: "VIP desert camp seating in Dubai" },
+	{ kind: "image", src: "/images/quadbiking/PolarisRZR/6.webp", alt: "Open-desert Polaris RZR trail at golden hour" },
+	{ kind: "image", src: "/images/DesertSafari/12.webp", alt: "Dubai desert safari ridge adventure" },
+	{ kind: "image", src: "/images/PremiumDesert Safari/13.webp", alt: "Premium desert safari 4x4 dunes" },
+	{ kind: "image", src: "/images/quadbiking/Raptor 700 R/8.webp", alt: "Raptor 700R desert quad biking in Dubai" },
+	{ kind: "image", src: "/images/DesertSafari/13.webp", alt: "4x4 desert safari fleet on golden dunes" },
+	{ kind: "image", src: "/images/PremiumDesert Safari/14.webp", alt: "Arabian desert safari evening ambiance" },
+	{ kind: "image", src: "/images/quadbiking/PolarisRZR/7.webp", alt: "NHS Tourism Polaris RZR fleet ready for ride" },
+	{ kind: "image", src: "/images/DesertSafari/14.webp", alt: "4x4 Land Cruiser climbing Dubai red sand dunes" },
+	{ kind: "image", src: "/images/PremiumDesert Safari/15.webp", alt: "Premium desert safari dinner and shows" },
+	{ kind: "image", src: "/images/quadbiking/Raptor 700 R/9.webp", alt: "Quad biking riders on Dubai sand dunes" },
+	{ kind: "image", src: "/images/DesertSafari/2.webp", alt: "Dubai red sand dunes 4x4 adventure" },
+	{ kind: "image", src: "/images/PremiumDesert Safari/16.webp", alt: "Luxury desert safari sunset experience" },
+	{ kind: "image", src: "/images/quadbiking/Raptor 700 R/10.webp", alt: "Yamaha Raptor 700R guided desert tour" },
+	{ kind: "image", src: "/images/DesertSafari/3.webp", alt: "Arabian desert safari experience in Dubai" },
+	{ kind: "image", src: "/images/PremiumDesert Safari/17.webp", alt: "Premium desert safari camp in Dubai" },
+	{ kind: "image", src: "/images/DesertSafari/6.webp", alt: "Sunset desert safari ridge view in Dubai" },
 ];
+
+const tilts = [-2.2, 1.8, -1.5, 2.3, -1.9, 1.6, -2.1, 2.0];
+const offsets = [6, -7, 9, -4, 7, -6, 5, -7];
+
+const galleryItems: GalleryItem[] = rawItems.map((item, idx) => {
+	const tilt = tilts[idx % tilts.length];
+	const offsetY = offsets[idx % offsets.length];
+	if (item.kind === "video") {
+		return {
+			kind: "video",
+			src: optimizeCloudinaryVideo(item.url, { width: 720, quality: "auto:good" }),
+			poster: cloudinaryVideoPoster(item.url, 720),
+			tilt,
+			offsetY,
+		};
+	}
+	return {
+		kind: "image",
+		src: item.src,
+		alt: item.alt,
+		tilt,
+		offsetY,
+	};
+});
 ---
 
 <section id="gallery" class="gallery-section" aria-labelledby="gallery-heading">
 	<div class="gallery-head">
-		<h2 id="gallery-heading" class="gallery-title">Gallery</h2>
+		<h2 id="gallery-heading" class="gallery-title">
+			Gallery
+		</h2>
 	</div>
 
-	<div id="gallery-stage" class="gallery-stage" role="region" aria-label="Desert photo gallery">
+	<div
+		id="gallery-stage"
+		class="gallery-stage"
+		role="region"
+		aria-label="Desert photo and video gallery"
+	>
 		<div class="gallery-track">
-			{
-				galleryItems.map((item) => (
+			{[0, 1].map((dupIdx) =>
+				galleryItems.map((item, idx) => (
 					<figure
 						class="polaroid-card"
 						style={`--tilt: ${item.tilt}deg; --offset-y: ${item.offsetY}px;`}
+						aria-hidden={dupIdx === 1 ? "true" : undefined}
 					>
-						<div class="polaroid-media">
-							<img
-								src={encodeURI(item.image)}
-								alt={item.alt}
-								width="440"
-								height="310"
-								loading="lazy"
-								decoding="async"
-								draggable="false"
-							/>
-						</div>
-						<figcaption class="polaroid-caption">{item.caption}</figcaption>
+						{item.kind === "video" ? (
+							<div class="polaroid-media polaroid-media--video">
+								{item.poster && (
+									<img
+										class="gallery-video-poster"
+										src={item.poster}
+										alt=""
+										width="520"
+										height="360"
+										loading={dupIdx === 0 && idx <= 4 ? "eager" : "lazy"}
+										decoding="async"
+										draggable="false"
+									/>
+								)}
+								<video
+									data-src={item.src}
+									muted
+									loop
+									playsinline
+									preload="none"
+									poster={item.poster}
+									aria-hidden="true"
+								></video>
+							</div>
+						) : (
+							<div class="polaroid-media">
+								<img
+									src={encodeURI(item.src)}
+									alt={dupIdx === 1 ? "" : item.alt}
+									width="520"
+									height="360"
+									loading={dupIdx === 0 && idx <= 4 ? "eager" : "lazy"}
+									decoding="async"
+									draggable="false"
+								/>
+							</div>
+						)}
 					</figure>
-				))
-			}
-			{
-				galleryItems.map((item) => (
-					<figure
-						class="polaroid-card"
-						style={`--tilt: ${item.tilt}deg; --offset-y: ${item.offsetY}px;`}
-						aria-hidden="true"
-					>
-						<div class="polaroid-media">
-							<img
-								src={encodeURI(item.image)}
-								alt=""
-								width="440"
-								height="310"
-								loading="lazy"
-								decoding="async"
-								draggable="false"
-							/>
-						</div>
-						<figcaption class="polaroid-caption">{item.caption}</figcaption>
-					</figure>
-				))
-			}
+				)),
+			)}
 		</div>
 	</div>
 </section>
 
 <script>
-	const stage = document.getElementById('gallery-stage');
+	const stage = document.getElementById("gallery-stage");
 	if (stage) {
-		const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+		const reduceMotion = window.matchMedia(
+			"(prefers-reduced-motion: reduce)",
+		).matches;
 		let isDown = false;
 		let startX = 0;
 		let scrollStart = 0;
@@ -151,27 +220,27 @@ const galleryItems: GalleryItem[] = [
 			if (half > 0) stage.scrollLeft = half * 0.1;
 		});
 
-		stage.addEventListener('pointerdown', (e) => {
+		stage.addEventListener("pointerdown", (e) => {
 			isDown = true;
 			velocity = 0;
 			startX = e.clientX;
 			lastClientX = e.clientX;
 			lastMoveTime = performance.now();
 			scrollStart = stage.scrollLeft;
-			stage.classList.add('is-dragging');
+			stage.classList.add("is-dragging");
 			stage.setPointerCapture(e.pointerId);
 		});
 
-		stage.addEventListener('pointermove', (e) => {
+		stage.addEventListener("pointermove", (e) => {
 			if (!isDown) return;
 			const now = performance.now();
 			const dt = Math.max(now - lastMoveTime, 1);
 			const dx = e.clientX - lastClientX;
-			velocity = (-dx * 1.35) / dt;
+			velocity = Math.max(-0.9, Math.min(0.9, (-dx * 0.65) / dt));
 			lastClientX = e.clientX;
 			lastMoveTime = now;
 
-			const walk = (e.clientX - startX) * 1.35;
+			const walk = e.clientX - startX;
 			stage.scrollLeft = scrollStart - walk;
 			wrapScroll();
 		});
@@ -179,7 +248,7 @@ const galleryItems: GalleryItem[] = [
 		const endDrag = (e: PointerEvent) => {
 			if (!isDown) return;
 			isDown = false;
-			stage.classList.remove('is-dragging');
+			stage.classList.remove("is-dragging");
 			if (stage.hasPointerCapture(e.pointerId)) {
 				stage.releasePointerCapture(e.pointerId);
 			}
@@ -189,14 +258,26 @@ const galleryItems: GalleryItem[] = [
 			}
 		};
 
-		stage.addEventListener('pointerup', endDrag);
-		stage.addEventListener('pointercancel', endDrag);
-		stage.addEventListener('touchstart', () => { touchActive = true; }, { passive: true });
-		stage.addEventListener('touchend', () => { touchActive = false; }, { passive: true });
+		stage.addEventListener("pointerup", endDrag);
+		stage.addEventListener("pointercancel", endDrag);
+		stage.addEventListener(
+			"touchstart",
+			() => {
+				touchActive = true;
+			},
+			{ passive: true },
+		);
+		stage.addEventListener(
+			"touchend",
+			() => {
+				touchActive = false;
+			},
+			{ passive: true },
+		);
 
 		if (!reduceMotion) {
 			let lastTime = performance.now();
-			const speedPxPerSec = 185;
+			const speedPxPerSec = 65;
 
 			const tick = (now: number) => {
 				const dtMs = Math.min(now - lastTime, 50);
@@ -206,7 +287,7 @@ const galleryItems: GalleryItem[] = [
 				if (!isDown && !touchActive) {
 					if (Math.abs(velocity) > 0.04) {
 						stage.scrollLeft += velocity * dtMs;
-						velocity *= Math.pow(0.92, dtMs / 16);
+						velocity *= Math.pow(0.88, dtMs / 16);
 					} else {
 						velocity = 0;
 						stage.scrollLeft += speedPxPerSec * dt;
@@ -219,99 +300,34 @@ const galleryItems: GalleryItem[] = [
 
 			requestAnimationFrame(tick);
 		}
+
+		// Lazy-load & autoplay gallery videos smoothly over crisp posters
+		const galleryVideos = stage.querySelectorAll<HTMLVideoElement>(
+			".polaroid-media--video video",
+		);
+		if (galleryVideos.length > 0 && "IntersectionObserver" in window) {
+			const vObserver = new IntersectionObserver(
+				(entries) => {
+					entries.forEach((entry) => {
+						const v = entry.target as HTMLVideoElement;
+						if (entry.isIntersecting) {
+							if (!v.getAttribute("src") && v.dataset.src) {
+								v.src = v.dataset.src;
+								v.addEventListener(
+									"playing",
+									() => v.classList.add("is-ready"),
+									{ once: true },
+								);
+							}
+							v.play().catch(() => {});
+						} else {
+							v.pause();
+						}
+					});
+				},
+				{ root: stage, rootMargin: "0px 400px" },
+			);
+			galleryVideos.forEach((v) => vObserver.observe(v));
+		}
 	}
 </script>
-
-<style>
-	.gallery-section {
-		width: 100%;
-		padding: clamp(44px, 5.5vw, 76px) 0;
-	}
-
-	.gallery-head {
-		max-width: 1680px;
-		margin: 0 auto clamp(24px, 3vw, 38px);
-		padding: 0 clamp(16px, 2.7vw, 48px);
-		text-align: center;
-	}
-
-	.gallery-title {
-		font-family: var(--font-sans);
-		font-size: clamp(38px, 5.5vw, 72px);
-		font-weight: 800;
-		line-height: 0.98;
-		letter-spacing: -0.04em;
-		color: var(--ink, #1b2732);
-		text-align: center;
-	}
-
-	/* Subtle plus-grid pattern behind the Polaroid strip, auto-scroll + drag enabled */
-	.gallery-stage {
-		width: 100%;
-		padding: clamp(28px, 3.8vw, 48px) 0;
-		overflow-x: auto;
-		scrollbar-width: none;
-		-ms-overflow-style: none;
-		cursor: grab;
-		touch-action: pan-y;
-		user-select: none;
-		background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Cpath d='M14 10v8M10 14h8' stroke='%231b2732' stroke-opacity='0.14' stroke-width='1.2' stroke-linecap='round'/%3E%3C/svg%3E");
-		background-size: 28px 28px;
-	}
-
-	.gallery-stage::-webkit-scrollbar {
-		display: none;
-	}
-
-	.gallery-stage.is-dragging {
-		cursor: grabbing;
-	}
-
-	.gallery-track {
-		display: flex;
-		align-items: center;
-		gap: clamp(14px, 1.6vw, 22px);
-		width: max-content;
-		padding: 0 14px;
-	}
-
-	.polaroid-card {
-		position: relative;
-		width: clamp(270px, 25vw, 390px);
-		flex-shrink: 0;
-		background-color: #ffffff;
-		border: 1.5px solid rgba(27, 39, 50, 0.28);
-		padding: 14px 14px 0;
-		box-shadow: 0 18px 38px -22px rgba(27, 39, 50, 0.28);
-		transform: translateY(var(--offset-y, 0px)) rotate(var(--tilt, 0deg));
-	}
-
-	.polaroid-media {
-		width: 100%;
-		aspect-ratio: 16 / 11;
-		overflow: hidden;
-		background-color: #e9dfd0;
-	}
-
-	.polaroid-media img {
-		width: 100%;
-		height: 100%;
-		object-fit: cover;
-		object-position: center;
-		display: block;
-		pointer-events: none;
-	}
-
-	.polaroid-caption {
-		padding: 16px 8px 18px;
-		text-align: center;
-		font-size: 13px;
-		font-weight: 700;
-		letter-spacing: 0.08em;
-		text-transform: uppercase;
-		color: #1b2732;
-		white-space: nowrap;
-		overflow: hidden;
-		text-overflow: ellipsis;
-	}
-</style>

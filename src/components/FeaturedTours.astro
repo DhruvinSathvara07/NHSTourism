@@ -1,9 +1,11 @@
 ---
+import "../styles/FeaturedTours.css";
 import BookNowButton from "./BookNowButton.astro";
 
 interface TourCard {
 	title: string;
 	price: string;
+	originalPrice?: string;
 	image: string;
 	alt: string;
 	href: string;
@@ -12,43 +14,55 @@ interface TourCard {
 const tours: TourCard[] = [
 	{
 		title: "Desert Safari",
-		price: "AED 120 / person",
+		price: "AED 120",
+		originalPrice: "AED 150",
 		image: "/images/DesertSafari/7.webp",
 		alt: "Morning Desert Safari 4x4 SUV across golden Dubai dunes",
 		href: "/tours/desert-safari",
 	},
 	{
 		title: "Premium Desert Safari",
-		price: "AED 150 / person",
-		image: "/images/PremiumDesert Safari/WhatsApp Image 2026-11-27 at 1.55.05 AM.webp",
+		price: "AED 150",
+		originalPrice: "AED 200",
+		image: "/images/tours/premium-desert-safari-card.webp",
 		alt: "Premium Desert Safari luxury camp and sunset experience in Dubai",
 		href: "/tours/premium-desert-safari",
 	},
 	{
 		title: "Buggy Rides",
-		price: "AED 799 / buggy",
+		price: "AED 799",
+		originalPrice: "AED 900",
 		image: "/images/buggyrides/CAN-AM Maverick R/buggyrides1.webp",
 		alt: "Polaris RZR 1000cc Dune Buggy in Dubai desert",
 		href: "/tours/buggy-rides",
 	},
 	{
 		title: "Quad Biking",
-		price: "AED 700 / rider",
-		image: "/images/quadbiking/Raptor 700 R/WhatsApp Image 2026-11-26 at 3.04.20 AM.webp",
+		price: "AED 550",
+		originalPrice: "AED 600",
+		image: "/images/quadbiking/Raptor 700 R/1.webp",
 		alt: "Yamaha Raptor 700R Quad Bike on Dubai sand dunes",
 		href: "/tours/quad-biking",
+	},
+	{
+		title: "Camel Ride",
+		price: "AED 35",
+		originalPrice: "AED 50",
+		image: "/images/Camelride/1.webp",
+		alt: "#1 Dubai Desert Safari Camel Ride across golden red dunes",
+		href: "/tours/camel-ride",
 	},
 ];
 ---
 
-<section class="services" aria-labelledby="featured-tours-heading">
+<section id="featured-tours" class="services" aria-labelledby="featured-tours-heading">
 	<div class="services__container">
 		<div class="sv-head">
 			<h2 id="featured-tours-heading" class="services__title">
 				Our <span class="accent">Adventures</span>
 			</h2>
 			<p class="services__subtitle">
-				Desert safari, luxury camps, dune buggies and quad biking for
+				Desert safari, luxury camps, camel rides, dune buggies and quad biking for
 				every journey.
 			</p>
 		</div>
@@ -72,7 +86,12 @@ const tours: TourCard[] = [
 					<div class="tour-tile__scrim" aria-hidden="true" />
 
 					<div class="tour-tile__top">
-						<span class="tour-tile__price">{tour.price}</span>
+						<span class="tour-tile__price">
+							{tour.originalPrice && (
+								<s class="tour-tile__price-old">{tour.originalPrice}</s>
+							)}
+							<span>{tour.price}</span>
+						</span>
 					</div>
 
 					<div class="tour-tile__bottom">
@@ -84,160 +103,3 @@ const tours: TourCard[] = [
 		</div>
 	</div>
 </section>
-
-<style>
-	.services {
-		width: 100%;
-		padding: clamp(44px, 5.5vw, 76px) 0;
-	}
-
-	.services__container {
-		width: 100%;
-		max-width: 1680px;
-		margin: 0 auto;
-		padding: 0 clamp(16px, 2.7vw, 48px);
-	}
-
-	/* ---------- Heading ---------- */
-	.sv-head {
-		text-align: center;
-	}
-
-	.services__title {
-		margin: 0 0 14px;
-		font-size: clamp(38px, 5.5vw, 72px);
-		font-weight: 800;
-		line-height: 0.98;
-		letter-spacing: -0.04em;
-		color: var(--ink, #1b2732);
-	}
-
-	.services__title .accent {
-		display: inline-block;
-		color: inherit;
-	}
-
-	.services__subtitle {
-		max-width: 780px;
-		margin: 0 auto 40px;
-		font-size: clamp(18px, 1.8vw, 24px);
-		font-weight: 600;
-		line-height: 1.28;
-		letter-spacing: -0.02em;
-		color: rgba(27, 39, 50, 0.82);
-	}
-
-	@media (min-width: 640px) {
-		.services__subtitle {
-			margin-bottom: 48px;
-		}
-	}
-
-	/* ---------- 2x2 Full-Bleed Image Grid ---------- */
-	.services__grid {
-		display: grid;
-		grid-template-columns: 1fr;
-		gap: clamp(18px, 2.2vw, 28px);
-		width: 100%;
-	}
-
-	@media (min-width: 820px) {
-		.services__grid {
-			grid-template-columns: repeat(2, minmax(0, 1fr));
-		}
-	}
-
-	.tour-tile {
-		position: relative;
-		display: block;
-		width: 100%;
-		aspect-ratio: 16 / 11;
-		overflow: hidden;
-		border-radius: 24px;
-		background-color: #1b2732;
-		text-decoration: none;
-		color: #fffdf8;
-		box-shadow: 0 20px 44px -24px rgba(17, 25, 34, 0.45);
-	}
-
-	@media (min-width: 820px) {
-		.tour-tile {
-			aspect-ratio: 16 / 10.5;
-			border-radius: 26px;
-		}
-	}
-
-	.tour-tile__img {
-		position: absolute;
-		inset: 0;
-		width: 100%;
-		height: 100%;
-		object-fit: cover;
-		display: block;
-	}
-
-	.tour-tile__scrim {
-		position: absolute;
-		inset: 0;
-		background: linear-gradient(
-			180deg,
-			rgba(14, 18, 24, 0.08) 0%,
-			rgba(14, 18, 24, 0.04) 42%,
-			rgba(14, 18, 24, 0.78) 100%
-		);
-		pointer-events: none;
-	}
-
-	.tour-tile__top {
-		position: absolute;
-		top: clamp(16px, 2.2vw, 24px);
-		left: clamp(16px, 2.2vw, 24px);
-		z-index: 2;
-	}
-
-	.tour-tile__price {
-		display: inline-flex;
-		align-items: center;
-		padding: 7px 14px;
-		border-radius: 999px;
-		background: rgba(255, 253, 248, 0.92);
-		backdrop-filter: blur(8px);
-		-webkit-backdrop-filter: blur(8px);
-		color: #1b2732;
-		font-size: clamp(13px, 1.1vw, 15px);
-		font-weight: 700;
-		letter-spacing: -0.015em;
-		white-space: nowrap;
-		box-shadow: 0 4px 14px rgba(14, 18, 24, 0.16);
-	}
-
-	.tour-tile__bottom {
-		position: absolute;
-		left: clamp(18px, 2.5vw, 28px);
-		right: clamp(18px, 2.5vw, 28px);
-		bottom: clamp(18px, 2.5vw, 28px);
-		z-index: 2;
-		display: flex;
-		align-items: center;
-		justify-content: space-between;
-		gap: 16px;
-		flex-wrap: nowrap;
-	}
-
-	.tour-tile__title {
-		margin: 0;
-		font-size: clamp(24px, 2.4vw, 34px);
-		font-weight: 700;
-		line-height: 1.06;
-		letter-spacing: -0.03em;
-		color: #fffdf8;
-		text-shadow: 0 2px 16px rgba(14, 18, 24, 0.55);
-	}
-
-	@media (max-width: 480px) {
-		.tour-tile {
-			border-radius: 20px;
-			aspect-ratio: 4 / 3;
-		}
-	}
-</style>

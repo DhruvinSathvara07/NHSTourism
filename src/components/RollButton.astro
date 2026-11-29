@@ -1,0 +1,68 @@
+---
+import "../styles/RollButton.css";
+import { ArrowRight } from "@lucide/astro";
+
+interface Props {
+	label: string;
+	href?: string;
+	size?: "sm" | "md" | "lg";
+	showArrow?: boolean;
+	iconPath?: string;
+	target?: string;
+	rel?: string;
+	class?: string;
+	style?: string;
+}
+
+const {
+	label,
+	href,
+	size = "md",
+	showArrow = true,
+	iconPath,
+	target,
+	rel,
+	class: className = "",
+	style,
+} = Astro.props;
+
+const classes = ["btnRoll", size !== "md" ? size : "", className]
+	.filter(Boolean)
+	.join(" ");
+---
+
+{
+	href ? (
+		<a class={classes} href={href} target={target} rel={rel} style={style}>
+			<span class="btnRoll__face btnRoll__default">
+				{iconPath && (
+					<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+						<path d={iconPath} />
+					</svg>
+				)}
+				<span>{label}</span>
+				{showArrow && !iconPath && <ArrowRight size={19} stroke-width={2} aria-hidden="true" />}
+			</span>
+			<span class="btnRoll__face btnRoll__hover" aria-hidden="true">
+				{iconPath && (
+					<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+						<path d={iconPath} />
+					</svg>
+				)}
+				<span>{label}</span>
+				{showArrow && !iconPath && <ArrowRight size={19} stroke-width={2} aria-hidden="true" />}
+			</span>
+		</a>
+	) : (
+		<button type="button" class={classes} style={style}>
+			<span class="btnRoll__face btnRoll__default">
+				<span>{label}</span>
+				{showArrow && <ArrowRight size={19} stroke-width={2} aria-hidden="true" />}
+			</span>
+			<span class="btnRoll__face btnRoll__hover" aria-hidden="true">
+				<span>{label}</span>
+				{showArrow && <ArrowRight size={19} stroke-width={2} aria-hidden="true" />}
+			</span>
+		</button>
+	)
+}

@@ -10,6 +10,7 @@ export interface TourVehicleOption {
 	price: number;
 	originalPrice: number;
 	images: { src: string; alt: string }[];
+	videos?: string[];
 	overview: string[];
 	sections: TourSection[];
 	included: string[];
@@ -81,8 +82,8 @@ export const toursData: TourItem[] = [
 			{ src: "/images/DesertSafari/3.webp", alt: "Arabian desert safari experience in Dubai" },
 		],
 		overview: [
-			"Rated #1 for value and authentic Arabian hospitality—experience Dubai’s best all-in-one Desert Safari aboard an air-conditioned 4x4 Land Cruiser driven by a experienced desert guide.",
-			"We deliver more benefits in one seamless 8-hour journey than standard tours: 4x4 hotel pickup and drop-off, thrilling red-dune bashing, sandboarding, a short camel ride, traditional camp welcome, henna painting, live BBQ dinner, and three iconic evening shows (Belly Dance, Fire Show, and Tanura).",
+			"Rated #1 for Value and Authentic Arabian Hospitality: Experience Dubai’s best all-in-one Desert Safari aboard an air-conditioned 4x4 Land Cruiser driven by an experienced Desert Guide.",
+			"We deliver more benefits in one seamless 8-Hour Journey than standard tours: 4x4 Hotel Pickup and Drop-off, Thrilling Red-Dune Bashing, Sandboarding, a Camel Ride, Traditional Camp Welcome, Henna Painting, Live BBQ Dinner, and three iconic Evening Shows (Belly Dance, Fire Show, and Tanura Show).",
 		],
 		vehicles: [
 			{
@@ -130,15 +131,15 @@ export const toursData: TourItem[] = [
 					},
 				],
 				overview: [
-					"Rated #1 for value and authentic Arabian hospitality—experience Dubai’s best all-in-one Desert Safari aboard an air-conditioned 4x4 Land Cruiser driven by a experienced desert guide.",
-					"We deliver more benefits in one seamless 8-hour journey than standard tours: 4x4 hotel pickup and drop-off, thrilling red-dune bashing, sandboarding, a short camel ride, traditional camp welcome, henna painting, live BBQ dinner, and three iconic evening shows (Belly Dance, Fire Show, and Tanura).",
+					"Rated #1 for Value and Authentic Arabian Hospitality: Experience Dubai’s best all-in-one Desert Safari aboard an air-conditioned 4x4 Land Cruiser driven by an experienced Desert Guide.",
+					"We deliver more benefits in one seamless 8-Hour Journey than standard tours: 4x4 Hotel Pickup and Drop-off, Thrilling Red-Dune Bashing, Sandboarding, a Camel Ride, Traditional Camp Welcome, Henna Painting, Live BBQ Dinner, and three iconic Evening Shows (Belly Dance, Fire Show, and Tanura Show).",
 				],
 				sections: [
 					{
 						heading: "What Makes Our Dubai Desert Safari Experience #1",
 						paragraphs: [
-							"Your journey begins in a spacious, climate-controlled 4x4 Land Cruiser heading straight into Dubai’s iconic red sand dunes. Our experienced desert guides adjust tire pressure for deep-sand grip before taking you on an adrenaline-filled dune bashing session across towering crests and golden bowls.",
-							"We pause on scenic high-dune ridges for unforgettable sunset photography and sandboarding before welcoming you into our traditional Arabian desert camp—complete with Arabic hospitality, chilled soft drinks, water bottles, henna painting, and a short camel ride around the track.",
+							"Your journey begins in a spacious, climate-controlled 4x4 Land Cruiser heading straight into Dubai’s iconic Red Sand Dunes. Our experienced Desert Guides adjust tire pressure for deep-sand grip before taking you on an adrenaline-filled Dune Bashing session across towering crests and golden bowls.",
+							"We pause on scenic high-dune ridges for unforgettable Sunset Photography and Sandboarding before welcoming you into our Traditional Arabian Desert Camp, complete with Arabic Hospitality, chilled Soft Drinks, Water Bottles, Henna Painting, and a Camel Ride around the track.",
 						],
 					},
 					{
@@ -199,14 +200,14 @@ export const toursData: TourItem[] = [
 					},
 				],
 				overview: [
-					"Rated #1 for private families and groups—reserve an exclusive 4x4 Land Cruiser for up to 6 guests with full access to our 8-hour Dubai Desert Safari, BBQ dinner, and live evening shows.",
-					"Enjoy custom-paced dune bashing, unhurried sunset photo stops, sandboarding, camel ride, henna painting, and authentic camp hospitality in total privacy.",
+					"Rated #1 for Private Families and Groups: Reserve an exclusive 4x4 Land Cruiser for up to 6 Guests with full access to our 8-Hour Dubai Desert Safari, Live BBQ Dinner, and Evening Shows.",
+					"Enjoy custom-paced Dune Bashing, unhurried Sunset Photo Stops, Sandboarding, Camel Ride, Henna Painting, and authentic Camp Hospitality in total privacy.",
 				],
 				sections: [
 					{
 						heading: "What Makes Our Private 4x4 Safari #1",
 						paragraphs: [
-							"Travel exclusively with your own family or friends in a private air-conditioned 4x4 Land Cruiser. Your dedicated guide customizes the dune bashing intensity—gentle and smooth for kids or thrilling for adventure seekers.",
+							"Travel exclusively with your own family or friends in a private air-conditioned 4x4 Land Cruiser. Your dedicated guide customizes the Dune Bashing intensity: gentle and smooth for kids, or thrilling for adventure seekers.",
 						],
 					},
 					{
@@ -236,8 +237,8 @@ export const toursData: TourItem[] = [
 			{
 				heading: "What Makes Our Dubai Desert Safari Experience #1",
 				paragraphs: [
-					"Your journey begins in a spacious, climate-controlled 4x4 Land Cruiser heading straight into Dubai’s iconic red sand dunes. Our experienced desert guides adjust tire pressure for deep-sand grip before taking you on an adrenaline-filled dune bashing session across towering crests and golden bowls.",
-					"We pause on scenic high-dune ridges for unforgettable sunset photography and sandboarding before welcoming you into our traditional Arabian desert camp—complete with Arabic hospitality, chilled soft drinks, water bottles, henna painting, and a short camel ride around the track.",
+					"Your journey begins in a spacious, climate-controlled 4x4 Land Cruiser heading straight into Dubai’s iconic Red Sand Dunes. Our experienced Desert Guides adjust tire pressure for deep-sand grip before taking you on an adrenaline-filled Dune Bashing session across towering crests and golden bowls.",
+					"We pause on scenic high-dune ridges for unforgettable Sunset Photography and Sandboarding before welcoming you into our Traditional Arabian Desert Camp, complete with Arabic Hospitality, chilled Soft Drinks, Water Bottles, Henna Painting, and a Camel Ride around the track.",
 				],
 			},
 			{
@@ -310,157 +311,217 @@ export const toursData: TourItem[] = [
 	{
 		slug: "premium-desert-safari",
 		title: "Premium Desert Safari",
-		subtitle: "Sunset Dune Drive · VIP Majlis Camp · Live BBQ · Evening Shows",
+		subtitle: "#1 Dubai Premium Desert Safari · VIP Camp · Live Buffets & BBQ · Fireworks & Shows",
 		priceDisplay: "AED 150",
+		originalPrice: 200,
 		basePrice: 150,
 		unit: "person",
-		duration: "6 Hours",
+		duration: "8 Hours",
 		pickup: "Dubai Hotel Pickup",
-		tourType: "Luxury Evening Safari",
-		heroImage: "/images/PremiumDesert Safari/WhatsApp Image 2026-11-27 at 1.55.05 AM.webp",
+		tourType: "VIP Desert Safari",
+		heroImage: "/images/PremiumDesert Safari/17.webp",
+		videos: [
+			"https://res.cloudinary.com/dpqdendsm/video/upload/v1795872465/1127_zjemux.mov",
+			"https://res.cloudinary.com/dpqdendsm/video/upload/v1795872463/1127_3_oqvw9y.mov",
+			"https://res.cloudinary.com/dpqdendsm/video/upload/v1795872265/1_eelrdz.mp4",
+			"https://res.cloudinary.com/dpqdendsm/video/upload/v1795872456/1127_4_az89by.mov",
+			"https://res.cloudinary.com/dpqdendsm/video/upload/v1795872459/1127_2_knnhdz.mov",
+			"https://res.cloudinary.com/dpqdendsm/video/upload/v1795872463/1127_1_wmpmkp.mov",
+		],
 		images: [
-			{
-				src: "/images/PremiumDesert Safari/WhatsApp Image 2026-11-27 at 1.55.05 AM.webp",
-				alt: "4x4 Land Cruiser carving golden sand dunes at sunset",
-			},
-			{
-				src: "/images/PremiumDesert Safari/WhatsApp Image 2026-11-27 at 1.55.07 AM.webp",
-				alt: "Luxury Arabian desert camp with lantern-lit majlis seating",
-			},
-			{
-				src: "/images/PremiumDesert Safari/WhatsApp Image 2026-11-27 at 1.55.10 AM.webp",
-				alt: "Evening desert safari dining and entertainment setup",
-			},
+			{ src: "/images/PremiumDesert Safari/17.webp", alt: "Luxury VIP desert safari camp buffet and lantern dining area in Dubai" },
+			{ src: "/images/PremiumDesert Safari/1.webp", alt: "4x4 Land Cruiser carving golden sand dunes at sunset" },
+			{ src: "/images/PremiumDesert Safari/2.webp", alt: "Luxury Arabian desert camp with lantern-lit VIP seating" },
+			{ src: "/images/PremiumDesert Safari/3.webp", alt: "Premium desert safari dining and entertainment setup" },
+			{ src: "/images/PremiumDesert Safari/4.webp", alt: "Premium VIP desert camp lounge under the stars" },
+			{ src: "/images/PremiumDesert Safari/5.webp", alt: "Golden hour desert ridge views in Dubai" },
+			{ src: "/images/PremiumDesert Safari/6.webp", alt: "Live BBQ dinner and buffet at VIP desert camp" },
+			{ src: "/images/PremiumDesert Safari/8.webp", alt: "Sunset camel ride experience in Dubai desert" },
+			{ src: "/images/PremiumDesert Safari/9.webp", alt: "Traditional Arabian camp welcome and hospitality" },
+			{ src: "/images/PremiumDesert Safari/10.webp", alt: "Thrilling dune bashing in air-conditioned 4x4" },
+			{ src: "/images/PremiumDesert Safari/11.webp", alt: "Fire show performance at luxury desert camp" },
+			{ src: "/images/PremiumDesert Safari/12.webp", alt: "Tanura dance show under the Arabian night sky" },
+			{ src: "/images/PremiumDesert Safari/13.webp", alt: "Arabic costume photography and henna art at camp" },
+			{ src: "/images/PremiumDesert Safari/14.webp", alt: "Sandboarding adventure on Dubai golden dunes" },
+			{ src: "/images/PremiumDesert Safari/15.webp", alt: "Luxurious VIP sitting area in Arabian desert camp" },
+			{ src: "/images/PremiumDesert Safari/16.webp", alt: "Fireworks finale at Premium Desert Safari camp" },
 		],
 		overview: [
-			"Watch the Arabian desert transform at golden hour before unwinding at our curated luxury desert camp with VIP majlis seating.",
-			"Enjoy smooth 4x4 dune bashing, sunset photography on high red dunes, Arabic coffee and dates, a freshly grilled live BBQ buffet dinner, and traditional evening performances under the stars.",
+			"Rated #1 Dubai Premium Desert Safari for Luxury, Value & Authentic Arabian Hospitality: Experience an unforgettable 8-Hour VIP Desert Adventure with Door-to-Door 4x4 Pick-up & Drop-off, Thrilling Red-Dune Bashing, Sunset Camel Ride, and Optional Sandboarding.",
+			"Step into our Premium Top VIP Camp with Luxurious Sitting Areas, Traditional Welcome, Starters & Appetizers after sunset, Live Buffets Until Camp End, Live Veg BBQ and Non-Veg BBQ, Arabic Costume Photography, Unlimited Soft Drinks, Water, Tea & Coffee, plus Belly Dance, Fire Show, Tanura Show, and Additional Shows: Fireworks.",
 		],
 		vehicles: [
 			{
-				id: "premium-shared-6h",
-				label: "Premium VIP Camp (6 Hours)",
-				duration: "6 Hours",
+				id: "premium-shared-8h",
+				label: "VIP Desert Safari (8 Hours)",
+				duration: "8 Hours",
 				price: 150,
-				originalPrice: 150,
+				originalPrice: 200,
 				images: [
-					{
-						src: "/images/PremiumDesert Safari/WhatsApp Image 2026-11-27 at 1.55.05 AM.webp",
-						alt: "4x4 Land Cruiser carving golden sand dunes at sunset",
-					},
-					{
-						src: "/images/PremiumDesert Safari/WhatsApp Image 2026-11-27 at 1.55.07 AM.webp",
-						alt: "Luxury Arabian desert camp with lantern-lit majlis seating",
-					},
-					{
-						src: "/images/PremiumDesert Safari/WhatsApp Image 2026-11-27 at 1.55.10 AM.webp",
-						alt: "Evening desert safari dining and entertainment setup",
-					},
+					{ src: "/images/PremiumDesert Safari/17.webp", alt: "Luxury VIP desert safari camp buffet and lantern dining area in Dubai" },
+					{ src: "/images/PremiumDesert Safari/1.webp", alt: "4x4 Land Cruiser carving golden sand dunes at sunset" },
+					{ src: "/images/PremiumDesert Safari/2.webp", alt: "Luxury Arabian desert camp with lantern-lit VIP seating" },
+					{ src: "/images/PremiumDesert Safari/3.webp", alt: "Premium desert safari dining and entertainment setup" },
+					{ src: "/images/PremiumDesert Safari/4.webp", alt: "Premium VIP desert camp lounge under the stars" },
+					{ src: "/images/PremiumDesert Safari/5.webp", alt: "Golden hour desert ridge views in Dubai" },
+					{ src: "/images/PremiumDesert Safari/6.webp", alt: "Live BBQ dinner and buffet at VIP desert camp" },
+					{ src: "/images/PremiumDesert Safari/8.webp", alt: "Sunset camel ride experience in Dubai desert" },
+					{ src: "/images/PremiumDesert Safari/9.webp", alt: "Traditional Arabian camp welcome and hospitality" },
+					{ src: "/images/PremiumDesert Safari/10.webp", alt: "Thrilling dune bashing in air-conditioned 4x4" },
+					{ src: "/images/PremiumDesert Safari/11.webp", alt: "Fire show performance at luxury desert camp" },
+					{ src: "/images/PremiumDesert Safari/12.webp", alt: "Tanura dance show under the Arabian night sky" },
+					{ src: "/images/PremiumDesert Safari/13.webp", alt: "Arabic costume photography and henna art at camp" },
+					{ src: "/images/PremiumDesert Safari/14.webp", alt: "Sandboarding adventure on Dubai golden dunes" },
+					{ src: "/images/PremiumDesert Safari/15.webp", alt: "Luxurious VIP sitting area in Arabian desert camp" },
+					{ src: "/images/PremiumDesert Safari/16.webp", alt: "Fireworks finale at Premium Desert Safari camp" },
 				],
 				overview: [
-					"Watch the Arabian desert transform at golden hour before unwinding at our curated luxury desert camp with VIP majlis seating.",
-					"Enjoy smooth 4x4 dune bashing, sunset photography on high red dunes, Arabic coffee and dates, a freshly grilled live BBQ buffet dinner, and traditional evening performances under the stars.",
+					"Rated #1 Dubai Premium Desert Safari for Luxury, Value & Authentic Arabian Hospitality: Experience an unforgettable 8-Hour VIP Desert Adventure with Door-to-Door 4x4 Pick-up & Drop-off, Thrilling Red-Dune Bashing, Sunset Camel Ride, and Optional Sandboarding.",
+					"Step into our Premium Top VIP Camp with Luxurious Sitting Areas, Traditional Welcome, Starters & Appetizers after sunset, Live Buffets Until Camp End, Live Veg BBQ and Non-Veg BBQ, Arabic Costume Photography, Unlimited Soft Drinks, Water, Tea & Coffee, plus Belly Dance, Fire Show, Tanura Show, and Additional Shows: Fireworks.",
 				],
 				sections: [
 					{
-						heading: "Sunset Dunes & VIP Arabian Camp",
+						heading: "What Can You Expect from #1 Dubai Premium Desert Safari?",
 						paragraphs: [
-							"Timed for the coolest, most photogenic hours of the day, the Premium Desert Safari pairs exhilarating 4x4 dune driving with a relaxed evening at our boutique desert camp.",
-							"Upon arrival at camp, you’re welcomed with traditional Gahwa (Arabic coffee), dates, and cold refreshments before enjoying henna art and unobstructed views of the desert sunset.",
+							"Our #1 Dubai Premium Desert Safari pairs a carefully curated 8-Hour itinerary with the highest comfort standards in the UAE. From punctual Pick-up & Drop-off from your location in an air-conditioned 4x4 Land Cruiser to thrilling Dune Bashing across Dubai’s golden red dunes, every moment is designed for both adventure and relaxation.",
+							"At our Premium Top VIP Camp, you are greeted with a Traditional Welcome and escorted to a Luxurious Sitting Area away from crowded standard zones, ensuring uninterrupted views of the stage and desert sky.",
 						],
 					},
 					{
-						heading: "Live BBQ Dinner & Evening Shows",
+						heading: "Highlight Activities in Your VIP Desert Safari",
 						paragraphs: [
-							"Savor a freshly prepared BBQ buffet featuring grilled meats, vegetarian specialties, fresh salads, and Arabian desserts—served in comfortable VIP majlis seating alongside live Tanoura, fire, and cultural performances.",
+							"Key activities include Thrilling Dune Bashing in 4x4 with licensed desert drivers, scenic Sunset Photography stops on towering crests, Optional Sandboarding down soft slopes, and an authentic Camel Ride.",
+							"Inside camp, enjoy Henna Painting, Arabic Costume Photography, and four spectacular live performances under the stars: Belly Dance, Fire Show, Tanura Show, and our grand Additional Fireworks Show.",
 						],
 					},
 					{
-						heading: "What to Expect from Your Evening Safari",
+						heading: "Culinary Delights: Live BBQ Dinner & VIP Buffet Experience",
 						paragraphs: [
-							"Includes door-to-door Dubai transfers in a 4x4 Land Cruiser, high-dune sunset photography, camp hospitality, live shows, and comfortable return drop-off around 9:00 PM.",
+							"One of the signature highlights of our Dubai Premium Desert Safari is the exquisite dining experience. Start with freshly prepared Starters & Appetizers right after sunset, paired with Unlimited Soft Drinks, Water, Tea & Coffee.",
+							"Then indulge in Live Buffets Until Camp End featuring Live Veg BBQ and Non-Veg BBQ grilled to perfection by expert chefs, alongside a Top-Quality Buffet Dinner with fresh salads, Arabic specialties, and traditional desserts.",
+						],
+					},
+					{
+						heading: "Benefits of Choosing NHS Tourism’s VIP Package",
+						paragraphs: [
+							"Unlike standard crowded camps, our VIP Desert Safari gives you priority seating in a Luxurious Sitting Area, extended Live Buffets Until Camp End, top-quality food service, and all four live shows including Fireworks at one transparent price of AED 150 (down from AED 200).",
+						],
+					},
+					{
+						heading: "Essential Tips for an Unforgettable Dubai Premium Desert Safari",
+						paragraphs: [
+							"Wear breathable, comfortable clothing and bring sunglasses and a camera to capture the golden-hour dunes. Stay hydrated with our Unlimited Water and Soft Drinks throughout the 8-Hour journey, and book in advance to lock in your preferred date and VIP seating with instant WhatsApp confirmation.",
 						],
 					},
 				],
 				included: [
-					"Door-to-door Dubai hotel pickup & drop-off",
-					"Sunset 4x4 dune bashing & high-dune photo stop",
-					"Welcome Arabic coffee (Gahwa), dates & refreshments",
-					"Henna painting & sunset desert camp",
-					"Live BBQ dinner buffet & traditional desert shows",
+					"Pick-up & Drop-off (From Your Location)",
+					"Thrilling Dune Bashing in 4x4",
+					"Traditional Welcome in Camp",
+					"Camel Ride",
+					"Premium Top VIP Camp",
+					"Luxurious Sitting Area",
+					"Live Buffets Until Camp End",
+					"Live Veg BBQ and Non-Veg BBQ",
+					"Sandboarding (Optional)",
+					"Starters & Appetizers After Sunset",
+					"Buffet Dinner (Veg & Non-Veg) with Top Quality Food",
+					"Arabic Costume Photography",
+					"Unlimited Soft Drinks, Water, Tea & Coffee",
+					"Henna Painting",
+					"Belly Dance",
+					"Fire Show",
+					"Tanura Show",
+					"Additional Shows: Fireworks",
 				],
 			},
 			{
-				id: "premium-private-6h",
-				label: "Private VIP 4x4 & Camp (6 Hours)",
-				duration: "6 Hours",
+				id: "premium-private-8h",
+				label: "Private 4x4 VIP Safari (8 Hours)",
+				duration: "8 Hours",
 				price: 850,
 				originalPrice: 850,
 				images: [
-					{
-						src: "/images/PremiumDesert Safari/WhatsApp Image 2026-11-27 at 1.55.07 AM.webp",
-						alt: "Private luxury Arabian desert camp at sunset",
-					},
-					{
-						src: "/images/PremiumDesert Safari/WhatsApp Image 2026-11-27 at 1.55.05 AM.webp",
-						alt: "Private 4x4 Land Cruiser on red sand dunes",
-					},
-					{
-						src: "/images/PremiumDesert Safari/WhatsApp Image 2026-11-27 at 1.55.10 AM (1).webp",
-						alt: "VIP majlis dining under the desert stars",
-					},
+					{ src: "/images/PremiumDesert Safari/17.webp", alt: "Luxury VIP desert safari camp buffet and lantern dining area in Dubai" },
+					{ src: "/images/PremiumDesert Safari/2.webp", alt: "Private luxury Arabian desert camp at sunset" },
+					{ src: "/images/PremiumDesert Safari/1.webp", alt: "Private 4x4 Land Cruiser on red sand dunes" },
+					{ src: "/images/PremiumDesert Safari/4.webp", alt: "VIP majlis dining under the desert stars" },
+					{ src: "/images/PremiumDesert Safari/6.webp", alt: "Live BBQ dinner and buffet at VIP desert camp" },
+					{ src: "/images/PremiumDesert Safari/15.webp", alt: "Reserved luxurious sitting area in VIP camp" },
+					{ src: "/images/PremiumDesert Safari/16.webp", alt: "Fireworks finale at Premium Desert Safari camp" },
 				],
 				overview: [
-					"Upgrade to a private 4x4 Land Cruiser for up to 6 guests with reserved VIP majlis seating at our luxury evening desert camp.",
-					"Ideal for families and private groups looking for personalized dune bashing, sunset views, and table-served hospitality.",
+					"Upgrade to a Private 4x4 Land Cruiser for up to 6 Guests with a reserved Luxurious Sitting Area at our #1 Dubai Premium Top VIP Camp for a complete 8-Hour VIP Desert Safari.",
+					"Ideal for families, couples, and private groups seeking custom-paced 4x4 Dune Bashing, Sunset Views, Live Buffets Until Camp End, Live Veg & Non-Veg BBQ, and Fireworks.",
 				],
 				sections: [
 					{
-						heading: "Private Sunset Drive & Reserved VIP Lounge",
+						heading: "Private 4x4 Sunset Drive & Reserved VIP Lounge",
 						paragraphs: [
-							"Travel exclusively with your group in a private Land Cruiser, then step straight into reserved VIP majlis seating with table service for starters, Gahwa, and dates.",
+							"Travel exclusively with your group in a Private 4x4 Land Cruiser, then step straight into your reserved Luxurious Sitting Area with Traditional Welcome, Starters & Appetizers, and Unlimited Soft Drinks, Water, Tea & Coffee.",
 						],
 					},
 					{
-						heading: "Live BBQ & Cultural Performances",
+						heading: "Live Veg & Non-Veg BBQ, Shows & Fireworks",
 						paragraphs: [
-							"Enjoy priority access to the live BBQ buffet alongside front-row views of traditional Tanoura, fire show, and Arabian evening entertainment.",
-						],
-					},
-					{
-						heading: "Seamless Door-to-Door Transfers",
-						paragraphs: [
-							"Your private driver handles pickup and drop-off from any Dubai hotel, residence, or cruise terminal at your convenience.",
+							"Enjoy priority access to Live Buffets Until Camp End, Live Veg BBQ and Non-Veg BBQ, Arabic Costume Photography, Henna Painting, Belly Dance, Fire Show, Tanura Show, and Additional Shows: Fireworks.",
 						],
 					},
 				],
 				included: [
-					"Private 4x4 Land Cruiser (up to 6 guests)",
-					"Reserved VIP majlis seating & table service",
-					"Sunset dune bashing & high-dune photo stop",
-					"Henna painting & sunset desert camp",
-					"Live BBQ dinner buffet & evening shows",
+					"Private 4x4 Pick-up & Drop-off (Up to 6 Guests)",
+					"Thrilling Dune Bashing in 4x4",
+					"Traditional Welcome in Camp",
+					"Camel Ride",
+					"Premium Top VIP Camp",
+					"Reserved Luxurious Sitting Area",
+					"Live Buffets Until Camp End",
+					"Live Veg BBQ and Non-Veg BBQ",
+					"Sandboarding (Optional)",
+					"Starters & Appetizers After Sunset",
+					"Buffet Dinner (Veg & Non-Veg) with Top Quality Food",
+					"Arabic Costume Photography",
+					"Unlimited Soft Drinks, Water, Tea & Coffee",
+					"Henna Painting",
+					"Belly Dance",
+					"Fire Show",
+					"Tanura Show",
+					"Additional Shows: Fireworks",
 				],
 			},
 		],
 		sections: [
 			{
-				heading: "Sunset Dunes & VIP Arabian Camp",
+				heading: "What Can You Expect from #1 Dubai Premium Desert Safari?",
 				paragraphs: [
-					"Timed for the coolest, most photogenic hours of the day, the Premium Desert Safari pairs exhilarating 4x4 dune driving with a relaxed evening at our boutique desert camp.",
-					"Upon arrival at camp, you’re welcomed with traditional Gahwa (Arabic coffee), dates, and cold refreshments before enjoying henna art and unobstructed views of the desert sunset.",
+					"Our #1 Dubai Premium Desert Safari pairs a carefully curated 8-Hour itinerary with the highest comfort standards in the UAE. From punctual Pick-up & Drop-off from your location in an air-conditioned 4x4 Land Cruiser to thrilling Dune Bashing across Dubai’s golden red dunes, every moment is designed for both adventure and relaxation.",
+					"At our Premium Top VIP Camp, you are greeted with a Traditional Welcome and escorted to a Luxurious Sitting Area away from crowded standard zones, ensuring uninterrupted views of the stage and desert sky.",
 				],
 			},
 			{
-				heading: "Live BBQ Dinner & Evening Shows",
+				heading: "Highlight Activities in Your VIP Desert Safari",
 				paragraphs: [
-					"Savor a freshly prepared BBQ buffet featuring grilled meats, vegetarian specialties, fresh salads, and Arabian desserts—served in comfortable VIP majlis seating alongside live Tanoura, fire, and cultural performances.",
+					"Key activities include Thrilling Dune Bashing in 4x4 with licensed desert drivers, scenic Sunset Photography stops on towering crests, Optional Sandboarding down soft slopes, and an authentic Camel Ride.",
+					"Inside camp, enjoy Henna Painting, Arabic Costume Photography, and four spectacular live performances under the stars: Belly Dance, Fire Show, Tanura Show, and our grand Additional Fireworks Show.",
 				],
 			},
 			{
-				heading: "What to Expect from Your Evening Safari",
+				heading: "Culinary Delights: Live BBQ Dinner & VIP Buffet Experience",
 				paragraphs: [
-					"Includes door-to-door Dubai transfers in a 4x4 Land Cruiser, high-dune sunset photography, camp hospitality, live shows, and comfortable return drop-off around 9:00 PM.",
+					"One of the signature highlights of our Dubai Premium Desert Safari is the exquisite dining experience. Start with freshly prepared Starters & Appetizers right after sunset, paired with Unlimited Soft Drinks, Water, Tea & Coffee.",
+					"Then indulge in Live Buffets Until Camp End featuring Live Veg BBQ and Non-Veg BBQ grilled to perfection by expert chefs, alongside a Top-Quality Buffet Dinner with fresh salads, Arabic specialties, and traditional desserts.",
+				],
+			},
+			{
+				heading: "Benefits of Choosing NHS Tourism’s VIP Package",
+				paragraphs: [
+					"Unlike standard crowded camps, our VIP Desert Safari gives you priority seating in a Luxurious Sitting Area, extended Live Buffets Until Camp End, top-quality food service, and all four live shows including Fireworks at one transparent price of AED 150 (down from AED 200).",
+				],
+			},
+			{
+				heading: "Essential Tips for an Unforgettable Dubai Premium Desert Safari",
+				paragraphs: [
+					"Wear breathable, comfortable clothing and bring sunglasses and a camera to capture the golden-hour dunes. Stay hydrated with our Unlimited Water and Soft Drinks throughout the 8-Hour journey, and book in advance to lock in your preferred date and VIP seating with instant WhatsApp confirmation.",
 				],
 			},
 		],
@@ -472,36 +533,49 @@ export const toursData: TourItem[] = [
 			},
 			{
 				label: "Duration",
-				value: "6 Hours",
-				items: ["6 Hours", "Golden-hour departure to evening return"],
+				value: "8 Hours",
+				items: ["8 Hours", "Pickup to return drop-off"],
 			},
 			{
 				label: "Dune & Sunset",
-				value: "Sunset Dune Drive",
-				items: ["Sunset 4x4 dune bashing", "High-dune golden hour photography"],
+				value: "4x4 Dune Bashing & Camel Ride",
+				items: ["Thrilling Dune Bashing in 4x4", "Sandboarding (Optional)", "Camel Ride"],
 			},
 			{
 				label: "Camp & Dining",
-				value: "VIP Majlis & BBQ",
-				items: ["VIP majlis seating", "Arabic coffee (Gahwa) & dates", "Live BBQ buffet (Veg & Non-Veg)"],
+				value: "Premium Top VIP Camp",
+				items: ["Luxurious Sitting Area", "Live Buffets Until Camp End", "Live Veg & Non-Veg BBQ", "Starters & Buffet Dinner"],
 			},
 			{
 				label: "Entertainment",
-				value: "Evening Shows",
-				items: ["Tanoura Show", "Fire Show", "Henna painting"],
+				value: "Shows & Fireworks",
+				items: ["Belly Dance", "Fire Show", "Tanura Show", "Additional Shows: Fireworks"],
 			},
 		],
 		included: [
-			"Door-to-door Dubai hotel pickup & drop-off",
-			"Sunset 4x4 dune bashing & high-dune photo stop",
-			"Welcome Arabic coffee (Gahwa), dates & refreshments",
-			"Henna painting & sunset desert camp",
-			"Live BBQ dinner buffet & traditional desert shows",
+			"Pick-up & Drop-off (From Your Location)",
+			"Thrilling Dune Bashing in 4x4",
+			"Traditional Welcome in Camp",
+			"Camel Ride",
+			"Premium Top VIP Camp",
+			"Luxurious Sitting Area",
+			"Live Buffets Until Camp End",
+			"Live Veg BBQ and Non-Veg BBQ",
+			"Sandboarding (Optional)",
+			"Starters & Appetizers After Sunset",
+			"Buffet Dinner (Veg & Non-Veg) with Top Quality Food",
+			"Arabic Costume Photography",
+			"Unlimited Soft Drinks, Water, Tea & Coffee",
+			"Henna Painting",
+			"Belly Dance",
+			"Fire Show",
+			"Tanura Show",
+			"Additional Shows: Fireworks",
 		],
 		excluded: [
-			"Personal travel and accident insurance",
-			"Alcoholic beverages or premium shisha table service",
-			"Gratuities for the guide (optional)",
+			"ATV Quad Bike Ride",
+			"Souvenir",
+			"Beverage Alcohol",
 		],
 	},
 	{
@@ -509,7 +583,7 @@ export const toursData: TourItem[] = [
 		title: "Buggy Rides",
 		subtitle: "2 Seater & 4 Seater · Self-Drive · Full Safety Gear",
 		priceDisplay: "AED 799",
-		originalPrice: 850,
+		originalPrice: 900,
 		basePrice: 799,
 		unit: "buggy",
 		duration: "",
@@ -540,7 +614,7 @@ export const toursData: TourItem[] = [
 				label: "2 Seater",
 				duration: "",
 				price: 799,
-				originalPrice: 850,
+				originalPrice: 900,
 				images: [
 					{
 						src: "/images/buggyrides/CAN-AM Maverick/buggyride1.webp",
@@ -574,7 +648,7 @@ export const toursData: TourItem[] = [
 					{
 						heading: "Why Choose a Self-Drive Dune Buggy 2 Seater?",
 						paragraphs: [
-							"Ideal for solo riders or couples, the 2-Seater buggy combines nimble cornering with long-travel desert suspension—letting you conquer steep dunes and pause for scenic photography along the way.",
+							"Ideal for solo riders or couples, the 2-Seater buggy combines nimble cornering with long-travel desert suspension, letting you conquer steep dunes and pause for scenic photography along the way.",
 						],
 					},
 					{
@@ -617,7 +691,7 @@ export const toursData: TourItem[] = [
 					},
 				],
 				overview: [
-					"Share the adrenaline together in our flagship 4-Seater dune buggy—built for families and groups who want pure desert power in one vehicle.",
+					"Share the adrenaline together in our flagship 4-Seater dune buggy, built for families and groups who want pure desert power in one vehicle.",
 					"Equipped with 4-point racing harnesses, full roll cage, Fox suspension, and effortless automatic transmission, no driving license is required.",
 				],
 				sections: [
@@ -665,7 +739,7 @@ export const toursData: TourItem[] = [
 			{
 				heading: "Why Choose a Self-Drive Dune Buggy 2 Seater?",
 				paragraphs: [
-					"Ideal for solo riders or couples, the 2-Seater buggy combines nimble cornering with long-travel desert suspension—letting you conquer steep dunes and pause for scenic photography along the way.",
+					"Ideal for solo riders or couples, the 2-Seater buggy combines nimble cornering with long-travel desert suspension, letting you conquer steep dunes and pause for scenic photography along the way.",
 				],
 			},
 		],
@@ -707,170 +781,172 @@ export const toursData: TourItem[] = [
 	{
 		slug: "quad-biking",
 		title: "Quad Biking",
-		subtitle: "Yamaha Raptor 700R · Open Dunes · Safety Gear · Guided Trail",
-		priceDisplay: "AED 700",
-		basePrice: 700,
+		subtitle: "#1 Quad Biking in Dubai · Yamaha Raptor 700R · Polaris RZR 1000cc · Open Red Dunes",
+		priceDisplay: "AED 550",
+		originalPrice: 600,
+		basePrice: 550,
 		unit: "rider",
-		duration: "60 Mins Ride",
+		duration: "1 Hour",
 		pickup: "Dubai Hotel Pickup",
-		tourType: "Sport Quad Adventure",
-		heroImage: "/images/quadbiking/Raptor 700 R/WhatsApp Image 2026-11-26 at 3.04.20 AM.webp",
+		tourType: "Sport Quad & Off-Road",
+		heroImage: "/images/quadbiking/Raptor 700 R/1.webp",
+		videos: [
+			"https://res.cloudinary.com/dpqdendsm/video/upload/v1795884745/1128_1_f99nkr.mov",
+			"https://res.cloudinary.com/dpqdendsm/video/upload/v1795884052/1128_2_m6pemg.mov",
+		],
 		images: [
-			{
-				src: "/images/quadbiking/Raptor 700 R/WhatsApp Image 2026-11-26 at 3.04.20 AM.webp",
-				alt: "Yamaha Raptor 700R sport quad bike on Dubai dunes",
-			},
-			{
-				src: "/images/quadbiking/Raptor 700 R/WhatsApp Image 2026-11-26 at 3.04.20 AM (1).webp",
-				alt: "Rider tearing across open red sand dunes on Raptor 700R",
-			},
-			{
-				src: "/images/quadbiking/Raptor 700 R/WhatsApp Image 2026-11-26 at 3.04.20 AM (3).webp",
-				alt: "Fleet of Yamaha Raptor 700R quads ready in Dubai desert",
-			},
+			{ src: "/images/quadbiking/Raptor 700 R/1.webp", alt: "Yamaha Raptor 700R sport quad bike on Dubai red dunes" },
+			{ src: "/images/quadbiking/Raptor 700 R/2.webp", alt: "Rider tearing across open sand dunes on Raptor 700R in Dubai" },
+			{ src: "/images/quadbiking/Raptor 700 R/3.webp", alt: "Fleet of Yamaha Raptor 700R quads ready in Dubai desert" },
+			{ src: "/images/quadbiking/Raptor 700 R/5.webp", alt: "Guided Yamaha Raptor 700R quad biking trail in Dubai" },
+			{ src: "/images/quadbiking/Raptor 700 R/6.webp", alt: "Sport quad biking across golden Dubai desert ridges" },
+			{ src: "/images/quadbiking/Raptor 700 R/7.webp", alt: "High-performance Yamaha Raptor 700R in Lahbab dunes" },
+			{ src: "/images/quadbiking/Raptor 700 R/8.webp", alt: "Sunset quad biking tour on Yamaha Raptor 700R" },
+			{ src: "/images/quadbiking/Raptor 700 R/9.webp", alt: "Open desert quad bike track in Dubai" },
+			{ src: "/images/quadbiking/Raptor 700 R/10.webp", alt: "NHS Tourism Yamaha Raptor 700R desert lineup" },
 		],
 		overview: [
-			"Feel pure desert adrenaline on a Yamaha Raptor 700R, engineered for steep climbs, sweeping dune ridges, and responsive off-road handling.",
-			"Tailored for both first-time riders and experienced enthusiasts, every session begins with a hands-on orientation and safety briefing from our desert guides before heading into the open sands.",
+			"Experience #1 Quad Biking in Dubai aboard the legendary Yamaha Raptor 700R for a full 1-Hour Open-Desert Ride, engineered for steep dune climbs, sweeping ridges, and razor-sharp off-road control.",
+			"Tailored for both first-time riders and seasoned enthusiasts, every session includes a hands-on safety briefing, sanitized helmet, goggles, gloves, and an expert desert guide.",
 		],
 		vehicles: [
 			{
-				id: "raptor-700r-60m",
-				label: "Yamaha Raptor 700R (60 Mins)",
-				duration: "60 Mins",
-				price: 700,
-				originalPrice: 700,
+				id: "raptor-700r-1h",
+				label: "Yamaha Raptor 700R (1 Hour)",
+				duration: "1 Hour",
+				price: 550,
+				originalPrice: 600,
+				videos: [
+					"https://res.cloudinary.com/dpqdendsm/video/upload/v1795884745/1128_1_f99nkr.mov",
+					"https://res.cloudinary.com/dpqdendsm/video/upload/v1795884052/1128_2_m6pemg.mov",
+				],
 				images: [
-					{
-						src: "/images/quadbiking/Raptor 700 R/WhatsApp Image 2026-11-26 at 3.04.20 AM.webp",
-						alt: "Yamaha Raptor 700R sport quad bike on Dubai dunes",
-					},
-					{
-						src: "/images/quadbiking/Raptor 700 R/WhatsApp Image 2026-11-26 at 3.04.20 AM (1).webp",
-						alt: "Rider tearing across open red sand dunes on Raptor 700R",
-					},
-					{
-						src: "/images/quadbiking/Raptor 700 R/WhatsApp Image 2026-11-26 at 3.04.20 AM (3).webp",
-						alt: "Fleet of Yamaha Raptor 700R quads ready in Dubai desert",
-					},
+					{ src: "/images/quadbiking/Raptor 700 R/1.webp", alt: "Yamaha Raptor 700R sport quad bike on Dubai red dunes" },
+					{ src: "/images/quadbiking/Raptor 700 R/2.webp", alt: "Rider tearing across open sand dunes on Raptor 700R in Dubai" },
+					{ src: "/images/quadbiking/Raptor 700 R/3.webp", alt: "Fleet of Yamaha Raptor 700R quads ready in Dubai desert" },
+					{ src: "/images/quadbiking/Raptor 700 R/5.webp", alt: "Guided Yamaha Raptor 700R quad biking trail in Dubai" },
+					{ src: "/images/quadbiking/Raptor 700 R/6.webp", alt: "Sport quad biking across golden Dubai desert ridges" },
+					{ src: "/images/quadbiking/Raptor 700 R/7.webp", alt: "High-performance Yamaha Raptor 700R in Lahbab dunes" },
+					{ src: "/images/quadbiking/Raptor 700 R/8.webp", alt: "Sunset quad biking tour on Yamaha Raptor 700R" },
+					{ src: "/images/quadbiking/Raptor 700 R/9.webp", alt: "Open desert quad bike track in Dubai" },
+					{ src: "/images/quadbiking/Raptor 700 R/10.webp", alt: "NHS Tourism Yamaha Raptor 700R desert lineup" },
 				],
 				overview: [
-					"Feel pure desert adrenaline on a Yamaha Raptor 700R, engineered for steep climbs, sweeping dune ridges, and responsive off-road handling.",
-					"Tailored for both first-time riders and experienced enthusiasts, every session begins with a hands-on orientation and safety briefing from our desert guides before heading into the open sands.",
+					"Experience #1 Quad Biking in Dubai aboard the legendary Yamaha Raptor 700R for a full 1-Hour Open-Desert Ride, engineered for steep dune climbs, sweeping ridges, and razor-sharp off-road control.",
+					"Tailored for both first-time riders and seasoned enthusiasts, every session includes a hands-on safety briefing, sanitized helmet, goggles, gloves, and an expert desert guide.",
 				],
 				sections: [
 					{
-						heading: "Yamaha Raptor 700R Open-Dune Performance",
+						heading: "#1 Yamaha Raptor 700R Open-Dune Performance in Dubai",
 						paragraphs: [
-							"The Raptor 700R delivers crisp torque and agile balance across soft desert sand. Our guides inspect every machine before your ride and guide you along scenic open-desert loops with plenty of room to climb and carve.",
-							"Halfway through the session, we pause at a high dune ridge for chilled water and sunset or morning desert photography.",
+							"The Yamaha Raptor 700R is the gold standard for Dubai desert quad biking, delivering crisp 686cc torque and agile balance across deep red sand. Our technicians inspect every machine before your ride, and our guides lead you across open-desert loops with plenty of room to climb and carve.",
+							"Midway through your 1-Hour adventure, we pause at a towering dune ridge for chilled bottled water and unforgettable Dubai desert photography.",
 						],
 					},
 					{
-						heading: "Guided Routes for Beginners & Pros",
+						heading: "Guided Routes for Beginners & Experienced Riders",
 						paragraphs: [
-							"New riders start on wide, forgiving sand flats to build confidence before tackling larger dunes, while experienced riders can opt for a faster-paced ridge route—all with full helmet, goggles, and guide escort included.",
+							"New riders begin on wide, forgiving sand flats to build confidence before tackling higher dunes, while experienced riders can follow a faster-paced ridge route, all with full protective gear and dedicated guide escort included.",
 						],
 					},
 					{
-						heading: "What to Expect on Your Quad Biking Tour",
+						heading: "What to Expect on Your 1-Hour Raptor 700R Tour",
 						paragraphs: [
-							"Includes Dubai hotel pickup and drop-off, sanitized protective gear, a 60-minute guided ride across open red dunes, and chilled refreshments.",
+							"Enjoy optional round-trip Dubai hotel pickup and drop-off, sanitized helmet, dust goggles, and gloves, 60 full minutes of guided Raptor 700R riding across open red dunes, and chilled refreshments at AED 550 (down from AED 600).",
 						],
 					},
 				],
 				included: [
-					"Round-trip Dubai hotel pickup & drop-off",
-					"1-hour guided Yamaha Raptor 700R ride",
-					"Sanitized helmet, goggles & protective gloves",
-					"Hands-on safety briefing before departure",
-					"Chilled bottled water & desert photo stops",
+					"1-Hour Guided Yamaha Raptor 700R Ride",
+					"Round-Trip Dubai Hotel Pickup & Drop-off",
+					"Sanitized Helmet, Dust Goggles & Protective Gloves",
+					"Hands-on Safety Briefing Before Departure",
+					"Chilled Bottled Water & High-Dune Photo Stops",
 				],
 			},
 			{
-				id: "polaris-rzr-60m",
-				label: "Polaris RZR 1000cc (60 Mins)",
-				duration: "60 Mins",
-				price: 700,
-				originalPrice: 700,
+				id: "polaris-rzr-30m",
+				label: "Polaris RZR (30 Minutes)",
+				duration: "30 Minutes",
+				price: 600,
+				originalPrice: 650,
+				videos: [
+					"https://res.cloudinary.com/dpqdendsm/video/upload/v1795883330/1128_ufyurd.mov",
+					"https://res.cloudinary.com/dpqdendsm/video/upload/v1795884009/1128_1_mq1b6v.mov",
+				],
 				images: [
-					{
-						src: "/images/quadbiking/PolarisRZR/75b28318-8637-475d-940a-8f5f5af1d017.webp",
-						alt: "Polaris RZR 1000cc off-road ride in Dubai desert",
-					},
-					{
-						src: "/images/quadbiking/PolarisRZR/b23645df-d586-47ef-8710-85760bb18ba7.webp",
-						alt: "Polaris RZR parked overlooking Dubai sand dunes",
-					},
-					{
-						src: "/images/quadbiking/Raptor 700 R/WhatsApp Image 2026-11-26 at 3.04.20 AM (2).webp",
-						alt: "Open red sand dunes in Dubai desert",
-					},
+					{ src: "/images/quadbiking/PolarisRZR/1.webp", alt: "Polaris RZR 1000cc off-road ride in Dubai red dunes" },
+					{ src: "/images/quadbiking/PolarisRZR/2.webp", alt: "Polaris RZR parked overlooking Dubai sand dunes" },
+					{ src: "/images/quadbiking/PolarisRZR/3.webp", alt: "Polaris RZR carving high desert ridges in Dubai" },
+					{ src: "/images/quadbiking/PolarisRZR/4.webp", alt: "Guided Polaris RZR off-road desert adventure in Dubai" },
+					{ src: "/images/quadbiking/PolarisRZR/5.webp", alt: "Polaris RZR 1000cc suspension tackling steep sand dunes" },
+					{ src: "/images/quadbiking/PolarisRZR/6.webp", alt: "Open-desert Polaris RZR trail at golden hour" },
+					{ src: "/images/quadbiking/PolarisRZR/7.webp", alt: "NHS Tourism Polaris RZR fleet ready for desert ride" },
 				],
 				overview: [
-					"Prefer a roll-cage off-road trail? Experience our Polaris RZR 1000cc across 60 minutes of open desert ridges with a dedicated guide.",
-					"Equipped with bucket seats, 4-point harnesses, and automatic transmission for effortless dune handling.",
+					"Prefer a roll-cage 1000cc side-by-side thrill? Command our Polaris RZR for an action-packed 30-Minute Open-Desert Ride across Dubai’s towering red dunes with a dedicated lead guide.",
+					"Equipped with bucket seats, 4-point racing harnesses, long-travel suspension, and automatic transmission for effortless, high-power dune handling at AED 600 (down from AED 650).",
 				],
 				sections: [
 					{
-						heading: "Polaris RZR 1000cc Trail Experience",
+						heading: "#1 Polaris RZR 1000cc Dubai Desert Trail",
 						paragraphs: [
-							"Carve through sweeping desert valleys and high dune crests in a responsive 1000cc Polaris RZR guided by our experienced desert guides.",
+							"Built for pure desert power and stability, the Polaris RZR 1000cc lets you carve through sweeping valleys and climb high dune crests with confidence. Automatic transmission makes it easy to drive for beginners and thrilling for off-road enthusiasts.",
 						],
 					},
 					{
-						heading: "Safety Gear & Briefing Included",
+						heading: "Full Roll-Cage Safety & Protective Gear Included",
 						paragraphs: [
-							"Every ride includes sanitized helmets, dust goggles, gloves, and a full safety orientation before heading out onto the dunes.",
+							"Every 30-Minute Polaris RZR session includes a reinforced steel roll cage, 4-point safety harnesses, sanitized helmets, dust goggles, gloves, and a complete pre-ride briefing from our experienced desert guides.",
 						],
 					},
 					{
-						heading: "What to Expect",
+						heading: "What to Expect on Your 30-Minute Polaris RZR Ride",
 						paragraphs: [
-							"Enjoy Dubai hotel transfers, 60 minutes of guided off-road driving, ridge photo stops, and chilled bottled water.",
+							"Includes round-trip Dubai hotel transfers, 30 minutes of guided Polaris RZR driving across open red dunes, scenic ridge photo stops, and chilled bottled water.",
 						],
 					},
 				],
 				included: [
-					"Round-trip Dubai hotel pickup & drop-off",
-					"1-hour guided Polaris RZR 1000cc ride",
-					"Sanitized helmet, goggles & protective gloves",
-					"Hands-on safety briefing before departure",
-					"Chilled bottled water & desert photo stops",
+					"30-Minute Guided Polaris RZR 1000cc Ride",
+					"Round-Trip Dubai Hotel Pickup & Drop-off",
+					"Full Roll Cage, Bucket Seats & 4-Point Harness",
+					"Sanitized Helmet, Dust Goggles & Protective Gloves",
+					"Chilled Bottled Water & Scenic Dune Photo Stops",
 				],
 			},
 		],
 		sections: [
 			{
-				heading: "Yamaha Raptor 700R Open-Dune Performance",
+				heading: "#1 Yamaha Raptor 700R Open-Dune Performance in Dubai",
 				paragraphs: [
-					"The Raptor 700R delivers crisp torque and agile balance across soft desert sand. Our guides inspect every machine before your ride and guide you along scenic open-desert loops with plenty of room to climb and carve.",
-					"Halfway through the session, we pause at a high dune ridge for chilled water and sunset or morning desert photography.",
+					"The Yamaha Raptor 700R is the gold standard for Dubai desert quad biking, delivering crisp 686cc torque and agile balance across deep red sand. Our technicians inspect every machine before your ride, and our guides lead you across open-desert loops with plenty of room to climb and carve.",
+					"Midway through your 1-Hour adventure, we pause at a towering dune ridge for chilled bottled water and unforgettable Dubai desert photography.",
 				],
 			},
 			{
-				heading: "Guided Routes for Beginners & Pros",
+				heading: "Guided Routes for Beginners & Experienced Riders",
 				paragraphs: [
-					"New riders start on wide, forgiving sand flats to build confidence before tackling larger dunes, while experienced riders can opt for a faster-paced ridge route—all with full helmet, goggles, and guide escort included.",
+					"New riders begin on wide, forgiving sand flats to build confidence before tackling higher dunes, while experienced riders can follow a faster-paced ridge route, all with full protective gear and dedicated guide escort included.",
 				],
 			},
 			{
-				heading: "What to Expect on Your Quad Biking Tour",
+				heading: "What to Expect on Your 1-Hour Raptor 700R Tour",
 				paragraphs: [
-					"Includes Dubai hotel pickup and drop-off, sanitized protective gear, a 60-minute guided ride across open red dunes, and chilled refreshments.",
+					"Enjoy optional round-trip Dubai hotel pickup and drop-off, sanitized helmet, dust goggles, and gloves, 60 full minutes of guided Raptor 700R riding across open red dunes, and chilled refreshments at AED 550 (down from AED 600).",
 				],
 			},
 		],
 		highlights: [
 			{
 				label: "Machine",
-				value: "Sport Quad & Off-Road",
-				items: ["Yamaha Raptor 700R Sport Quad", "Polaris RZR 1000cc option"],
+				value: "Yamaha Raptor 700R & Polaris RZR",
+				items: ["Yamaha Raptor 700R (1 Hour)", "Polaris RZR 1000cc (30 Minutes)"],
 			},
 			{
 				label: "Riding Duration",
-				value: "60 Minutes",
-				items: ["60 minutes open desert trail", "Morning, afternoon & sunset slots"],
+				value: "1 Hour / 30 Mins",
+				items: ["1 Hour on Yamaha Raptor 700R", "30 Minutes on Polaris RZR"],
 			},
 			{
 				label: "Skill Level",
@@ -884,16 +960,135 @@ export const toursData: TourItem[] = [
 			},
 		],
 		included: [
-			"Round-trip Dubai hotel pickup & drop-off",
-			"1-hour guided Yamaha Raptor 700R ride",
-			"Sanitized helmet, goggles & protective gloves",
-			"Hands-on safety briefing before departure",
-			"Chilled bottled water & desert photo stops",
+			"1-Hour Guided Yamaha Raptor 700R Ride",
+			"Round-Trip Dubai Hotel Pickup & Drop-off",
+			"Sanitized Helmet, Dust Goggles & Protective Gloves",
+			"Hands-on Safety Briefing Before Departure",
+			"Chilled Bottled Water & High-Dune Photo Stops",
 		],
 		excluded: [
 			"Personal travel and accident insurance",
 			"Meals beyond provided chilled refreshments",
 			"Gratuities for the guide (optional)",
+		],
+	},
+	{
+		slug: "camel-ride",
+		title: "Camel Ride",
+		subtitle: "#1 Dubai Camel Ride · 15-Minute Red Dunes Trek · Sunset Photo Stops · Bedouin Heritage",
+		priceDisplay: "AED 35",
+		originalPrice: 50,
+		basePrice: 35,
+		unit: "person",
+		duration: "15 Minutes",
+		pickup: "Dubai",
+		tourType: "Traditional Camel Trek",
+		heroImage: "/images/Camelride/1.webp",
+		videos: [
+			"https://res.cloudinary.com/dpqdendsm/video/upload/v1795872456/1127_4_az89by.mov",
+		],
+		images: [
+			{
+				src: "/images/Camelride/1.webp",
+				alt: "Guided Dubai camel ride trek across golden Arabian red sand dunes",
+			},
+			{
+				src: "/images/Camelride/2.webp",
+				alt: "Tourists enjoying #1 Dubai desert safari camel ride at golden hour",
+			},
+			{
+				src: "/images/Camelride/3.webp",
+				alt: "Traditional Bedouin camel caravan walking over Dubai desert dunes",
+			},
+			{
+				src: "/images/Camelride/4.webp",
+				alt: "Scenic sunset camel riding experience in Dubai desert safari",
+			},
+			{
+				src: "/images/Camelride/5.webp",
+				alt: "Family-friendly 15-minute camel ride with experienced handler in Dubai",
+			},
+		],
+		overview: [
+			"Rated #1 Camel Ride Experience in Dubai Desert Safari — just AED 35 per person for 15 minutes. Embark on an authentic Arabian journey across Dubai’s mesmerizing red sand dunes aboard a gentle, well-cared-for camel led by an experienced Bedouin handler.",
+			"Experience the timeless charm of a Dubai camel ride tour as the gentle sway of the camel and serene desert horizons immerse you in rich Emirati heritage. Perfect for families, couples, and solo travelers looking for unforgettable desert photography, morning or sunset views, and seamless add-ons like 4x4 dune bashing, sandboarding, and quad biking.",
+		],
+		sections: [
+			{
+				heading: "#1 Camel Ride Tour in Dubai — Authentic Arabian Heritage",
+				paragraphs: [
+					"Exploring the Arabian desert on a camel offers a unique, elevated perspective of Dubai’s vast golden dunes and breathtaking scenery. As you ride across the tranquil red sands for 15 unforgettable minutes, you connect directly with the region’s nomadic Bedouin history and natural beauty.",
+					"Whether you choose a crisp morning camel trek or a golden-hour sunset camel ride in Dubai, the rhythmic pace and peaceful surroundings create a serene atmosphere that stands out as a must-do highlight of any Dubai desert safari.",
+				],
+			},
+			{
+				heading: "How to Book the Best Camel Riding Tour in Dubai",
+				paragraphs: [
+					"Booking the #1 camel riding tour in Dubai starts with transparent pricing, experienced handlers, and flexible scheduling. At AED 35 per person for 15 minutes, NHS Tourism gives you instant confirmation, clear safety briefings, and zero hidden charges.",
+					"Want to make the most of your desert adventure? Pair your 15-minute camel ride with thrilling 4x4 dune bashing, sandboarding, or a Bedouin camp dinner, or book it as a standalone desert highlight with optional hotel pickup and drop-off.",
+				],
+			},
+			{
+				heading: "What to Expect During Your Dubai Camel Safari",
+				paragraphs: [
+					"Upon arrival at our traditional desert camp or designated meeting point, our friendly camel handlers greet you with a short briefing on camel riding techniques and safety so first-time riders feel completely comfortable.",
+					"Once mounted, enjoy a scenic 15-minute camel trek across the sweeping red dunes with dedicated photo opportunities with the camels, complimentary refreshments (water, Arabic tea, or coffee), and the option to extend your visit with morning sunrise views, falcon interaction, sandboarding, or evening Bedouin camp entertainment.",
+				],
+			},
+			{
+				heading: "How to Optimize Your Camel Ride Experience in Dubai",
+				paragraphs: [
+					"Wear comfortable, breathable clothing, sturdy closed-toe shoes or secure sandals, and sunglasses for your desert ride. Morning camel safaris offer cool temperatures and soft sunrise colors, while late-afternoon rides reward you with dramatic sunset silhouettes across the dunes.",
+					"Looking for extra adrenaline? Combine your serene camel trekking session with high-speed quad biking, dune buggy rides, or a 4x4 Dubai desert safari for the ultimate balance of adventure and relaxation.",
+				],
+			},
+		],
+		highlights: [
+			{
+				label: "Price & Duration",
+				value: "AED 35 / 15 Mins",
+				items: [
+					"AED 35 per person (was AED 50)",
+					"15-minute guided desert camel trek",
+				],
+			},
+			{
+				label: "Best For",
+				value: "All Ages & Families",
+				items: [
+					"Gentle, well-trained camels",
+					"Ideal for couples, kids & groups",
+				],
+			},
+			{
+				label: "Photo Stops",
+				value: "Dune Ridge Views",
+				items: [
+					"Dedicated camel photo opportunities",
+					"Morning & golden-hour sunset slots",
+				],
+			},
+			{
+				label: "Add-On Options",
+				value: "Full Safari Upgrades",
+				items: [
+					"4x4 Dune Bashing & Sandboarding",
+					"Bedouin Camp, BBQ & Quad Biking",
+				],
+			},
+		],
+		included: [
+			"15-minute camel ride in the Dubai desert",
+			"Experienced camel handler & guide",
+			"Briefing on camel riding techniques and safety",
+			"Refreshments such as chilled water, tea, or coffee",
+			"Photo opportunities with the camels on scenic dunes",
+			"Transportation to and from the starting point (optional pickup)",
+		],
+		excluded: [
+			"Personal expenses such as souvenirs",
+			"Evening BBQ dinner (available with Desert Safari upgrade)",
+			"Gratuities for handlers (optional)",
 		],
 	},
 ];
