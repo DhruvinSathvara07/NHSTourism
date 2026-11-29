@@ -1,3 +1,28 @@
+import fs from "node:fs";
+import path from "node:path";
+
+const IMAGE_EXTENSIONS = new Set([".webp", ".jpg", ".jpeg", ".png", ".avif"]);
+
+/**
+ * Dynamically reads all image files from `public/images/<folder>` in natural order.
+ * Adding or removing files in that folder automatically updates tour galleries with no blank gaps.
+ */
+function getFolderImages(
+	folder: string,
+	altPrefix: string,
+): { src: string; alt: string }[] {
+	const dir = path.join(process.cwd(), "public", "images", folder);
+	if (!fs.existsSync(dir)) return [];
+	return fs
+		.readdirSync(dir)
+		.filter((file) => IMAGE_EXTENSIONS.has(path.extname(file).toLowerCase()))
+		.sort((a, b) => a.localeCompare(b, undefined, { numeric: true, sensitivity: "base" }))
+		.map((file, idx) => ({
+			src: `/images/${folder}/${file}`,
+			alt: `${altPrefix} (${idx + 1})`,
+		}));
+}
+
 export interface TourSection {
 	heading: string;
 	paragraphs: string[];
@@ -42,6 +67,7 @@ export interface TourItem {
 	highlights: TourHighlight[];
 	included: string[];
 	excluded: string[];
+	faqs?: { question: string; answer: string }[];
 }
 
 export const toursData: TourItem[] = [
@@ -55,7 +81,7 @@ export const toursData: TourItem[] = [
 		unit: "person",
 		duration: "8 Hours",
 		pickup: "Dubai",
-		tourType: "4x4 Desert Adventure",
+		tourType: "Adventure",
 		heroImage: "/images/DesertSafari/7.webp",
 		videos: [
 			"https://res.cloudinary.com/dpqdendsm/video/upload/v1795872265/1_eelrdz.mp4",
@@ -65,25 +91,10 @@ export const toursData: TourItem[] = [
 			"https://res.cloudinary.com/dpqdendsm/video/upload/v1795872465/1127_zjemux.mov",
 			"https://res.cloudinary.com/dpqdendsm/video/upload/v1795872463/1127_3_oqvw9y.mov",
 		],
-		images: [
-			{ src: "/images/DesertSafari/1.webp", alt: "4x4 Land Cruiser dune bashing across Dubai red sand dunes" },
-			{ src: "/images/DesertSafari/4.webp", alt: "Desert safari 4x4 adventure in golden Dubai sands" },
-			{ src: "/images/DesertSafari/7.webp", alt: "NHS Tourism 4x4 SUV across golden Dubai dunes" },
-			{ src: "/images/DesertSafari/8.webp", alt: "Guided 4x4 desert tour in Dubai" },
-			{ src: "/images/DesertSafari/14.webp", alt: "4x4 Land Cruiser climbing Dubai red sand dunes" },
-			{ src: "/images/DesertSafari/11.webp", alt: "Evening desert safari landscape in Dubai" },
-			{ src: "/images/DesertSafari/12.webp", alt: "Dubai desert safari ridge adventure" },
-			{ src: "/images/DesertSafari/13.webp", alt: "4x4 desert safari fleet on golden dunes" },
-			{ src: "/images/DesertSafari/5.webp", alt: "Desert sunset dunes and camp view in Dubai" },
-			{ src: "/images/DesertSafari/6.webp", alt: "Sunset desert safari ridge view in Dubai" },
-			{ src: "/images/DesertSafari/9.webp", alt: "Golden hour desert ridge views in Dubai" },
-			{ src: "/images/DesertSafari/10.webp", alt: "Arabian desert safari camp experience in Dubai" },
-			{ src: "/images/DesertSafari/2.webp", alt: "Dubai red sand dunes 4x4 adventure" },
-			{ src: "/images/DesertSafari/3.webp", alt: "Arabian desert safari experience in Dubai" },
-		],
+		images: getFolderImages("DesertSafari", "Dubai desert safari 4x4 dune adventure"),
 		overview: [
-			"Rated #1 for Value and Authentic Arabian Hospitality: Experience Dubai’s best all-in-one Desert Safari aboard an air-conditioned 4x4 Land Cruiser driven by an experienced Desert Guide.",
-			"We deliver more benefits in one seamless 8-Hour Journey than standard tours: 4x4 Hotel Pickup and Drop-off, Thrilling Red-Dune Bashing, Sandboarding, a Camel Ride, Traditional Camp Welcome, Henna Painting, Live BBQ Dinner, and three iconic Evening Shows (Belly Dance, Fire Show, and Tanura Show).",
+			"Rated #1 for Value for Money and Authentic Arabian Experience: Discover the Best Dubai Desert Safari with NHS Tourism. Enjoy an unforgettable All-in-One Best Dubai Desert Safari Experience aboard an air-conditioned 4x4 Land Cruiser driven by an experienced Desert Guide.",
+			"Our top-rated Desert Safari in Dubai delivers more benefits in one seamless 8-Hour Journey than standard tours: 4x4 Hotel Pickup and Drop-off, Thrilling Red-Dune Bashing, Sandboarding, a Camel Ride, Traditional Camp Welcome, Henna Painting, Live BBQ Dinner, and three iconic Evening Shows (Belly Dance, Fire Show, and Tanura Show).",
 		],
 		vehicles: [
 			{
@@ -92,47 +103,10 @@ export const toursData: TourItem[] = [
 				duration: "8 Hours",
 				price: 120,
 				originalPrice: 150,
-				images: [
-					{
-						src: "/images/DesertSafari/5.webp",
-						alt: "4x4 Land Cruiser dune bashing across Dubai red sand dunes",
-					},
-					{
-						src: "/images/DesertSafari/4.webp",
-						alt: "Desert safari 4x4 adventure in golden Dubai sands",
-					},
-					{
-						src: "/images/DesertSafari/7.webp",
-						alt: "NHS Tourism 4x4 SUV across golden Dubai dunes",
-					},
-					{
-						src: "/images/DesertSafari/6.webp",
-						alt: "Sunset desert safari ridge view in Dubai",
-					},
-					{
-						src: "/images/DesertSafari/8.webp",
-						alt: "Guided 4x4 desert tour in Dubai",
-					},
-					{
-						src: "/images/DesertSafari/9.webp",
-						alt: "Golden hour desert ridge views in Dubai",
-					},
-					{
-						src: "/images/DesertSafari/10.webp",
-						alt: "Arabian desert safari camp experience in Dubai",
-					},
-					{
-						src: "/images/DesertSafari/11.webp",
-						alt: "Evening desert safari landscape in Dubai",
-					},
-					{
-						src: "/images/DesertSafari/2.webp",
-						alt: "Dubai red sand dunes 4x4 adventure",
-					},
-				],
+				images: getFolderImages("DesertSafari", "Shared 4x4 Dubai desert safari adventure"),
 				overview: [
-					"Rated #1 for Value and Authentic Arabian Hospitality: Experience Dubai’s best all-in-one Desert Safari aboard an air-conditioned 4x4 Land Cruiser driven by an experienced Desert Guide.",
-					"We deliver more benefits in one seamless 8-Hour Journey than standard tours: 4x4 Hotel Pickup and Drop-off, Thrilling Red-Dune Bashing, Sandboarding, a Camel Ride, Traditional Camp Welcome, Henna Painting, Live BBQ Dinner, and three iconic Evening Shows (Belly Dance, Fire Show, and Tanura Show).",
+					"Rated #1 for Value for Money and Authentic Arabian Experience: Discover the Best Dubai Desert Safari with NHS Tourism. Enjoy an unforgettable All-in-One Best Dubai Desert Safari Experience aboard an air-conditioned 4x4 Land Cruiser driven by an experienced Desert Guide.",
+					"Our top-rated Desert Safari in Dubai delivers more benefits in one seamless 8-Hour Journey than standard tours: 4x4 Hotel Pickup and Drop-off, Thrilling Red-Dune Bashing, Sandboarding, a Camel Ride, Traditional Camp Welcome, Henna Painting, Live BBQ Dinner, and three iconic Evening Shows (Belly Dance, Fire Show, and Tanura Show).",
 				],
 				sections: [
 					{
@@ -158,17 +132,17 @@ export const toursData: TourItem[] = [
 					},
 				],
 				included: [
-					"Hotel pickup and drop-off in a 4x4 vehicle",
-					"Short camel ride around a track",
-					"Traditional welcome in camp",
-					"Soft drinks, water bottles",
-					"Dune bashing",
-					"Sand boarding",
-					"Henna painting",
-					"BBQ dinner",
-					"Belly dance",
-					"Fire show",
-					"Tanura show",
+					"Hotel Pickup and Drop-off in a 4x4 Vehicle",
+					"Short Camel Ride Around a Track",
+					"Traditional Welcome in Camp",
+					"Soft Drinks, Water Bottles",
+					"Dune Bashing",
+					"Sand Boarding",
+					"Henna Painting",
+					"BBQ Dinner",
+					"Belly Dance",
+					"Fire Show",
+					"Tanura Show",
 				],
 			},
 			{
@@ -177,28 +151,7 @@ export const toursData: TourItem[] = [
 				duration: "8 Hours",
 				price: 699,
 				originalPrice: 699,
-				images: [
-					{
-						src: "/images/DesertSafari/4.webp",
-						alt: "Private 4x4 Land Cruiser on golden Dubai desert dunes",
-					},
-					{
-						src: "/images/DesertSafari/5.webp",
-						alt: "Private 4x4 dune bashing across Dubai red sands",
-					},
-					{
-						src: "/images/DesertSafari/9.webp",
-						alt: "Private desert ridge photo stop in Dubai",
-					},
-					{
-						src: "/images/DesertSafari/10.webp",
-						alt: "Desert safari camp in Dubai",
-					},
-					{
-						src: "/images/DesertSafari/11.webp",
-						alt: "Scenic desert dune view in Dubai",
-					},
-				],
+				images: getFolderImages("DesertSafari", "Private 4x4 Dubai desert safari adventure"),
 				overview: [
 					"Rated #1 for Private Families and Groups: Reserve an exclusive 4x4 Land Cruiser for up to 6 Guests with full access to our 8-Hour Dubai Desert Safari, Live BBQ Dinner, and Evening Shows.",
 					"Enjoy custom-paced Dune Bashing, unhurried Sunset Photo Stops, Sandboarding, Camel Ride, Henna Painting, and authentic Camp Hospitality in total privacy.",
@@ -289,23 +242,53 @@ export const toursData: TourItem[] = [
 			},
 		],
 		included: [
-			"Hotel pickup and drop-off in a 4x4 vehicle",
-			"Short camel ride around a track",
-			"Traditional welcome in camp",
-			"Soft drinks, water bottles",
-			"Dune bashing",
-			"Sand boarding",
-			"Henna painting",
-			"BBQ dinner",
-			"Belly dance",
-			"Fire show",
-			"Tanura show",
+			"Hotel Pickup and Drop-off in a 4x4 Vehicle",
+			"Short Camel Ride Around a Track",
+			"Traditional Welcome in Camp",
+			"Soft Drinks, Water Bottles",
+			"Dune Bashing",
+			"Sand Boarding",
+			"Henna Painting",
+			"BBQ Dinner",
+			"Belly Dance",
+			"Fire Show",
+			"Tanura Show",
 		],
 		excluded: [
-			"Quad bike ride (Optional)",
-			"Waiter service",
+			"Quad Bike Ride (Optional)",
+			"Waiter Service",
 			"Souvenir",
-			"Beverage alcohol",
+			"Beverage Alcohol",
+		],
+		faqs: [
+			{
+				question: "What is a desert safari in Dubai?",
+				answer: "A desert safari in Dubai is an adventure tour that typically includes dune bashing, camel rides, and cultural experiences in the Arabian desert. It offers a unique way to explore the stunning landscapes of the Dubai desert.",
+			},
+			{
+				question: "What can I expect from an evening desert safari?",
+				answer: "An evening desert safari usually includes activities such as dune bashing, a camel ride, henna painting, and a BBQ dinner under the stars. You may also enjoy live entertainment like belly dancing and a fire show.",
+			},
+			{
+				question: "Are there different types of desert safaris available?",
+				answer: "Yes, there are various types of desert safaris available, including morning desert safaris, evening desert safaris, overnight desert safaris, and exclusive desert experiences. Each offers a different way to experience the Dubai desert.",
+			},
+			{
+				question: "Can I go on a desert safari if I have children?",
+				answer: "Yes, many desert safaris are family-friendly and cater to children. However, it is essential to check with the tour operator about age restrictions for activities like dune bashing and quad biking to ensure a safe experience for your family.",
+			},
+			{
+				question: "Is it safe to go on a desert safari?",
+				answer: "Yes, desert safaris are generally safe, especially when conducted by licensed tour operators. Drivers are trained in off-road driving and safety protocols. However, it’s important to follow all safety instructions provided by your guide.",
+			},
+			{
+				question: "What should I wear for a desert safari?",
+				answer: "It is advisable to wear comfortable, loose-fitting clothing suitable for the desert climate. Light layers are recommended, as temperatures can drop in the evening. Closed-toed shoes are also recommended for activities like dune bashing and camel rides.",
+			},
+			{
+				question: "What is dune bashing?",
+				answer: "Dune bashing is an exhilarating off-road driving experience where you drive over sand dunes in a 4×4 vehicle. It is a popular activity during the desert safari tour and provides an adrenaline rush as you navigate the steep dunes.",
+			},
 		],
 	},
 	{
@@ -347,8 +330,8 @@ export const toursData: TourItem[] = [
 			{ src: "/images/PremiumDesert Safari/16.webp", alt: "Fireworks finale at Premium Desert Safari camp" },
 		],
 		overview: [
-			"Rated #1 Dubai Premium Desert Safari for Luxury, Value & Authentic Arabian Hospitality: Experience an unforgettable 8-Hour VIP Desert Adventure with Door-to-Door 4x4 Pick-up & Drop-off, Thrilling Red-Dune Bashing, Sunset Camel Ride, and Optional Sandboarding.",
-			"Step into our Premium Top VIP Camp with Luxurious Sitting Areas, Traditional Welcome, Starters & Appetizers after sunset, Live Buffets Until Camp End, Live Veg BBQ and Non-Veg BBQ, Arabic Costume Photography, Unlimited Soft Drinks, Water, Tea & Coffee, plus Belly Dance, Fire Show, Tanura Show, and Additional Shows: Fireworks.",
+			"Rated #1 Dubai Premium Desert Safari for Luxury, Value & Authentic Arabian Experience: Step into an elevated 8-Hour VIP Desert Safari in Dubai with door-to-door 4x4 pickup, thrilling red-dune bashing, a scenic camel ride, and optional sandboarding.",
+			"Relax inside our exclusive Top VIP Camp featuring plush majlis seating, sunset appetizers, live veg and non-veg BBQ buffets served until camp end, Arabic costume photography, unlimited refreshments, and four live evening shows, culminating in a grand fireworks finale.",
 		],
 		vehicles: [
 			{
@@ -376,41 +359,35 @@ export const toursData: TourItem[] = [
 					{ src: "/images/PremiumDesert Safari/16.webp", alt: "Fireworks finale at Premium Desert Safari camp" },
 				],
 				overview: [
-					"Rated #1 Dubai Premium Desert Safari for Luxury, Value & Authentic Arabian Hospitality: Experience an unforgettable 8-Hour VIP Desert Adventure with Door-to-Door 4x4 Pick-up & Drop-off, Thrilling Red-Dune Bashing, Sunset Camel Ride, and Optional Sandboarding.",
-					"Step into our Premium Top VIP Camp with Luxurious Sitting Areas, Traditional Welcome, Starters & Appetizers after sunset, Live Buffets Until Camp End, Live Veg BBQ and Non-Veg BBQ, Arabic Costume Photography, Unlimited Soft Drinks, Water, Tea & Coffee, plus Belly Dance, Fire Show, Tanura Show, and Additional Shows: Fireworks.",
+					"Rated #1 Dubai Premium Desert Safari for Luxury, Value & Authentic Arabian Experience: Step into an elevated 8-Hour VIP Desert Safari in Dubai with door-to-door 4x4 pickup, thrilling red-dune bashing, a scenic camel ride, and optional sandboarding.",
+					"Relax inside our exclusive Top VIP Camp featuring plush majlis seating, sunset appetizers, live veg and non-veg BBQ buffets served until camp end, Arabic costume photography, unlimited refreshments, and four live evening shows, culminating in a grand fireworks finale.",
 				],
 				sections: [
 					{
-						heading: "What Can You Expect from #1 Dubai Premium Desert Safari?",
+						heading: "What Makes Our Dubai Premium Desert Safari #1?",
 						paragraphs: [
-							"Our #1 Dubai Premium Desert Safari pairs a carefully curated 8-Hour itinerary with the highest comfort standards in the UAE. From punctual Pick-up & Drop-off from your location in an air-conditioned 4x4 Land Cruiser to thrilling Dune Bashing across Dubai’s golden red dunes, every moment is designed for both adventure and relaxation.",
-							"At our Premium Top VIP Camp, you are greeted with a Traditional Welcome and escorted to a Luxurious Sitting Area away from crowded standard zones, ensuring uninterrupted views of the stage and desert sky.",
+							"Designed for travelers who want the finest VIP Desert Safari in Dubai without compromise, this 8-hour journey blends high-energy desert adventure with serene Bedouin luxury. Your licensed guide collects you directly from your hotel or residence in a climate-controlled 4x4 Land Cruiser and drives straight to Dubai’s sweeping red dunes.",
+							"Once at our Premium Top VIP Camp, you bypass crowded standard areas and settle into a reserved luxury lounge with uninterrupted stage views, attentive hospitality, and a relaxed pace from sunset through the evening finale.",
 						],
 					},
 					{
-						heading: "Highlight Activities in Your VIP Desert Safari",
+						heading: "Red-Dune Adventure & Cultural Camp Highlights",
 						paragraphs: [
-							"Key activities include Thrilling Dune Bashing in 4x4 with licensed desert drivers, scenic Sunset Photography stops on towering crests, Optional Sandboarding down soft slopes, and an authentic Camel Ride.",
-							"Inside camp, enjoy Henna Painting, Arabic Costume Photography, and four spectacular live performances under the stars: Belly Dance, Fire Show, Tanura Show, and our grand Additional Fireworks Show.",
+							"Feel the rush of 4x4 dune bashing across towering golden crests before pausing on a high ridge for sunset photography, optional sandboarding, and a traditional camel ride.",
+							"Back at camp, immerse yourself in Emirati culture with henna artistry and Arabic costume photography, followed by mesmerizing live performances under the desert sky: Belly Dance, Fire Show, Tanura Show, and a sparkling fireworks display.",
 						],
 					},
 					{
-						heading: "Culinary Delights: Live BBQ Dinner & VIP Buffet Experience",
+						heading: "VIP Dining: Sunset Starters & Live BBQ Buffets",
 						paragraphs: [
-							"One of the signature highlights of our Dubai Premium Desert Safari is the exquisite dining experience. Start with freshly prepared Starters & Appetizers right after sunset, paired with Unlimited Soft Drinks, Water, Tea & Coffee.",
-							"Then indulge in Live Buffets Until Camp End featuring Live Veg BBQ and Non-Veg BBQ grilled to perfection by expert chefs, alongside a Top-Quality Buffet Dinner with fresh salads, Arabic specialties, and traditional desserts.",
+							"As dusk settles, enjoy freshly served starters and appetizers paired with chilled soft drinks, water, Arabic tea, and coffee available throughout the evening.",
+							"Our chefs prepare sizzling vegetarian and non-vegetarian BBQ platters alongside a generous gourmet buffet with fresh salads, regional specialties, and desserts, kept open until the very end of camp.",
 						],
 					},
 					{
-						heading: "Benefits of Choosing NHS Tourism’s VIP Package",
+						heading: "Why Upgrade to NHS Tourism’s VIP Desert Safari?",
 						paragraphs: [
-							"Unlike standard crowded camps, our VIP Desert Safari gives you priority seating in a Luxurious Sitting Area, extended Live Buffets Until Camp End, top-quality food service, and all four live shows including Fireworks at one transparent price of AED 150 (down from AED 200).",
-						],
-					},
-					{
-						heading: "Essential Tips for an Unforgettable Dubai Premium Desert Safari",
-						paragraphs: [
-							"Wear breathable, comfortable clothing and bring sunglasses and a camera to capture the golden-hour dunes. Stay hydrated with our Unlimited Water and Soft Drinks throughout the 8-Hour journey, and book in advance to lock in your preferred date and VIP seating with instant WhatsApp confirmation.",
+							"Compared to standard safaris, the Premium package delivers priority VIP seating, elevated food quality, extended buffet service, and exclusive fireworks at an unbeatable value of AED 150 per person (regularly AED 200), with instant WhatsApp booking confirmation.",
 						],
 					},
 				],
@@ -492,36 +469,30 @@ export const toursData: TourItem[] = [
 		],
 		sections: [
 			{
-				heading: "What Can You Expect from #1 Dubai Premium Desert Safari?",
+				heading: "What Makes Our Dubai Premium Desert Safari #1?",
 				paragraphs: [
-					"Our #1 Dubai Premium Desert Safari pairs a carefully curated 8-Hour itinerary with the highest comfort standards in the UAE. From punctual Pick-up & Drop-off from your location in an air-conditioned 4x4 Land Cruiser to thrilling Dune Bashing across Dubai’s golden red dunes, every moment is designed for both adventure and relaxation.",
-					"At our Premium Top VIP Camp, you are greeted with a Traditional Welcome and escorted to a Luxurious Sitting Area away from crowded standard zones, ensuring uninterrupted views of the stage and desert sky.",
+					"Designed for travelers who want the finest VIP Desert Safari in Dubai without compromise, this 8-hour journey blends high-energy desert adventure with serene Bedouin luxury. Your licensed guide collects you directly from your hotel or residence in a climate-controlled 4x4 Land Cruiser and drives straight to Dubai’s sweeping red dunes.",
+					"Once at our Premium Top VIP Camp, you bypass crowded standard areas and settle into a reserved luxury lounge with uninterrupted stage views, attentive hospitality, and a relaxed pace from sunset through the evening finale.",
 				],
 			},
 			{
-				heading: "Highlight Activities in Your VIP Desert Safari",
+				heading: "Red-Dune Adventure & Cultural Camp Highlights",
 				paragraphs: [
-					"Key activities include Thrilling Dune Bashing in 4x4 with licensed desert drivers, scenic Sunset Photography stops on towering crests, Optional Sandboarding down soft slopes, and an authentic Camel Ride.",
-					"Inside camp, enjoy Henna Painting, Arabic Costume Photography, and four spectacular live performances under the stars: Belly Dance, Fire Show, Tanura Show, and our grand Additional Fireworks Show.",
+					"Feel the rush of 4x4 dune bashing across towering golden crests before pausing on a high ridge for sunset photography, optional sandboarding, and a traditional camel ride.",
+					"Back at camp, immerse yourself in Emirati culture with henna artistry and Arabic costume photography, followed by mesmerizing live performances under the desert sky: Belly Dance, Fire Show, Tanura Show, and a sparkling fireworks display.",
 				],
 			},
 			{
-				heading: "Culinary Delights: Live BBQ Dinner & VIP Buffet Experience",
+				heading: "VIP Dining: Sunset Starters & Live BBQ Buffets",
 				paragraphs: [
-					"One of the signature highlights of our Dubai Premium Desert Safari is the exquisite dining experience. Start with freshly prepared Starters & Appetizers right after sunset, paired with Unlimited Soft Drinks, Water, Tea & Coffee.",
-					"Then indulge in Live Buffets Until Camp End featuring Live Veg BBQ and Non-Veg BBQ grilled to perfection by expert chefs, alongside a Top-Quality Buffet Dinner with fresh salads, Arabic specialties, and traditional desserts.",
+					"As dusk settles, enjoy freshly served starters and appetizers paired with chilled soft drinks, water, Arabic tea, and coffee available throughout the evening.",
+					"Our chefs prepare sizzling vegetarian and non-vegetarian BBQ platters alongside a generous gourmet buffet with fresh salads, regional specialties, and desserts, kept open until the very end of camp.",
 				],
 			},
 			{
-				heading: "Benefits of Choosing NHS Tourism’s VIP Package",
+				heading: "Why Upgrade to NHS Tourism’s VIP Desert Safari?",
 				paragraphs: [
-					"Unlike standard crowded camps, our VIP Desert Safari gives you priority seating in a Luxurious Sitting Area, extended Live Buffets Until Camp End, top-quality food service, and all four live shows including Fireworks at one transparent price of AED 150 (down from AED 200).",
-				],
-			},
-			{
-				heading: "Essential Tips for an Unforgettable Dubai Premium Desert Safari",
-				paragraphs: [
-					"Wear breathable, comfortable clothing and bring sunglasses and a camera to capture the golden-hour dunes. Stay hydrated with our Unlimited Water and Soft Drinks throughout the 8-Hour journey, and book in advance to lock in your preferred date and VIP seating with instant WhatsApp confirmation.",
+					"Compared to standard safaris, the Premium package delivers priority VIP seating, elevated food quality, extended buffet service, and exclusive fireworks at an unbeatable value of AED 150 per person (regularly AED 200), with instant WhatsApp booking confirmation.",
 				],
 			},
 		],
@@ -577,84 +548,82 @@ export const toursData: TourItem[] = [
 			"Souvenir",
 			"Beverage Alcohol",
 		],
+		faqs: [
+			{
+				question: "Which one is better: Desert Safari or Premium Desert Safari?",
+				answer: "The Premium Desert Safari is best for a luxury, VIP Dubai desert safari experience, featuring a Premium Top VIP Camp, luxurious seating, starters & live veg/non-veg BBQ buffets until camp end, Arabic costume photography, unlimited refreshments, and fireworks alongside Belly Dance, Fire, and Tanura shows. Our standard Desert Safari is ideal if you want great value with all essential desert activities included.",
+			},
+			{
+				question: "What should I wear for a Premium Desert Safari?",
+				answer: "Wear comfortable, loose-fitting clothing. It’s advisable to wear closed shoes due to the sandy terrain. Don’t forget to bring sunglasses, a hat, and sunscreen.",
+			},
+			{
+				question: "Is vegetarian food available on the Premium Desert Safari?",
+				answer: "Yes. Our Premium Desert Safari evening package includes a live BBQ and gourmet buffet dinner with both vegetarian and non-vegetarian options, plus sunset starters and appetizers.",
+			},
+			{
+				question: "How do I book a Premium Desert Safari?",
+				answer: "Message us on WhatsApp with your preferred date, number of guests, and pickup area, or fill in the booking form on this page. We confirm your Premium Desert Safari booking instantly on WhatsApp.",
+			},
+			{
+				question: "What is dune bashing?",
+				answer: "Dune bashing is an exhilarating off-road driving experience where you drive over sand dunes in a 4×4 vehicle. It is a popular activity during the desert safari tour and provides an adrenaline rush as you navigate the steep dunes.",
+			},
+			{
+				question: "Can I go on a Premium Desert Safari if I have children?",
+				answer: "Yes, many desert safaris are family-friendly and cater to children. However, it is essential to check with the tour operator about age restrictions for activities like dune bashing and quad biking to ensure a safe experience for your family.",
+			},
+		],
 	},
 	{
 		slug: "buggy-rides",
 		title: "Buggy Rides",
-		subtitle: "2 Seater & 4 Seater · Self-Drive · Full Safety Gear",
+		subtitle: "#1 Best Dubai Dune Buggy Rides · 2 Seater & 4 Seater · Self-Drive · Full Safety Gear",
 		priceDisplay: "AED 799",
 		originalPrice: 900,
 		basePrice: 799,
 		unit: "buggy",
-		duration: "",
+		duration: "30 Minutes",
 		pickup: "Dubai",
-		tourType: "Self-Drive Dune Buggy",
+		tourType: "Adventure",
 		heroImage: "/images/buggyrides/CAN-AM Maverick R/buggyrides1.webp",
-		images: [
-			{
-				src: "/images/buggyrides/CAN-AM Maverick/buggyride1.webp",
-				alt: "2 Seater dune buggy in Dubai desert",
-			},
-			{
-				src: "/images/buggyrides/CAN-AM Maverick/buggyride2.webp",
-				alt: "2 Seater dune buggy ready on golden sand dunes",
-			},
-			{
-				src: "/images/buggyrides/CAN-AM Maverick/buggyride3.webp",
-				alt: "Off-road 2 Seater buggy carving Dubai desert dunes",
-			},
-			{
-				src: "/images/buggyrides/CAN-AM Maverick/buggyride4.webp",
-				alt: "2 Seater buggy side view on red desert sand",
-			},
+		videos: [
+			"https://res.cloudinary.com/dpqdendsm/video/upload/v1795938007/1127_5_ypgrju.mov",
 		],
+		images: getFolderImages("buggyrides/CAN-AM Maverick R", "2 Seater Can-Am Maverick R dune buggy in Dubai desert"),
 		vehicles: [
 			{
 				id: "2-seater",
 				label: "2 Seater",
-				duration: "",
+				duration: "30 Minutes",
 				price: 799,
 				originalPrice: 900,
-				images: [
-					{
-						src: "/images/buggyrides/CAN-AM Maverick/buggyride1.webp",
-						alt: "2 Seater dune buggy in Dubai desert",
-					},
-					{
-						src: "/images/buggyrides/CAN-AM Maverick/buggyride2.webp",
-						alt: "2 Seater dune buggy ready on golden sand dunes",
-					},
-					{
-						src: "/images/buggyrides/CAN-AM Maverick/buggyride3.webp",
-						alt: "Off-road 2 Seater buggy carving Dubai desert dunes",
-					},
-					{
-						src: "/images/buggyrides/CAN-AM Maverick/buggyride4.webp",
-						alt: "2 Seater buggy side view on red desert sand",
-					},
+				videos: [
+					"https://res.cloudinary.com/dpqdendsm/video/upload/v1795938007/1127_5_ypgrju.mov",
 				],
+				images: getFolderImages("buggyrides/CAN-AM Maverick R", "2 Seater Can-Am Maverick R dune buggy in Dubai desert"),
 				overview: [
-					"Experience the thrill of buggy riding in Dubai with a self-drive 2-Seater dune buggy adventure across sweeping red sand dunes.",
-					"Whether you’re a beginner or an experienced off-road driver, the 2-Seater buggy delivers agile handling, full safety gear, and an unforgettable private desert trail.",
+					"Rated #1 Best Dune Buggy Ride in Dubai: Experience the ultimate self-drive 2-Seater Can-Am Maverick R desert safari adventure across Dubai’s towering red sand dunes.",
+					"Whether you’re a first-time driver or an off-road enthusiast, our #1 Dubai buggy rental delivers razor-sharp handling, full protective gear, and an unforgettable private desert trail.",
 				],
 				sections: [
 					{
-						heading: "What is a Dune Buggy 2 Seater Experience in Dubai?",
+						heading: "#1 Best 2-Seater Dune Buggy Experience in Dubai Desert Safari",
 						paragraphs: [
-							"Embark on an exhilarating adventure through the Arabian Desert in a 2-Seater dune buggy. Enjoy the freedom of driving your own automatic buggy across open dunes and desert ridges with a dedicated guide guiding the route.",
-							"Before departure, our team provides a thorough safety briefing, sanitized helmet, dust goggles, and gloves so you can ride with complete confidence.",
+							"Embark on the best dune buggy ride in Dubai aboard a high-powered 2-Seater Can-Am Maverick R. Enjoy the freedom of driving your own automatic buggy across open golden dunes and dramatic desert ridges with a dedicated lead guide.",
+							"Before departure, our team provides a complete safety briefing along with a sanitized helmet, dust goggles, and gloves so you can conquer the Dubai desert with total confidence.",
 						],
 					},
 					{
-						heading: "Why Choose a Self-Drive Dune Buggy 2 Seater?",
+						heading: "Why Choose NHS Tourism for Self-Drive Buggy Rides in Dubai?",
 						paragraphs: [
-							"Ideal for solo riders or couples, the 2-Seater buggy combines nimble cornering with long-travel desert suspension, letting you conquer steep dunes and pause for scenic photography along the way.",
+							"Ideal for solo riders or couples, our 2-Seater Can-Am Maverick R combines agile cornering with long-travel desert suspension, giving you #1 value, zero license requirement, and scenic high-dune photo stops.",
 						],
 					},
 					{
-						heading: "What to Expect from a 2-Seater Tour",
+						heading: "What to Expect from Your 2-Seater Dubai Buggy Safari",
 						paragraphs: [
-							"Gear up at our desert base, take the wheel across open red dunes, and unwind afterward with chilled refreshments in our air-conditioned lounge.",
+							"Gear up at our desert base, take the wheel across crowd-free red dunes, and unwind afterward with chilled refreshments in our air-conditioned lounge.",
 						],
 					},
 				],
@@ -669,47 +638,33 @@ export const toursData: TourItem[] = [
 			{
 				id: "4-seater",
 				label: "4 Seater",
-				duration: "",
+				duration: "30 Minutes",
 				price: 999,
 				originalPrice: 1100,
-				images: [
-					{
-						src: "/images/buggyrides/CAN-AM Maverick R/buggyrides1.webp",
-						alt: "4 Seater dune buggy in Dubai desert",
-					},
-					{
-						src: "/images/buggyrides/CAN-AM Maverick R/buggyrides4.webp",
-						alt: "4 Seater dune buggy on Dubai red sand dunes",
-					},
-					{
-						src: "/images/buggyrides/CAN-AM Maverick R/buggyrides12.webp",
-						alt: "4 Seater desert suspension and cockpit view",
-					},
-					{
-						src: "/images/buggyrides/CAN-AM Maverick R/buggyrides13.webp",
-						alt: "4 Seater dune buggy desert trail adventure",
-					},
+				videos: [
+					"https://res.cloudinary.com/dpqdendsm/video/upload/v1795938007/1127_5_ypgrju.mov",
 				],
+				images: getFolderImages("buggyrides/CAN-AM Maverick", "4 Seater Can-Am Maverick dune buggy in Dubai desert"),
 				overview: [
-					"Share the adrenaline together in our flagship 4-Seater dune buggy, built for families and groups who want pure desert power in one vehicle.",
-					"Equipped with 4-point racing harnesses, full roll cage, Fox suspension, and effortless automatic transmission, no driving license is required.",
+					"Rated #1 Best 4-Seater Family Dune Buggy in Dubai: Share the desert safari thrill together in our flagship 4-Seater Can-Am Maverick, built for families and groups.",
+					"Equipped with 4-point racing harnesses, full roll cage, Fox suspension, and effortless automatic transmission, no driving license required.",
 				],
 				sections: [
 					{
-						heading: "What is a Dune Buggy 4 Seater Experience in Dubai?",
+						heading: "#1 Best 4-Seater Dune Buggy Experience in Dubai",
 						paragraphs: [
-							"Designed for up to four guests in a single high-performance cockpit, the 4-Seater dune buggy lets friends or family experience Dubai’s towering red dunes side-by-side behind one wheel.",
+							"Designed for up to four guests in a single high-performance cockpit, our 4-Seater Can-Am Maverick lets friends or family experience Dubai’s towering red dunes side-by-side behind one wheel.",
 							"Your dedicated desert guide leads you along private, crowd-free trails tailored to your group’s comfort and pace.",
 						],
 					},
 					{
-						heading: "Why Choose a Self-Drive Dune Buggy 4 Seater?",
+						heading: "Why Choose a Self-Drive 4-Seater Dune Buggy?",
 						paragraphs: [
 							"With extra torque, wide-stance stability, and spacious bucket seating for four, the 4-Seater delivers flagship comfort and thrilling climbs without splitting up your group across multiple vehicles.",
 						],
 					},
 					{
-						heading: "What to Expect from a 4-Seater Tour",
+						heading: "What to Expect from Your 4-Seater Buggy Tour",
 						paragraphs: [
 							"Enjoy a full safety orientation with helmets, goggles, and gloves for all four passengers, open-dune driving, ridge photo stops, and chilled bottled water.",
 						],
@@ -725,21 +680,21 @@ export const toursData: TourItem[] = [
 			},
 		],
 		overview: [
-			"Experience the thrill of buggy riding in Dubai with a self-drive 2-Seater dune buggy adventure across sweeping red sand dunes.",
-			"Whether you’re a beginner or an experienced off-road driver, the 2-Seater buggy delivers agile handling, full safety gear, and an unforgettable private desert trail.",
+			"Rated #1 Best Dune Buggy Ride in Dubai: Experience the ultimate self-drive 2-Seater Can-Am Maverick R desert safari adventure across Dubai’s towering red sand dunes.",
+			"Whether you’re a first-time driver or an off-road enthusiast, our #1 Dubai buggy rental delivers razor-sharp handling, full protective gear, and an unforgettable private desert trail.",
 		],
 		sections: [
 			{
-				heading: "What is a Dune Buggy 2 Seater Experience in Dubai?",
+				heading: "#1 Best 2-Seater Dune Buggy Experience in Dubai Desert Safari",
 				paragraphs: [
-					"Embark on an exhilarating adventure through the Arabian Desert in a 2-Seater dune buggy. Enjoy the freedom of driving your own automatic buggy across open dunes and desert ridges with a dedicated guide guiding the route.",
-					"Before departure, our team provides a thorough safety briefing, sanitized helmet, dust goggles, and gloves so you can ride with complete confidence.",
+					"Embark on the best dune buggy ride in Dubai aboard a high-powered 2-Seater Can-Am Maverick R. Enjoy the freedom of driving your own automatic buggy across open golden dunes and dramatic desert ridges with a dedicated lead guide.",
+					"Before departure, our team provides a complete safety briefing along with a sanitized helmet, dust goggles, and gloves so you can conquer the Dubai desert with total confidence.",
 				],
 			},
 			{
-				heading: "Why Choose a Self-Drive Dune Buggy 2 Seater?",
+				heading: "Why Choose NHS Tourism for Self-Drive Buggy Rides in Dubai?",
 				paragraphs: [
-					"Ideal for solo riders or couples, the 2-Seater buggy combines nimble cornering with long-travel desert suspension, letting you conquer steep dunes and pause for scenic photography along the way.",
+					"Ideal for solo riders or couples, our 2-Seater Can-Am Maverick R combines agile cornering with long-travel desert suspension, giving you #1 value, zero license requirement, and scenic high-dune photo stops.",
 				],
 			},
 		],
@@ -777,6 +732,36 @@ export const toursData: TourItem[] = [
 			"Food and drinks beyond provided refreshments",
 			"Gratuities for the guide (optional)",
 		],
+		faqs: [
+			{
+				question: "Is dune buggy riding safe in Dubai?",
+				answer: "Yes, dune buggy Dubai rides are very safe when done with a professional company. NHS Tourism provides full safety gear and trained guides on every tour. We follow all safety rules strictly to protect our riders.",
+			},
+			{
+				question: "Do I need a driving license for buggy rental in Dubai?",
+				answer: "For most of our buggy rental Dubai packages, you do not need a driving license. Our guides will give you a quick briefing before the ride so you feel confident and ready to go.",
+			},
+			{
+				question: "What is the best time for a dune buggy safari in Dubai?",
+				answer: "The best time for a dune buggy Dubai safari is between October and April when the weather is cooler. Early morning and late afternoon slots are the most popular. The sunset rides are especially beautiful.",
+			},
+			{
+				question: "What should I wear on a buggy ride in Dubai?",
+				answer: "Wear comfortable clothes that cover your arms and legs. Closed shoes are a must. We also recommend sunglasses and sunscreen for extra comfort during your ride.",
+			},
+			{
+				question: "Can families participate in dune buggy adventures in Dubai?",
+				answer: "Yes, families can participate in dune buggy adventures in Dubai, although age restrictions may apply for younger children. Many tour operators provide options suitable for families, including tandem rides or child-friendly activities alongside the dune buggy experience.",
+			},
+			{
+				question: "How long does the tour last?",
+				answer: "Tour duration depends on the package you book.",
+			},
+			{
+				question: "Is it safe for pregnant women?",
+				answer: "No.",
+			},
+		],
 	},
 	{
 		slug: "quad-biking",
@@ -806,8 +791,8 @@ export const toursData: TourItem[] = [
 			{ src: "/images/quadbiking/Raptor 700 R/10.webp", alt: "NHS Tourism Yamaha Raptor 700R desert lineup" },
 		],
 		overview: [
-			"Experience #1 Quad Biking in Dubai aboard the legendary Yamaha Raptor 700R for a full 1-Hour Open-Desert Ride, engineered for steep dune climbs, sweeping ridges, and razor-sharp off-road control.",
-			"Tailored for both first-time riders and seasoned enthusiasts, every session includes a hands-on safety briefing, sanitized helmet, goggles, gloves, and an expert desert guide.",
+			"Rated #1 Quad Biking in Dubai Desert Safari: Ride the legendary Yamaha Raptor 700R for a full 1-Hour Open-Desert Quad Bike Tour across Dubai’s towering red dunes, engineered for steep climbs, sweeping ridges, and total off-road control.",
+			"Perfect for both beginners and experienced riders looking for the best quad bike rental in Dubai, every session includes a hands-on safety briefing, sanitized helmet, dust goggles, protective gloves, and an expert desert guide.",
 		],
 		vehicles: [
 			{
@@ -971,6 +956,36 @@ export const toursData: TourItem[] = [
 			"Meals beyond provided chilled refreshments",
 			"Gratuities for the guide (optional)",
 		],
+		faqs: [
+			{
+				question: "What is quad biking in Dubai?",
+				answer: "Quad biking in Dubai refers to riding all-terrain vehicles known as quad bikes across the stunning landscapes of the Dubai desert. It offers an exciting way to explore the open desert and experience the beauty of the desert while enjoying an adventurous ride.",
+			},
+			{
+				question: "Where can I rent a quad bike in Dubai?",
+				answer: "You can rent a quad bike at various rental locations throughout Dubai, particularly near desert safari operators. Many companies offer quad bike rental in Dubai as part of their desert adventure packages.",
+			},
+			{
+				question: "What should I expect on a quad bike tour in Dubai?",
+				answer: "A quad bike tour in Dubai typically includes a guided ride through the desert, where you’ll navigate dunes and take in the scenic desert landscape. Tours often include safety instructions, equipment rental, and sometimes additional activities like sandboarding or camel rides.",
+			},
+			{
+				question: "Is it safe to ride a quad bike in the Dubai desert?",
+				answer: "Yes, riding a quad bike in the Dubai desert is generally safe, especially when following safety guidelines provided by tour guides. Riders are equipped with safety gear, and guides ensure that all participants are briefed on how to operate the quad bikes correctly.",
+			},
+			{
+				question: "Can beginners participate in quad biking in Dubai?",
+				answer: "Yes, beginners can participate in quad biking in Dubai. Most tours and rentals provide basic training and safety briefings to ensure that inexperienced riders feel comfortable and confident on the quad bikes.",
+			},
+			{
+				question: "What should I wear for quad biking in Dubai?",
+				answer: "It is recommended to wear comfortable clothing suitable for outdoor activities, closed-toe shoes, and sunscreen. Wearing sunglasses or goggles is also advisable to protect your eyes from dust and sun during the ride.",
+			},
+			{
+				question: "Is it safe for pregnant women?",
+				answer: "No.",
+			},
+		],
 	},
 	{
 		slug: "camel-ride",
@@ -1010,36 +1025,35 @@ export const toursData: TourItem[] = [
 			},
 		],
 		overview: [
-			"Rated #1 Camel Ride Experience in Dubai Desert Safari — just AED 35 per person for 15 minutes. Embark on an authentic Arabian journey across Dubai’s mesmerizing red sand dunes aboard a gentle, well-cared-for camel led by an experienced Bedouin handler.",
-			"Experience the timeless charm of a Dubai camel ride tour as the gentle sway of the camel and serene desert horizons immerse you in rich Emirati heritage. Perfect for families, couples, and solo travelers looking for unforgettable desert photography, morning or sunset views, and seamless add-ons like 4x4 dune bashing, sandboarding, and quad biking.",
+			"Rated #1 Camel Ride Experience in Dubai Desert Safari: just AED 35 per person for 15 minutes. Embark on an authentic Arabian journey across Dubai’s mesmerizing red sand dunes aboard a gentle, well-cared-for camel led by an experienced Bedouin handler.",
+			"Experience the charm of a Dubai camel ride tour as the gentle sway of the camel and serene desert horizons immerse you in rich Emirati heritage. Ideal for families, couples, and solo travelers seeking unforgettable camel photography, morning sunrise views, or golden-hour sunset rides.",
 		],
 		sections: [
 			{
-				heading: "#1 Camel Ride Tour in Dubai — Authentic Arabian Heritage",
+				heading: "#1 Camel Ride Tour in Dubai: Authentic Arabian Heritage",
 				paragraphs: [
 					"Exploring the Arabian desert on a camel offers a unique, elevated perspective of Dubai’s vast golden dunes and breathtaking scenery. As you ride across the tranquil red sands for 15 unforgettable minutes, you connect directly with the region’s nomadic Bedouin history and natural beauty.",
-					"Whether you choose a crisp morning camel trek or a golden-hour sunset camel ride in Dubai, the rhythmic pace and peaceful surroundings create a serene atmosphere that stands out as a must-do highlight of any Dubai desert safari.",
+					"Whether you choose a crisp morning camel trek or a golden-hour sunset camel ride in Dubai, the rhythmic pace and peaceful surroundings create a serene atmosphere that stands out as a must-do highlight of any Dubai desert visit.",
 				],
 			},
 			{
 				heading: "How to Book the Best Camel Riding Tour in Dubai",
 				paragraphs: [
-					"Booking the #1 camel riding tour in Dubai starts with transparent pricing, experienced handlers, and flexible scheduling. At AED 35 per person for 15 minutes, NHS Tourism gives you instant confirmation, clear safety briefings, and zero hidden charges.",
-					"Want to make the most of your desert adventure? Pair your 15-minute camel ride with thrilling 4x4 dune bashing, sandboarding, or a Bedouin camp dinner, or book it as a standalone desert highlight with optional hotel pickup and drop-off.",
+					"Booking the #1 camel riding tour in Dubai starts with transparent pricing, experienced handlers, and flexible scheduling. At AED 35 per person for 15 minutes, NHS Tourism gives you instant WhatsApp confirmation, clear safety briefings, and zero hidden charges.",
+					"Every session includes guided camel handling, chilled refreshments, and scenic dune photo stops, with optional hotel pickup and drop-off to and from the starting point.",
 				],
 			},
 			{
-				heading: "What to Expect During Your Dubai Camel Safari",
+				heading: "What to Expect During Your Dubai Camel Ride",
 				paragraphs: [
 					"Upon arrival at our traditional desert camp or designated meeting point, our friendly camel handlers greet you with a short briefing on camel riding techniques and safety so first-time riders feel completely comfortable.",
-					"Once mounted, enjoy a scenic 15-minute camel trek across the sweeping red dunes with dedicated photo opportunities with the camels, complimentary refreshments (water, Arabic tea, or coffee), and the option to extend your visit with morning sunrise views, falcon interaction, sandboarding, or evening Bedouin camp entertainment.",
+					"Once mounted, enjoy a scenic 15-minute camel trek across the sweeping red dunes with dedicated photo opportunities with the camels and complimentary refreshments including water, Arabic tea, or coffee.",
 				],
 			},
 			{
 				heading: "How to Optimize Your Camel Ride Experience in Dubai",
 				paragraphs: [
-					"Wear comfortable, breathable clothing, sturdy closed-toe shoes or secure sandals, and sunglasses for your desert ride. Morning camel safaris offer cool temperatures and soft sunrise colors, while late-afternoon rides reward you with dramatic sunset silhouettes across the dunes.",
-					"Looking for extra adrenaline? Combine your serene camel trekking session with high-speed quad biking, dune buggy rides, or a 4x4 Dubai desert safari for the ultimate balance of adventure and relaxation.",
+					"Wear comfortable, breathable clothing, sturdy closed-toe shoes or secure sandals, and sunglasses for your ride on a camel. Morning camel rides offer cool temperatures and soft sunrise colors, while late-afternoon rides reward you with dramatic sunset silhouettes across the dunes.",
 				],
 			},
 		],
@@ -1069,11 +1083,11 @@ export const toursData: TourItem[] = [
 				],
 			},
 			{
-				label: "Add-On Options",
-				value: "Full Safari Upgrades",
+				label: "Handlers & Care",
+				value: "Experienced Bedouin Guides",
 				items: [
-					"4x4 Dune Bashing & Sandboarding",
-					"Bedouin Camp, BBQ & Quad Biking",
+					"Safety & riding technique briefing",
+					"Chilled water, tea & coffee included",
 				],
 			},
 		],
@@ -1087,8 +1101,34 @@ export const toursData: TourItem[] = [
 		],
 		excluded: [
 			"Personal expenses such as souvenirs",
-			"Evening BBQ dinner (available with Desert Safari upgrade)",
+			"Dinner",
 			"Gratuities for handlers (optional)",
+		],
+		faqs: [
+			{
+				question: "How long is the Camel Ride in Dubai and what is the price?",
+				answer: "Our Dubai Camel Ride is 15 minutes long and costs AED 35 per person, including an experienced camel handler, safety briefing, refreshments (water, tea, or coffee), and photo opportunities with the camels.",
+			},
+			{
+				question: "Is camel riding in Dubai safe for beginners and children?",
+				answer: "Yes. Our camels are gentle, well-trained, and led by experienced Bedouin handlers. Every participant receives a clear briefing on mounting, posture, and riding safety before the trek begins.",
+			},
+			{
+				question: "What should I wear for a camel ride in the Dubai desert?",
+				answer: "Wear comfortable, breathable clothing, sunglasses, and sturdy closed-toe shoes or secure sandals for walking on the desert sand.",
+			},
+			{
+				question: "What is the best time of day for a camel ride in Dubai?",
+				answer: "Early morning and late afternoon sunset slots offer the coolest desert temperatures, soft golden light, and the most scenic photo opportunities.",
+			},
+			{
+				question: "Are refreshments and photo opportunities included?",
+				answer: "Yes. Complimentary water, tea, or coffee and dedicated photo stops with the camels on the dunes are included in your tour.",
+			},
+			{
+				question: "Is camel riding safe for pregnant women?",
+				answer: "No. For safety reasons, camel riding is not recommended for pregnant women.",
+			},
 		],
 	},
 ];

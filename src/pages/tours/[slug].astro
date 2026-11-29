@@ -2,6 +2,7 @@
 import "../../styles/TourDetail.css";
 import Layout from "../../layouts/Layout.astro";
 import Navbar from "../../components/Navbar.astro";
+import FaqSection from "../../components/FaqSection.astro";
 import Reviews from "../../components/Reviews.astro";
 import Footer from "../../components/Footer.astro";
 import { toursData, type TourItem } from "../../data/tours";
@@ -300,7 +301,7 @@ const jsonLd = {
 							</strong>
 						</div>
 					</div>
-					{tour.slug !== "buggy-rides" && (
+					{(defaultVehicle?.duration || tour.duration) && (
 						<div class="spec-item">
 							<Clock
 								size={26}
@@ -318,17 +319,19 @@ const jsonLd = {
 							</div>
 						</div>
 					)}
-					<div class="spec-item">
-						<Compass
-							size={26}
-							stroke-width={2}
-							aria-hidden="true"
-						/>
-						<div>
-							<span class="spec-label">Tour Type</span>
-							<strong class="spec-value">{tour.tourType}</strong>
+					{tour.tourType && (
+						<div class="spec-item">
+							<Compass
+								size={26}
+								stroke-width={2}
+								aria-hidden="true"
+							/>
+							<div>
+								<span class="spec-label">Tour Type</span>
+								<strong class="spec-value">{tour.tourType}</strong>
+							</div>
 						</div>
-					</div>
+					)}
 				</div>
 			</div>
 		</section>
@@ -823,6 +826,7 @@ const jsonLd = {
 		</section>
 	</main>
 
+	<FaqSection faqs={tour.faqs} />
 	<Reviews />
 	<Footer />
 </Layout>
