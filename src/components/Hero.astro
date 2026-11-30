@@ -20,8 +20,12 @@ const {
 	videoSrc = 'https://res.cloudinary.com/dpqdendsm/video/upload/v1795784154/video_fgf1us.mp4',
 } = Astro.props;
 
-const optimizedVideoSrc = optimizeCloudinaryVideo(videoSrc, {
-	width: 720,
+const mobileVideoSrc = optimizeCloudinaryVideo(videoSrc, {
+	width: 480,
+	quality: 'auto:eco',
+});
+const desktopVideoSrc = optimizeCloudinaryVideo(videoSrc, {
+	width: 960,
 	quality: 'auto:eco',
 });
 ---
@@ -31,23 +35,26 @@ const optimizedVideoSrc = optimizeCloudinaryVideo(videoSrc, {
 		<img
 			class="hero-poster"
 			src="/images/DesertSafari/1.webp"
+			srcset="/images/opt/hero-640w.webp 640w, /images/DesertSafari/1.webp 1280w"
+			sizes="(max-width: 768px) 94vw, 92vw"
 			alt=""
 			width="1600"
 			height="900"
 			fetchpriority="high"
-			decoding="async"
+			decoding="sync"
 			aria-hidden="true"
 		/>
 		<video
 			id="hero-video"
 			class="hero-video"
-			src={optimizedVideoSrc}
+			data-mobile-src={mobileVideoSrc}
+			data-desktop-src={desktopVideoSrc}
 			autoplay
 			muted
 			loop
 			playsinline
-			preload="auto"
-			poster="/images/DesertSafari/1.webp"
+			preload="metadata"
+			poster="/images/opt/hero-640w.webp"
 			aria-hidden="true"
 		></video>
 
@@ -84,6 +91,15 @@ const optimizedVideoSrc = optimizeCloudinaryVideo(videoSrc, {
 	const toggleBtn = document.getElementById('hero-video-toggle') as HTMLButtonElement | null;
 
 	if (video && toggleBtn) {
+		const saveData = (navigator as unknown as { connection?: { saveData?: boolean } }).connection?.saveData;
+		const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+		if (!saveData && !reducedMotion) {
+			const targetSrc = window.innerWidth >= 900 ? video.dataset.desktopSrc : video.dataset.mobileSrc;
+			if (targetSrc && !video.getAttribute('src')) {
+				video.src = targetSrc;
+			}
+		}
+
 		const markReady = () => video.classList.add('is-ready');
 		if (video.readyState >= 2) {
 			markReady();
@@ -91,8 +107,6 @@ const optimizedVideoSrc = optimizeCloudinaryVideo(videoSrc, {
 			video.addEventListener('loadeddata', markReady, { once: true });
 			video.addEventListener('playing', markReady, { once: true });
 		}
-
-		const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 		const syncButton = (paused: boolean) => {
 			toggleBtn.setAttribute('aria-pressed', String(paused));
@@ -103,7 +117,7 @@ const optimizedVideoSrc = optimizeCloudinaryVideo(videoSrc, {
 			toggleBtn.classList.toggle('is-paused', paused);
 		};
 
-		if (reducedMotion) {
+		if (reducedMotion || saveData) {
 			video.pause();
 			syncButton(true);
 		}

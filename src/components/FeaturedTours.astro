@@ -7,6 +7,7 @@ interface TourCard {
 	price: string;
 	originalPrice?: string;
 	image: string;
+	mobileImage: string;
 	alt: string;
 	href: string;
 }
@@ -17,6 +18,7 @@ const tours: TourCard[] = [
 		price: "AED 120",
 		originalPrice: "AED 150",
 		image: "/images/DesertSafari/7.webp",
+		mobileImage: "/images/opt/card-desert-safari-480w.webp",
 		alt: "Morning Desert Safari 4x4 SUV across golden Dubai dunes",
 		href: "/tours/desert-safari",
 	},
@@ -25,6 +27,7 @@ const tours: TourCard[] = [
 		price: "AED 150",
 		originalPrice: "AED 200",
 		image: "/images/tours/premium-desert-safari-card.webp",
+		mobileImage: "/images/opt/card-premium-480w.webp",
 		alt: "Premium Desert Safari luxury camp and sunset experience in Dubai",
 		href: "/tours/premium-desert-safari",
 	},
@@ -33,6 +36,7 @@ const tours: TourCard[] = [
 		price: "AED 799",
 		originalPrice: "AED 900",
 		image: "/images/buggyrides/CAN-AM Maverick R/buggyrides1.webp",
+		mobileImage: "/images/opt/card-buggy-480w.webp",
 		alt: "Polaris RZR 1000cc Dune Buggy in Dubai desert",
 		href: "/tours/buggy-rides",
 	},
@@ -41,6 +45,7 @@ const tours: TourCard[] = [
 		price: "AED 550",
 		originalPrice: "AED 600",
 		image: "/images/quadbiking/Raptor 700 R/1.webp",
+		mobileImage: "/images/opt/card-quad-480w.webp",
 		alt: "Yamaha Raptor 700R Quad Bike on Dubai sand dunes",
 		href: "/tours/quad-biking",
 	},
@@ -49,6 +54,7 @@ const tours: TourCard[] = [
 		price: "AED 35",
 		originalPrice: "AED 50",
 		image: "/images/Camelride/1.webp",
+		mobileImage: "/images/opt/card-camel-480w.webp",
 		alt: "#1 Dubai Desert Safari Camel Ride across golden red dunes",
 		href: "/tours/camel-ride",
 	},
@@ -76,6 +82,8 @@ const tours: TourCard[] = [
 				>
 					<img
 						src={encodeURI(tour.image)}
+						srcset={`${encodeURI(tour.mobileImage)} 480w, ${encodeURI(tour.image)} 760w`}
+						sizes="(max-width: 819px) 92vw, 46vw"
 						alt={tour.alt}
 						width="760"
 						height="480"

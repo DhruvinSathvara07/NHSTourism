@@ -107,8 +107,8 @@ const galleryItems: GalleryItem[] = rawItems.map((item, idx) => {
 	if (item.kind === "video") {
 		return {
 			kind: "video",
-			src: optimizeCloudinaryVideo(item.url, { width: 720, quality: "auto:good" }),
-			poster: cloudinaryVideoPoster(item.url, 720),
+			src: optimizeCloudinaryVideo(item.url, { width: 480, quality: "auto:eco" }),
+			poster: cloudinaryVideoPoster(item.url, 480),
 			tilt,
 			offsetY,
 		};
@@ -301,34 +301,40 @@ const galleryItems: GalleryItem[] = rawItems.map((item, idx) => {
 			requestAnimationFrame(tick);
 		}
 
-		// Lazy-load & autoplay gallery videos smoothly over crisp posters
+		// Lazy-load & autoplay gallery videos ONLY when the gallery section approaches the vertical viewport
 		const galleryVideos = stage.querySelectorAll<HTMLVideoElement>(
 			".polaroid-media--video video",
 		);
-		if (galleryVideos.length > 0 && "IntersectionObserver" in window) {
-			const vObserver = new IntersectionObserver(
-				(entries) => {
-					entries.forEach((entry) => {
-						const v = entry.target as HTMLVideoElement;
-						if (entry.isIntersecting) {
-							if (!v.getAttribute("src") && v.dataset.src) {
-								v.src = v.dataset.src;
-								v.addEventListener(
-									"playing",
-									() => v.classList.add("is-ready"),
-									{ once: true },
-								);
+		const saveData = (navigator as unknown as { connection?: { saveData?: boolean } }).connection?.saveData;
+		let videosArmed = false;
+		const armVideos = () => {
+			if (videosArmed || saveData || reduceMotion) return;
+			videosArmed = true;
+			if (galleryVideos.length > 0 && "IntersectionObserver" in window) {
+				const vObserver = new IntersectionObserver(
+					(entries) => {
+						entries.forEach((entry) => {
+							const v = entry.target as HTMLVideoElement;
+							if (entry.isIntersecting) {
+								if (!v.getAttribute("src") && v.dataset.src) {
+									v.src = v.dataset.src;
+									v.addEventListener(
+										"playing",
+										() => v.classList.add("is-ready"),
+										{ once: true },
+									);
+								}
+								v.play().catch(() => {});
+							} else {
+								v.pause();
 							}
-							v.play().catch(() => {});
-						} else {
-							v.pause();
-						}
-					});
-				},
-				{ root: stage, rootMargin: "0px 900px" },
-			);
-			galleryVideos.forEach((v) => vObserver.observe(v));
-		}
+						});
+					},
+					{ root: stage, rootMargin: "0px 700px" },
+				);
+				galleryVideos.forEach((v) => vObserver.observe(v));
+			}
+		};
 
 		// Preload only the next ~10 images ahead of the horizontal viewport (avoids flooding initial page load)
 		const galleryImgs = Array.from(stage.querySelectorAll<HTMLImageElement>("img"));
@@ -351,12 +357,15 @@ const galleryItems: GalleryItem[] = rawItems.map((item, idx) => {
 				(entries) => {
 					if (entries.some((e) => e.isIntersecting)) {
 						warmAhead();
+						armVideos();
 						stageObserver.disconnect();
 					}
 				},
-				{ rootMargin: "400px 0px" },
+				{ rootMargin: "450px 0px" },
 			);
 			stageObserver.observe(stage);
+		} else {
+			armVideos();
 		}
 		stage.addEventListener("scroll", warmAhead, { passive: true });
 		stage.addEventListener("pointerdown", warmAhead, { passive: true });

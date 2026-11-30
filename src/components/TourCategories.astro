@@ -3,6 +3,7 @@ import "../styles/TourCategories.css";
 interface CategoryItem {
 	title: string;
 	image: string;
+	mobileImage: string;
 	alt: string;
 	href: string;
 }
@@ -11,30 +12,35 @@ const categories: CategoryItem[] = [
 	{
 		title: 'Desert Safari',
 		image: '/images/tours/desert-safari.webp',
+		mobileImage: '/images/opt/cat-desert-safari-160w.webp',
 		alt: '4x4 SUV dune bashing across golden Dubai desert sand dunes',
 		href: '/tours/desert-safari',
 	},
 	{
 		title: 'Premium Desert Safari',
 		image: '/images/tours/premium-desert-safari.webp',
+		mobileImage: '/images/opt/cat-premium-160w.webp',
 		alt: 'Luxury Arabian desert safari camp at golden hour sunset in Dubai',
 		href: '/tours/premium-desert-safari',
 	},
 	{
 		title: 'Camel Ride',
 		image: '/images/Camelride/1.webp',
+		mobileImage: '/images/opt/cat-camel-160w.webp',
 		alt: 'Traditional camel ride across golden Dubai desert sand dunes',
 		href: '/tours/camel-ride',
 	},
 	{
 		title: 'Buggy Rides',
 		image: '/images/buggyrides/CAN-AM Maverick R/buggyrides1.webp',
+		mobileImage: '/images/opt/cat-buggy-160w.webp',
 		alt: 'Can-Am Maverick R dune buggy carving across Dubai sand dunes',
 		href: '/tours/buggy-rides',
 	},
 	{
 		title: 'Quad Biking',
 		image: '/images/quadbiking/Raptor 700 R/1.webp',
+		mobileImage: '/images/opt/cat-quad-160w.webp',
 		alt: 'Rider on a Yamaha Raptor 700R quad bike on Dubai desert dunes',
 		href: '/tours/quad-biking',
 	},
@@ -51,6 +57,8 @@ const categories: CategoryItem[] = [
 							<span class="avatar-ring">
 								<img
 									src={item.image}
+									srcset={`${item.mobileImage} 160w, ${item.image} 320w`}
+									sizes="(max-width: 768px) 96px, 132px"
 									alt={item.alt}
 									width="320"
 									height="320"
