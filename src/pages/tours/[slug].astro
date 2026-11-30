@@ -68,7 +68,13 @@ const serializedVehicles = tour.vehicles?.map((v) => ({
 
 type MediaSlide =
 	| { kind: "image"; src: string; alt: string; imgIdx: number }
-	| { kind: "video"; src: string; poster: string };
+	| {
+			kind: "video";
+			src: string;
+			srcMobile: string;
+			poster: string;
+			posterMobile: string;
+	  };
 
 // Interleave: start with 2 car/tour images, then 1 video every 2 images
 const mediaSlides: MediaSlide[] = [];
@@ -88,7 +94,12 @@ let vCursor = 0;
 				width: 640,
 				quality: "auto:eco",
 			}),
+			srcMobile: optimizeCloudinaryVideo(vUrl, {
+				width: 480,
+				quality: "auto:eco",
+			}),
 			poster: cloudinaryVideoPoster(vUrl, 640),
+			posterMobile: cloudinaryVideoPoster(vUrl, 400, 360),
 		});
 	}
 });
@@ -100,16 +111,22 @@ while (vCursor < tourVideos.length) {
 			width: 640,
 			quality: "auto:eco",
 		}),
+		srcMobile: optimizeCloudinaryVideo(vUrl, {
+			width: 480,
+			quality: "auto:eco",
+		}),
 		poster: cloudinaryVideoPoster(vUrl, 640),
+		posterMobile: cloudinaryVideoPoster(vUrl, 400, 360),
 	});
 }
 const firstVideoIdx = mediaSlides.findIndex((s) => s.kind === "video");
+const rawFirstSrc =
+	defaultVehicle?.images[0]?.src ?? tour.images[0]?.src ?? tour.heroImage;
 const firstPreloadImage = encodeURI(
-	defaultVehicle?.images[0]?.src ?? tour.images[0]?.src ?? tour.heroImage,
+	rawFirstSrc === "/images/DesertSafari/1.webp"
+		? "/images/opt/hero-640w.webp"
+		: rawFirstSrc,
 );
-const extraPreloadImages = (defaultVehicle?.images ?? tour.images)
-	.slice(1, 3)
-	.map((img) => encodeURI(img.src));
 
 function isoToFlag(iso2: string): string {
 	return iso2
@@ -168,23 +185,11 @@ const jsonLd = {
 	description={seoDescription}
 	preloadImage={firstPreloadImage}
 >
-	{mediaSlides.slice(1, 4).map((slide) => (
-		<link
-			rel="preload"
-			as="image"
-			slot="head"
-			href={slide.kind === "image" ? encodeURI(slide.src) : slide.poster}
-			fetchpriority="high"
-		/>
-	))}
 	<script
 		type="application/ld+json"
 		slot="head"
 		set:html={JSON.stringify(jsonLd)}
 	/>
-	{extraPreloadImages.map((src) => (
-		<link rel="preload" as="image" href={src} slot="head" />
-	))}
 	<Navbar />
 
 	<main class="tour-page">
@@ -219,44 +224,42 @@ const jsonLd = {
 									}
 								>
 									{slide.poster && (
-										<img
-											class="video-poster"
-											src={slide.poster}
-											alt=""
-											width="900"
-											height="600"
-											loading={
-												dupIdx === 0 && sIdx <= 5
-													? "eager"
-													: "lazy"
-											}
-											decoding="async"
-											draggable="false"
-											aria-hidden="true"
-										/>
+										<picture>
+											<source
+												media="(max-width: 640px)"
+												srcset={slide.posterMobile}
+											/>
+											<img
+												class="video-poster"
+												src={slide.poster}
+												alt=""
+												width="900"
+												height="600"
+												loading={
+													dupIdx === 0 && sIdx <= 3
+														? "eager"
+														: "lazy"
+												}
+												decoding="async"
+												draggable="false"
+												aria-hidden="true"
+											/>
+										</picture>
 									)}
-									{dupIdx === 0 && sIdx === firstVideoIdx ? (
-										<video
-											src={slide.src}
-											autoplay
-											muted
-											loop
-											playsinline
-											preload="auto"
-											poster={slide.poster}
-											aria-hidden="true"
-										/>
-									) : (
-										<video
-											data-src={slide.src}
-											muted
-											loop
-											playsinline
-											preload="none"
-											poster={slide.poster}
-											aria-hidden="true"
-										/>
-									)}
+									<video
+										data-src={slide.src}
+										data-src-mobile={slide.srcMobile}
+										data-first-video={
+											dupIdx === 0 && sIdx === firstVideoIdx
+												? "true"
+												: undefined
+										}
+										muted
+										loop
+										playsinline
+										preload="none"
+										aria-hidden="true"
+									/>
 								</div>
 							) : (
 								<div
@@ -268,6 +271,16 @@ const jsonLd = {
 								>
 									<img
 										src={encodeURI(slide.src)}
+										srcset={
+											slide.src === "/images/DesertSafari/1.webp"
+												? "/images/opt/hero-640w.webp 640w, /images/DesertSafari/1.webp 1280w"
+												: undefined
+										}
+										sizes={
+											slide.src === "/images/DesertSafari/1.webp"
+												? "(max-width: 640px) 84vw, 42vw"
+												: undefined
+										}
 										alt={dupIdx === 0 ? slide.alt : ""}
 										width="900"
 										height="600"
@@ -281,7 +294,7 @@ const jsonLd = {
 												? "high"
 												: undefined
 										}
-										decoding="async"
+										decoding={dupIdx === 0 && slide.imgIdx === 0 ? "sync" : "async"}
 										draggable="false"
 									/>
 								</div>
@@ -862,27 +875,39 @@ const jsonLd = {
 		let touchActive = false;
 		let animTargetDelta = 0;
 
+		let cachedHalf = 0;
+		let cachedSlideStep = 360;
+		let currentScroll = stage.scrollLeft;
+		const measureSlider = () => {
+			cachedHalf = stage.scrollWidth / 2;
+			const firstSlide = stage.querySelector<HTMLElement>(".top-slide");
+			if (firstSlide) cachedSlideStep = firstSlide.offsetWidth + 4;
+		};
+		if ("ResizeObserver" in window) {
+			const ro = new ResizeObserver(measureSlider);
+			ro.observe(stage);
+			const trackEl = document.getElementById("top-slider-track");
+			if (trackEl) ro.observe(trackEl);
+		}
+
 		const wrapScroll = () => {
-			const half = stage.scrollWidth / 2;
-			if (half <= 0) return;
-			if (stage.scrollLeft >= half) {
-				stage.scrollLeft -= half;
-				scrollStart -= half;
+			if (cachedHalf <= 0) return;
+			if (stage.scrollLeft >= cachedHalf) {
+				stage.scrollLeft -= cachedHalf;
+				scrollStart -= cachedHalf;
 			} else if (stage.scrollLeft <= 0) {
-				stage.scrollLeft += half;
-				scrollStart += half;
+				stage.scrollLeft += cachedHalf;
+				scrollStart += cachedHalf;
 			}
+			currentScroll = stage.scrollLeft;
 		};
 
 		requestAnimationFrame(() => {
-			const half = stage.scrollWidth / 2;
-			if (half > 0) stage.scrollLeft = 4;
+			measureSlider();
 		});
 
 		const stepSlide = (dir: -1 | 1) => {
-			const firstSlide = stage.querySelector<HTMLElement>(".top-slide");
-			const step = firstSlide ? firstSlide.offsetWidth + 4 : 360;
-			animTargetDelta += dir * step;
+			animTargetDelta += dir * cachedSlideStep;
 			velocity = 0;
 		};
 
@@ -951,28 +976,39 @@ const jsonLd = {
 
 		let lastTime = performance.now();
 		const speedPxPerSec = 42;
+		let autoDriftEnabled = false;
+		window.setTimeout(() => {
+			currentScroll = stage.scrollLeft;
+			autoDriftEnabled = true;
+		}, 4500);
 
 		const tick = (now: number) => {
 			const dtMs = Math.min(now - lastTime, 50);
 			const dt = dtMs / 1000;
 			lastTime = now;
 
-			if (!isDown && !touchActive) {
+			if (!isDown && !touchActive && cachedHalf > 0) {
 				if (Math.abs(animTargetDelta) > 0.5) {
 					const step = animTargetDelta * Math.min(0.22, dtMs / 45);
-					stage.scrollLeft += step;
+					currentScroll += step;
 					animTargetDelta -= step;
-					wrapScroll();
+					if (currentScroll >= cachedHalf) currentScroll -= cachedHalf;
+					else if (currentScroll <= 0) currentScroll += cachedHalf;
+					stage.scrollLeft = currentScroll;
 				} else if (Math.abs(velocity) > 0.04) {
 					animTargetDelta = 0;
-					stage.scrollLeft += velocity * dtMs;
+					currentScroll += velocity * dtMs;
 					velocity *= Math.pow(0.88, dtMs / 16);
-					wrapScroll();
-				} else if (!reduceMotion) {
+					if (currentScroll >= cachedHalf) currentScroll -= cachedHalf;
+					else if (currentScroll <= 0) currentScroll += cachedHalf;
+					stage.scrollLeft = currentScroll;
+				} else if (!reduceMotion && autoDriftEnabled) {
 					animTargetDelta = 0;
 					velocity = 0;
-					stage.scrollLeft += speedPxPerSec * dt;
-					wrapScroll();
+					currentScroll += speedPxPerSec * dt;
+					if (currentScroll >= cachedHalf) currentScroll -= cachedHalf;
+					else if (currentScroll <= 0) currentScroll += cachedHalf;
+					stage.scrollLeft = currentScroll;
 				}
 			}
 
@@ -1013,13 +1049,19 @@ const jsonLd = {
 			if ("IntersectionObserver" in window) {
 				videoObserver = new IntersectionObserver(
 					(entries) => {
+						const isMobile = window.innerWidth < 640;
 						for (const entry of entries) {
 							const v = entry.target as HTMLVideoElement;
 							if (entry.isIntersecting) {
-								if (!v.getAttribute("src") && v.dataset.src) {
-									v.src = v.dataset.src;
-									v.load();
-									revealVideo(v);
+								if (!v.getAttribute("src")) {
+									const chosen =
+										(isMobile ? v.dataset.srcMobile : undefined) ??
+										v.dataset.src;
+									if (chosen) {
+										v.src = chosen;
+										v.load();
+										revealVideo(v);
+									}
 								}
 								v.play().catch(() => {});
 							} else {
@@ -1029,7 +1071,7 @@ const jsonLd = {
 					},
 					{
 						root: stage,
-						rootMargin: "0px 900px 0px 900px",
+						rootMargin: "0px 700px 0px 700px",
 						threshold: 0.01,
 					},
 				);
@@ -1037,28 +1079,27 @@ const jsonLd = {
 			}
 		};
 
-		initSliderVideos();
+		// Defer video observer arming slightly so LCP image & hero paint finish first
+		window.setTimeout(initSliderVideos, 600);
 		(stage as unknown as { __initVideos?: () => void }).__initVideos =
 			initSliderVideos;
 
-		// Warm remaining slider images in small batches so sliding never waits
-		const warmSliderImages = () => {
+		// Warm only the next ~3 slides ahead of stage.scrollLeft so we never flood initial load
+		const warmAhead = () => {
 			const imgs = Array.from(stage.querySelectorAll<HTMLImageElement>("img"));
-			let cursor = 0;
-			const pump = () => {
-				const end = Math.min(cursor + 6, imgs.length);
-				for (; cursor < end; cursor++) {
-					const img = imgs[cursor];
-					if (img.loading === "lazy") img.loading = "eager";
-					if (typeof img.decode === "function" && img.complete && img.naturalWidth > 0) {
-						img.decode().catch(() => {});
-					}
+			const viewLeft = stage.scrollLeft - 200;
+			const viewRight = stage.scrollLeft + stage.clientWidth + 1000;
+			for (const img of imgs) {
+				if (img.loading !== "lazy") continue;
+				const slideEl = img.closest<HTMLElement>(".top-slide");
+				if (!slideEl) continue;
+				if (slideEl.offsetLeft >= viewLeft && slideEl.offsetLeft <= viewRight) {
+					img.loading = "eager";
 				}
-				if (cursor < imgs.length) window.setTimeout(pump, 50);
-			};
-			pump();
+			}
 		};
-		window.setTimeout(warmSliderImages, 150);
+		stage.addEventListener("scroll", warmAhead, { passive: true });
+		stage.addEventListener("pointerdown", warmAhead, { passive: true });
 	}
 
 	// 2. Searchable Country Code Picker (with alias + CSS [hidden] fix)

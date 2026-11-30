@@ -93,13 +93,31 @@
 
 @media (max-width: 640px) {
 	.top-slide {
-		width: clamp(310px, 84vw, 440px);
-		height: clamp(290px, 70vw, 390px);
+		width: clamp(280px, 84vw, 420px);
+		height: clamp(260px, 72vw, 370px);
 	}
 
 	.slider-arrow {
 		width: 38px;
 		height: 38px;
+	}
+
+	.summary-bar__specs {
+		gap: 14px 20px;
+	}
+}
+
+@media (max-width: 420px) {
+	.booking-card {
+		padding: 18px 14px;
+	}
+
+	.inline-book-cta {
+		padding: 18px 16px;
+	}
+
+	.country-dropdown {
+		width: min(290px, calc(100vw - 44px));
 	}
 }
 

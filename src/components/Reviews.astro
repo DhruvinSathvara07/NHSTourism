@@ -130,22 +130,34 @@ function getInitials(name: string): string {
 		let scrollBoost = 0;
 		let lastScrollY = window.scrollY;
 
+		let cachedHalf = 0;
+		let currentScroll = 0;
+		const measureHalf = () => {
+			cachedHalf = stage.scrollWidth / 2;
+		};
+		if ("ResizeObserver" in window) {
+			new ResizeObserver(measureHalf).observe(stage);
+		}
+
 		const wrapScroll = () => {
-			const half = stage.scrollWidth / 2;
-			if (half <= 0) return;
-			if (stage.scrollLeft >= half) {
-				stage.scrollLeft -= half;
-				scrollStart -= half;
+			if (cachedHalf <= 0) return;
+			if (stage.scrollLeft >= cachedHalf) {
+				stage.scrollLeft -= cachedHalf;
+				scrollStart -= cachedHalf;
 			} else if (stage.scrollLeft <= 0) {
-				stage.scrollLeft += half;
-				scrollStart += half;
+				stage.scrollLeft += cachedHalf;
+				scrollStart += cachedHalf;
 			}
+			currentScroll = stage.scrollLeft;
 		};
 
 		// Start inside the track so sliding right or left wraps seamlessly immediately
 		requestAnimationFrame(() => {
-			const half = stage.scrollWidth / 2;
-			if (half > 0) stage.scrollLeft = half * 0.25;
+			measureHalf();
+			if (cachedHalf > 0) {
+				currentScroll = cachedHalf * 0.25;
+				stage.scrollLeft = currentScroll;
+			}
 		});
 
 		// Scroll up -> slide left (direction = 1); Scroll down -> slide right (direction = -1)
@@ -220,30 +232,53 @@ function getInitials(name: string): string {
 		if (!reduceMotion) {
 			let lastTime = performance.now();
 			const baseSpeed = 130; // px per second fast continuous slide
+			let isVisible = false;
+			let rafId = 0;
 
 			const tick = (now: number) => {
+				if (!isVisible) {
+					rafId = 0;
+					return;
+				}
 				const dtMs = Math.min(now - lastTime, 50);
 				const dt = dtMs / 1000;
 				lastTime = now;
 
-				if (!isDown && !touchActive) {
+				if (!isDown && !touchActive && cachedHalf > 0) {
 					if (Math.abs(velocity) > 0.04) {
-						stage.scrollLeft += velocity * dtMs;
+						currentScroll += velocity * dtMs;
 						velocity *= Math.pow(0.92, dtMs / 16);
 					} else {
 						velocity = 0;
 						const speed = baseSpeed + scrollBoost;
-						stage.scrollLeft += direction * speed * dt;
+						currentScroll += direction * speed * dt;
 						scrollBoost *= Math.pow(0.9, dtMs / 16);
 						if (scrollBoost < 0.5) scrollBoost = 0;
 					}
-					wrapScroll();
+					if (currentScroll >= cachedHalf) currentScroll -= cachedHalf;
+					else if (currentScroll <= 0) currentScroll += cachedHalf;
+					stage.scrollLeft = currentScroll;
 				}
 
-				requestAnimationFrame(tick);
+				rafId = requestAnimationFrame(tick);
 			};
 
-			requestAnimationFrame(tick);
+			if ("IntersectionObserver" in window) {
+				new IntersectionObserver(
+					(entries) => {
+						isVisible = entries.some((e) => e.isIntersecting);
+						if (isVisible && !rafId) {
+							currentScroll = stage.scrollLeft;
+							lastTime = performance.now();
+							rafId = requestAnimationFrame(tick);
+						}
+					},
+					{ rootMargin: "200px 0px" },
+				).observe(stage);
+			} else {
+				isVisible = true;
+				rafId = requestAnimationFrame(tick);
+			}
 		}
 	}
 </script>

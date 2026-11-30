@@ -38,14 +38,14 @@
 	font-family: 'Dubai';
 	font-style: normal;
 	font-weight: 500;
-	font-display: block;
+	font-display: swap;
 	src: url('/fonts/dubai-500.woff') format('woff');
 }
 @font-face {
 	font-family: 'Dubai';
 	font-style: normal;
 	font-weight: 700;
-	font-display: block;
+	font-display: swap;
 	src: url('/fonts/dubai-700.woff') format('woff');
 }
 

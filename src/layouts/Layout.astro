@@ -1,6 +1,6 @@
 ---
-import '../styles/globals.css';
-import WhatsAppFloat from '../components/WhatsAppFloat.astro';
+import "../styles/globals.css";
+import WhatsAppFloat from "../components/WhatsAppFloat.astro";
 
 interface Props {
 	title?: string;
@@ -9,8 +9,8 @@ interface Props {
 }
 
 const {
-	title = 'NHS Tourism – Guided Desert UTV Rides',
-	description = 'Guided desert UTV adventures and off-road tourism experiences.',
+	title = "NHS Tourism – Guided Desert UTV Rides",
+	description = "Guided desert UTV adventures and off-road tourism experiences.",
 	preloadImage,
 } = Astro.props;
 ---
@@ -19,25 +19,60 @@ const {
 <html lang="en">
 	<head>
 		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+		<meta
+			name="viewport"
+			content="width=device-width, initial-scale=1, viewport-fit=cover"
+		/>
 		<link rel="icon" type="image/png" sizes="512x512" href="/favicon.png" />
-		<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png" />
-		<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
-		<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+		<link
+			rel="icon"
+			type="image/png"
+			sizes="48x48"
+			href="/favicon-48x48.png"
+		/>
+		<link
+			rel="icon"
+			type="image/png"
+			sizes="32x32"
+			href="/favicon-32x32.png"
+		/>
+		<link
+			rel="apple-touch-icon"
+			sizes="180x180"
+			href="/apple-touch-icon.png"
+		/>
 		<link rel="icon" href="/favicon.ico" />
-		<meta name="generator" content={Astro.generator} />
 		<meta name="description" content={description} />
 		<title>{title}</title>
 
+		{preloadImage && (
+			<link
+				rel="preload"
+				as="image"
+				href={preloadImage}
+				fetchpriority="high"
+			/>
+		)}
+
 		<!-- Preload primary local fonts to prevent font swap/flicker -->
-		<link rel="preload" as="font" type="font/woff" href="/fonts/dubai-700.woff" crossorigin />
-		<link rel="preload" as="font" type="font/woff" href="/fonts/dubai-500.woff" crossorigin />
-		<link rel="preload" as="font" type="font/woff2" href="/fonts/inter-400.woff2" crossorigin />
+		<link
+			rel="preload"
+			as="font"
+			type="font/woff"
+			href="/fonts/dubai-700.woff"
+			crossorigin
+		/>
+		<link
+			rel="preload"
+			as="font"
+			type="font/woff2"
+			href="/fonts/inter-400.woff2"
+			crossorigin
+		/>
 
 		<!-- Preconnect Cloudinary video CDN -->
 		<link rel="preconnect" href="https://res.cloudinary.com" crossorigin />
 		<link rel="dns-prefetch" href="https://res.cloudinary.com" />
-		{preloadImage && <link rel="preload" as="image" href={preloadImage} fetchpriority="high" />}
 		<meta property="og:title" content={title} />
 		<meta property="og:description" content={description} />
 		<meta property="og:type" content="website" />

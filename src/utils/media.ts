@@ -24,12 +24,18 @@ export function optimizeCloudinaryVideo(
 
 /**
  * Generates a lightweight WebP poster frame from frame 0 of a Cloudinary video.
+ * Optional height triggers c_fill for portrait/square mobile containers.
  */
-export function cloudinaryVideoPoster(url: string, width = 640): string {
+export function cloudinaryVideoPoster(
+	url: string,
+	width = 640,
+	height?: number,
+): string {
 	if (!url.includes("res.cloudinary.com") || !url.includes("/video/upload/")) {
 		return "";
 	}
+	const crop = height ? `,h_${height},c_fill,g_auto` : "";
 	return url
-		.replace("/video/upload/", `/video/upload/so_0,f_webp,q_auto:eco,w_${width}/`)
+		.replace("/video/upload/", `/video/upload/so_0,f_webp,q_auto:eco,w_${width}${crop}/`)
 		.replace(/\.(mp4|mov)$/i, ".jpg");
 }

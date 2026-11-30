@@ -1,9 +1,6 @@
 ---
 import "../styles/Gallery.css";
-import {
-	cloudinaryVideoPoster,
-	optimizeCloudinaryVideo,
-} from "../utils/media";
+import { cloudinaryVideoPoster, optimizeCloudinaryVideo } from "../utils/media";
 
 type GalleryItem =
 	| {
@@ -22,80 +19,349 @@ type GalleryItem =
 	  };
 
 const rawItems: Array<
-	| { kind: "image"; src: string; alt: string }
-	| { kind: "video"; url: string }
+	{ kind: "image"; src: string; alt: string } | { kind: "video"; url: string }
 > = [
 	// Best showcase images first: Premium Desert Safari, Quad Biking, Camel Ride, Buggy Rides, Desert Safari
-	{ kind: "image", src: "/images/tours/premium-desert-safari.webp", alt: "Luxury Arabian desert camp at golden hour sunset in Dubai" },
-	{ kind: "image", src: "/images/PremiumDesert Safari/1.webp", alt: "4x4 Land Cruiser kicking up golden sand in Dubai desert" },
-	{ kind: "image", src: "/images/quadbiking/Raptor 700 R/1.webp", alt: "Yamaha Raptor 700R quad bike lineup in Dubai desert" },
-	{ kind: "video", url: "https://res.cloudinary.com/dpqdendsm/video/upload/v1795872265/1_eelrdz.mp4" },
-	{ kind: "image", src: "/images/Camelride/1.webp", alt: "Guided camel ride across golden Dubai red dunes" },
-	{ kind: "image", src: "/images/buggyrides/CAN-AM Maverick R/buggyrides1.webp", alt: "Can-Am Maverick R dune buggy carving Dubai sand dunes" },
-	{ kind: "image", src: "/images/quadbiking/PolarisRZR/1.webp", alt: "Polaris RZR 1000cc dune buggy on desert crest" },
-	{ kind: "video", url: "https://res.cloudinary.com/dpqdendsm/video/upload/v1795872456/1127_4_az89by.mov" },
-	{ kind: "image", src: "/images/PremiumDesert Safari/2.webp", alt: "Premium desert safari evening camp experience in Dubai" },
-	{ kind: "image", src: "/images/Camelride/2.webp", alt: "Sunset camel trek in Dubai desert safari" },
-	{ kind: "image", src: "/images/quadbiking/Raptor 700 R/2.webp", alt: "Sport quad biking across open Dubai sand dunes" },
-	{ kind: "video", url: "https://res.cloudinary.com/dpqdendsm/video/upload/v1795884745/1128_1_f99nkr.mov" },
-	{ kind: "image", src: "/images/DesertSafari/1.webp", alt: "4x4 Land Cruiser dune bashing across Dubai red dunes" },
-	{ kind: "image", src: "/images/buggyrides/CAN-AM Maverick R/buggyrides4.webp", alt: "Can-Am Maverick R off-road desert adventure" },
-	{ kind: "image", src: "/images/PremiumDesert Safari/3.webp", alt: "Luxury Arabian desert safari sunset lounge" },
-	{ kind: "video", url: "https://res.cloudinary.com/dpqdendsm/video/upload/v1795883330/1128_ufyurd.mov" },
-	{ kind: "image", src: "/images/Camelride/3.webp", alt: "Traditional Bedouin camel caravan in Dubai" },
-	{ kind: "image", src: "/images/quadbiking/PolarisRZR/2.webp", alt: "Polaris RZR parked overlooking Dubai dunes at sunset" },
-	{ kind: "image", src: "/images/buggyrides/CAN-AM Maverick/buggyride1.webp", alt: "Can-Am Maverick desert buggy tour in Dubai" },
-	{ kind: "video", url: "https://res.cloudinary.com/dpqdendsm/video/upload/v1795872465/1127_zjemux.mov" },
-	{ kind: "image", src: "/images/PremiumDesert Safari/4.webp", alt: "Premium desert safari camp dining and entertainment" },
-	{ kind: "image", src: "/images/quadbiking/Raptor 700 R/3.webp", alt: "Yamaha Raptor 700R climbing red sand dunes" },
-	{ kind: "image", src: "/images/Camelride/4.webp", alt: "Golden hour camel riding experience in Dubai" },
-	{ kind: "video", url: "https://res.cloudinary.com/dpqdendsm/video/upload/v1795884052/1128_2_m6pemg.mov" },
-	{ kind: "image", src: "/images/DesertSafari/4.webp", alt: "Desert safari 4x4 adventure in golden Dubai sands" },
-	{ kind: "image", src: "/images/buggyrides/CAN-AM Maverick R/buggyrides12.webp", alt: "Can-Am Maverick R tackling high desert dunes" },
-	{ kind: "image", src: "/images/PremiumDesert Safari/5.webp", alt: "VIP desert safari camp setup in Dubai" },
-	{ kind: "video", url: "https://res.cloudinary.com/dpqdendsm/video/upload/v1795872463/1127_3_oqvw9y.mov" },
-	{ kind: "image", src: "/images/Camelride/5.webp", alt: "Family camel ride with experienced handler in Dubai" },
-	{ kind: "image", src: "/images/quadbiking/PolarisRZR/3.webp", alt: "Polaris RZR carving high desert ridges in Dubai" },
-	{ kind: "image", src: "/images/DesertSafari/5.webp", alt: "Desert sunset dunes and camp view in Dubai" },
-	{ kind: "video", url: "https://res.cloudinary.com/dpqdendsm/video/upload/v1795872459/1127_2_knnhdz.mov" },
-	{ kind: "image", src: "/images/buggyrides/CAN-AM Maverick/buggyride2.webp", alt: "Guided Can-Am Maverick dune ride in Dubai" },
-	{ kind: "image", src: "/images/PremiumDesert Safari/6.webp", alt: "Premium desert safari live cultural show" },
-	{ kind: "image", src: "/images/quadbiking/Raptor 700 R/5.webp", alt: "Yamaha Raptor 700R desert trail in Dubai" },
-	{ kind: "video", url: "https://res.cloudinary.com/dpqdendsm/video/upload/v1795872463/1127_1_wmpmkp.mov" },
-	{ kind: "image", src: "/images/DesertSafari/7.webp", alt: "NHS Tourism 4x4 SUV and camel trek on Dubai dunes" },
-	{ kind: "image", src: "/images/buggyrides/CAN-AM Maverick R/buggyrides13.webp", alt: "Can-Am Maverick R desert ridge views" },
-	{ kind: "image", src: "/images/PremiumDesert Safari/8.webp", alt: "Premium desert safari sunset views in Dubai" },
-	{ kind: "video", url: "https://res.cloudinary.com/dpqdendsm/video/upload/v1795884009/1128_1_mq1b6v.mov" },
-	{ kind: "image", src: "/images/quadbiking/PolarisRZR/4.webp", alt: "Guided Polaris RZR off-road desert adventure" },
-	{ kind: "image", src: "/images/DesertSafari/8.webp", alt: "Guided 4x4 desert tour in Dubai" },
-	{ kind: "image", src: "/images/PremiumDesert Safari/9.webp", alt: "Luxury desert safari hospitality in Dubai" },
-	{ kind: "image", src: "/images/quadbiking/Raptor 700 R/6.webp", alt: "Quad biking adventure across golden Dubai sands" },
-	{ kind: "image", src: "/images/buggyrides/CAN-AM Maverick/buggyride3.webp", alt: "Can-Am Maverick off-road buggy on dunes" },
-	{ kind: "image", src: "/images/DesertSafari/9.webp", alt: "Golden hour desert ridge views in Dubai" },
-	{ kind: "image", src: "/images/PremiumDesert Safari/10.webp", alt: "Evening camp lighting at Premium Desert Safari" },
-	{ kind: "image", src: "/images/quadbiking/PolarisRZR/5.webp", alt: "Polaris RZR 1000cc tackling steep sand dunes" },
-	{ kind: "image", src: "/images/DesertSafari/10.webp", alt: "Arabian desert safari camp experience in Dubai" },
-	{ kind: "image", src: "/images/PremiumDesert Safari/11.webp", alt: "Premium desert safari dunes and camp" },
-	{ kind: "image", src: "/images/quadbiking/Raptor 700 R/7.webp", alt: "Yamaha Raptor 700R open-desert trail" },
-	{ kind: "image", src: "/images/buggyrides/CAN-AM Maverick/buggyride4.webp", alt: "Can-Am Maverick sunset dune ride" },
-	{ kind: "image", src: "/images/DesertSafari/11.webp", alt: "Evening desert safari landscape in Dubai" },
-	{ kind: "image", src: "/images/PremiumDesert Safari/12.webp", alt: "VIP desert camp seating in Dubai" },
-	{ kind: "image", src: "/images/quadbiking/PolarisRZR/6.webp", alt: "Open-desert Polaris RZR trail at golden hour" },
-	{ kind: "image", src: "/images/DesertSafari/12.webp", alt: "Dubai desert safari ridge adventure" },
-	{ kind: "image", src: "/images/PremiumDesert Safari/13.webp", alt: "Premium desert safari 4x4 dunes" },
-	{ kind: "image", src: "/images/quadbiking/Raptor 700 R/8.webp", alt: "Raptor 700R desert quad biking in Dubai" },
-	{ kind: "image", src: "/images/DesertSafari/13.webp", alt: "4x4 desert safari fleet on golden dunes" },
-	{ kind: "image", src: "/images/PremiumDesert Safari/14.webp", alt: "Arabian desert safari evening ambiance" },
-	{ kind: "image", src: "/images/quadbiking/PolarisRZR/7.webp", alt: "NHS Tourism Polaris RZR fleet ready for ride" },
-	{ kind: "image", src: "/images/DesertSafari/14.webp", alt: "4x4 Land Cruiser climbing Dubai red sand dunes" },
-	{ kind: "image", src: "/images/PremiumDesert Safari/15.webp", alt: "Premium desert safari dinner and shows" },
-	{ kind: "image", src: "/images/quadbiking/Raptor 700 R/9.webp", alt: "Quad biking riders on Dubai sand dunes" },
-	{ kind: "image", src: "/images/DesertSafari/2.webp", alt: "Dubai red sand dunes 4x4 adventure" },
-	{ kind: "image", src: "/images/PremiumDesert Safari/16.webp", alt: "Luxury desert safari sunset experience" },
-	{ kind: "image", src: "/images/quadbiking/Raptor 700 R/10.webp", alt: "Yamaha Raptor 700R guided desert tour" },
-	{ kind: "image", src: "/images/DesertSafari/3.webp", alt: "Arabian desert safari experience in Dubai" },
-	{ kind: "image", src: "/images/PremiumDesert Safari/17.webp", alt: "Premium desert safari camp in Dubai" },
-	{ kind: "image", src: "/images/DesertSafari/6.webp", alt: "Sunset desert safari ridge view in Dubai" },
+	{
+		kind: "image",
+		src: "/images/tours/premium-desert-safari.webp",
+		alt: "Luxury Arabian desert camp at golden hour sunset in Dubai",
+	},
+	{
+		kind: "image",
+		src: "/images/PremiumDesert Safari/1.webp",
+		alt: "4x4 Land Cruiser kicking up golden sand in Dubai desert",
+	},
+	{
+		kind: "image",
+		src: "/images/quadbiking/Raptor 700 R/1.webp",
+		alt: "Yamaha Raptor 700R quad bike lineup in Dubai desert",
+	},
+	{
+		kind: "video",
+		url: "https://res.cloudinary.com/dpqdendsm/video/upload/v1795872265/1_eelrdz.mp4",
+	},
+	{
+		kind: "image",
+		src: "/images/Camelride/1.webp",
+		alt: "Guided camel ride across golden Dubai red dunes",
+	},
+	{
+		kind: "image",
+		src: "/images/buggyrides/CAN-AM Maverick R/buggyrides1.webp",
+		alt: "Can-Am Maverick R dune buggy carving Dubai sand dunes",
+	},
+	{
+		kind: "image",
+		src: "/images/quadbiking/PolarisRZR/1.webp",
+		alt: "Polaris RZR 1000cc dune buggy on desert crest",
+	},
+	{
+		kind: "video",
+		url: "https://res.cloudinary.com/dpqdendsm/video/upload/v1795872456/1127_4_az89by.mov",
+	},
+	{
+		kind: "image",
+		src: "/images/PremiumDesert Safari/2.webp",
+		alt: "Premium desert safari evening camp experience in Dubai",
+	},
+	{
+		kind: "image",
+		src: "/images/Camelride/2.webp",
+		alt: "Sunset camel trek in Dubai desert safari",
+	},
+	{
+		kind: "image",
+		src: "/images/quadbiking/Raptor 700 R/2.webp",
+		alt: "Sport quad biking across open Dubai sand dunes",
+	},
+	{
+		kind: "video",
+		url: "https://res.cloudinary.com/dpqdendsm/video/upload/v1795884745/1128_1_f99nkr.mov",
+	},
+	{
+		kind: "image",
+		src: "/images/DesertSafari/1.webp",
+		alt: "4x4 Land Cruiser dune bashing across Dubai red dunes",
+	},
+	{
+		kind: "image",
+		src: "/images/buggyrides/CAN-AM Maverick R/buggyrides4.webp",
+		alt: "Can-Am Maverick R off-road desert adventure",
+	},
+	{
+		kind: "image",
+		src: "/images/PremiumDesert Safari/3.webp",
+		alt: "Luxury Arabian desert safari sunset lounge",
+	},
+	{
+		kind: "video",
+		url: "https://res.cloudinary.com/dpqdendsm/video/upload/v1795883330/1128_ufyurd.mov",
+	},
+	{
+		kind: "image",
+		src: "/images/Camelride/3.webp",
+		alt: "Traditional Bedouin camel caravan in Dubai",
+	},
+	{
+		kind: "image",
+		src: "/images/quadbiking/PolarisRZR/2.webp",
+		alt: "Polaris RZR parked overlooking Dubai dunes at sunset",
+	},
+	{
+		kind: "image",
+		src: "/images/buggyrides/CAN-AM Maverick/buggyride1.webp",
+		alt: "Can-Am Maverick desert buggy tour in Dubai",
+	},
+	{
+		kind: "video",
+		url: "https://res.cloudinary.com/dpqdendsm/video/upload/v1795872465/1127_zjemux.mov",
+	},
+	{
+		kind: "image",
+		src: "/images/PremiumDesert Safari/4.webp",
+		alt: "Premium desert safari camp dining and entertainment",
+	},
+	{
+		kind: "image",
+		src: "/images/quadbiking/Raptor 700 R/3.webp",
+		alt: "Yamaha Raptor 700R climbing red sand dunes",
+	},
+	{
+		kind: "image",
+		src: "/images/Camelride/4.webp",
+		alt: "Golden hour camel riding experience in Dubai",
+	},
+	{
+		kind: "video",
+		url: "https://res.cloudinary.com/dpqdendsm/video/upload/v1795884052/1128_2_m6pemg.mov",
+	},
+	{
+		kind: "image",
+		src: "/images/DesertSafari/4.webp",
+		alt: "Desert safari 4x4 adventure in golden Dubai sands",
+	},
+	{
+		kind: "image",
+		src: "/images/buggyrides/CAN-AM Maverick R/buggyrides12.webp",
+		alt: "Can-Am Maverick R tackling high desert dunes",
+	},
+	{
+		kind: "image",
+		src: "/images/PremiumDesert Safari/5.webp",
+		alt: "VIP desert safari camp setup in Dubai",
+	},
+	{
+		kind: "video",
+		url: "https://res.cloudinary.com/dpqdendsm/video/upload/v1795872463/1127_3_oqvw9y.mov",
+	},
+	{
+		kind: "image",
+		src: "/images/Camelride/5.webp",
+		alt: "Family camel ride with experienced handler in Dubai",
+	},
+	{
+		kind: "image",
+		src: "/images/quadbiking/PolarisRZR/3.webp",
+		alt: "Polaris RZR carving high desert ridges in Dubai",
+	},
+	{
+		kind: "image",
+		src: "/images/DesertSafari/5.webp",
+		alt: "Desert sunset dunes and camp view in Dubai",
+	},
+	{
+		kind: "video",
+		url: "https://res.cloudinary.com/dpqdendsm/video/upload/v1795872459/1127_2_knnhdz.mov",
+	},
+	{
+		kind: "image",
+		src: "/images/buggyrides/CAN-AM Maverick/buggyride2.webp",
+		alt: "Guided Can-Am Maverick dune ride in Dubai",
+	},
+	{
+		kind: "image",
+		src: "/images/PremiumDesert Safari/6.webp",
+		alt: "Premium desert safari live cultural show",
+	},
+	{
+		kind: "image",
+		src: "/images/quadbiking/Raptor 700 R/5.webp",
+		alt: "Yamaha Raptor 700R desert trail in Dubai",
+	},
+	{
+		kind: "video",
+		url: "https://res.cloudinary.com/dpqdendsm/video/upload/v1795872463/1127_1_wmpmkp.mov",
+	},
+	{
+		kind: "image",
+		src: "/images/DesertSafari/7.webp",
+		alt: "NHS Tourism 4x4 SUV and camel trek on Dubai dunes",
+	},
+	{
+		kind: "image",
+		src: "/images/buggyrides/CAN-AM Maverick R/buggyrides13.webp",
+		alt: "Can-Am Maverick R desert ridge views",
+	},
+	{
+		kind: "image",
+		src: "/images/PremiumDesert Safari/8.webp",
+		alt: "Premium desert safari sunset views in Dubai",
+	},
+	{
+		kind: "video",
+		url: "https://res.cloudinary.com/dpqdendsm/video/upload/v1795884009/1128_1_mq1b6v.mov",
+	},
+	{
+		kind: "image",
+		src: "/images/quadbiking/PolarisRZR/4.webp",
+		alt: "Guided Polaris RZR off-road desert adventure",
+	},
+	{
+		kind: "image",
+		src: "/images/DesertSafari/8.webp",
+		alt: "Guided 4x4 desert tour in Dubai",
+	},
+	{
+		kind: "image",
+		src: "/images/PremiumDesert Safari/9.webp",
+		alt: "Luxury desert safari hospitality in Dubai",
+	},
+	{
+		kind: "image",
+		src: "/images/quadbiking/Raptor 700 R/6.webp",
+		alt: "Quad biking adventure across golden Dubai sands",
+	},
+	{
+		kind: "image",
+		src: "/images/buggyrides/CAN-AM Maverick/buggyride3.webp",
+		alt: "Can-Am Maverick off-road buggy on dunes",
+	},
+	{
+		kind: "image",
+		src: "/images/DesertSafari/9.webp",
+		alt: "Golden hour desert ridge views in Dubai",
+	},
+	{
+		kind: "image",
+		src: "/images/PremiumDesert Safari/10.webp",
+		alt: "Evening camp lighting at Premium Desert Safari",
+	},
+	{
+		kind: "image",
+		src: "/images/quadbiking/PolarisRZR/5.webp",
+		alt: "Polaris RZR 1000cc tackling steep sand dunes",
+	},
+	{
+		kind: "image",
+		src: "/images/DesertSafari/10.webp",
+		alt: "Arabian desert safari camp experience in Dubai",
+	},
+	{
+		kind: "image",
+		src: "/images/PremiumDesert Safari/11.webp",
+		alt: "Premium desert safari dunes and camp",
+	},
+	{
+		kind: "image",
+		src: "/images/quadbiking/Raptor 700 R/7.webp",
+		alt: "Yamaha Raptor 700R open-desert trail",
+	},
+	{
+		kind: "image",
+		src: "/images/buggyrides/CAN-AM Maverick/buggyride4.webp",
+		alt: "Can-Am Maverick sunset dune ride",
+	},
+	{
+		kind: "image",
+		src: "/images/DesertSafari/11.webp",
+		alt: "Evening desert safari landscape in Dubai",
+	},
+	{
+		kind: "image",
+		src: "/images/PremiumDesert Safari/12.webp",
+		alt: "VIP desert camp seating in Dubai",
+	},
+	{
+		kind: "image",
+		src: "/images/quadbiking/PolarisRZR/6.webp",
+		alt: "Open-desert Polaris RZR trail at golden hour",
+	},
+	{
+		kind: "image",
+		src: "/images/DesertSafari/12.webp",
+		alt: "Dubai desert safari ridge adventure",
+	},
+	{
+		kind: "image",
+		src: "/images/PremiumDesert Safari/13.webp",
+		alt: "Premium desert safari 4x4 dunes",
+	},
+	{
+		kind: "image",
+		src: "/images/quadbiking/Raptor 700 R/8.webp",
+		alt: "Raptor 700R desert quad biking in Dubai",
+	},
+	{
+		kind: "image",
+		src: "/images/DesertSafari/13.webp",
+		alt: "4x4 desert safari fleet on golden dunes",
+	},
+	{
+		kind: "image",
+		src: "/images/PremiumDesert Safari/14.webp",
+		alt: "Arabian desert safari evening ambiance",
+	},
+	{
+		kind: "image",
+		src: "/images/quadbiking/PolarisRZR/7.webp",
+		alt: "NHS Tourism Polaris RZR fleet ready for ride",
+	},
+	{
+		kind: "image",
+		src: "/images/DesertSafari/14.webp",
+		alt: "4x4 Land Cruiser climbing Dubai red sand dunes",
+	},
+	{
+		kind: "image",
+		src: "/images/PremiumDesert Safari/15.webp",
+		alt: "Premium desert safari dinner and shows",
+	},
+	{
+		kind: "image",
+		src: "/images/quadbiking/Raptor 700 R/9.webp",
+		alt: "Quad biking riders on Dubai sand dunes",
+	},
+	{
+		kind: "image",
+		src: "/images/DesertSafari/2.webp",
+		alt: "Dubai red sand dunes 4x4 adventure",
+	},
+	{
+		kind: "image",
+		src: "/images/PremiumDesert Safari/16.webp",
+		alt: "Luxury desert safari sunset experience",
+	},
+	{
+		kind: "image",
+		src: "/images/quadbiking/Raptor 700 R/10.webp",
+		alt: "Yamaha Raptor 700R guided desert tour",
+	},
+	{
+		kind: "image",
+		src: "/images/DesertSafari/3.webp",
+		alt: "Arabian desert safari experience in Dubai",
+	},
+	{
+		kind: "image",
+		src: "/images/PremiumDesert Safari/17.webp",
+		alt: "Premium desert safari camp in Dubai",
+	},
+	{
+		kind: "image",
+		src: "/images/DesertSafari/6.webp",
+		alt: "Sunset desert safari ridge view in Dubai",
+	},
 ];
 
 const tilts = [-2.2, 1.8, -1.5, 2.3, -1.9, 1.6, -2.1, 2.0];
@@ -107,7 +373,10 @@ const galleryItems: GalleryItem[] = rawItems.map((item, idx) => {
 	if (item.kind === "video") {
 		return {
 			kind: "video",
-			src: optimizeCloudinaryVideo(item.url, { width: 480, quality: "auto:eco" }),
+			src: optimizeCloudinaryVideo(item.url, {
+				width: 480,
+				quality: "auto:eco",
+			}),
 			poster: cloudinaryVideoPoster(item.url, 480),
 			tilt,
 			offsetY,
@@ -153,7 +422,11 @@ const galleryItems: GalleryItem[] = rawItems.map((item, idx) => {
 										alt=""
 										width="520"
 										height="360"
-										loading={dupIdx === 0 && idx <= 6 ? "eager" : "lazy"}
+										loading={
+											dupIdx === 0 && idx <= 6
+												? "eager"
+												: "lazy"
+										}
 										decoding="async"
 										draggable="false"
 									/>
@@ -175,7 +448,11 @@ const galleryItems: GalleryItem[] = rawItems.map((item, idx) => {
 									alt={dupIdx === 1 ? "" : item.alt}
 									width="520"
 									height="360"
-									loading={dupIdx === 0 && idx <= 6 ? "eager" : "lazy"}
+									loading={
+										dupIdx === 0 && idx <= 6
+											? "eager"
+											: "lazy"
+									}
 									decoding="async"
 									draggable="false"
 								/>
@@ -305,7 +582,9 @@ const galleryItems: GalleryItem[] = rawItems.map((item, idx) => {
 		const galleryVideos = stage.querySelectorAll<HTMLVideoElement>(
 			".polaroid-media--video video",
 		);
-		const saveData = (navigator as unknown as { connection?: { saveData?: boolean } }).connection?.saveData;
+		const saveData = (
+			navigator as unknown as { connection?: { saveData?: boolean } }
+		).connection?.saveData;
 		let videosArmed = false;
 		const armVideos = () => {
 			if (videosArmed || saveData || reduceMotion) return;
@@ -337,7 +616,9 @@ const galleryItems: GalleryItem[] = rawItems.map((item, idx) => {
 		};
 
 		// Preload only the next ~10 images ahead of the horizontal viewport (avoids flooding initial page load)
-		const galleryImgs = Array.from(stage.querySelectorAll<HTMLImageElement>("img"));
+		const galleryImgs = Array.from(
+			stage.querySelectorAll<HTMLImageElement>("img"),
+		);
 		const warmAhead = () => {
 			const viewLeft = stage.scrollLeft - 300;
 			const viewRight = stage.scrollLeft + stage.clientWidth + 1800;
