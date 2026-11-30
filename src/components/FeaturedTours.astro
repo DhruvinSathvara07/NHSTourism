@@ -68,7 +68,7 @@ const tours: TourCard[] = [
 		</div>
 
 		<div class="services__grid">
-			{tours.map((tour) => (
+			{tours.map((tour, idx) => (
 				<a
 					href={tour.href}
 					class="tour-tile"
@@ -79,7 +79,7 @@ const tours: TourCard[] = [
 						alt={tour.alt}
 						width="760"
 						height="480"
-						loading="lazy"
+						loading={idx < 2 ? "eager" : "lazy"}
 						decoding="async"
 						class="tour-tile__img"
 					/>

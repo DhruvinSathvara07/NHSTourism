@@ -9,7 +9,7 @@ export interface CloudinaryVideoOptions {
  */
 export function optimizeCloudinaryVideo(
 	url: string,
-	{ width = 720, quality = "auto:good" }: CloudinaryVideoOptions = {},
+	{ width = 640, quality = "auto:eco" }: CloudinaryVideoOptions = {},
 ): string {
 	if (!url.includes("res.cloudinary.com") || !url.includes("/video/upload/")) {
 		return url;
@@ -17,7 +17,7 @@ export function optimizeCloudinaryVideo(
 	return url
 		.replace(
 			"/video/upload/",
-			`/video/upload/f_mp4,vc_h264,q_${quality},w_${width}/`,
+			`/video/upload/f_mp4,vc_h264,ac_none,q_${quality},w_${width}/`,
 		)
 		.replace(/\.(mp4|mov)$/i, ".mp4");
 }
@@ -25,11 +25,11 @@ export function optimizeCloudinaryVideo(
 /**
  * Generates a lightweight WebP poster frame from frame 0 of a Cloudinary video.
  */
-export function cloudinaryVideoPoster(url: string, width = 720): string {
+export function cloudinaryVideoPoster(url: string, width = 640): string {
 	if (!url.includes("res.cloudinary.com") || !url.includes("/video/upload/")) {
 		return "";
 	}
 	return url
-		.replace("/video/upload/", `/video/upload/so_0,f_webp,q_70,w_${width}/`)
+		.replace("/video/upload/", `/video/upload/so_0,f_webp,q_auto:eco,w_${width}/`)
 		.replace(/\.(mp4|mov)$/i, ".jpg");
 }

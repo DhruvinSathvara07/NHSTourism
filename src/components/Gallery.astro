@@ -153,7 +153,7 @@ const galleryItems: GalleryItem[] = rawItems.map((item, idx) => {
 										alt=""
 										width="520"
 										height="360"
-										loading={dupIdx === 0 && idx <= 4 ? "eager" : "lazy"}
+										loading={dupIdx === 0 && idx <= 6 ? "eager" : "lazy"}
 										decoding="async"
 										draggable="false"
 									/>
@@ -175,7 +175,7 @@ const galleryItems: GalleryItem[] = rawItems.map((item, idx) => {
 									alt={dupIdx === 1 ? "" : item.alt}
 									width="520"
 									height="360"
-									loading={dupIdx === 0 && idx <= 4 ? "eager" : "lazy"}
+									loading={dupIdx === 0 && idx <= 6 ? "eager" : "lazy"}
 									decoding="async"
 									draggable="false"
 								/>
@@ -325,9 +325,40 @@ const galleryItems: GalleryItem[] = rawItems.map((item, idx) => {
 						}
 					});
 				},
-				{ root: stage, rootMargin: "0px 400px" },
+				{ root: stage, rootMargin: "0px 900px" },
 			);
 			galleryVideos.forEach((v) => vObserver.observe(v));
 		}
+
+		// Preload only the next ~10 images ahead of the horizontal viewport (avoids flooding initial page load)
+		const galleryImgs = Array.from(stage.querySelectorAll<HTMLImageElement>("img"));
+		const warmAhead = () => {
+			const viewLeft = stage.scrollLeft - 300;
+			const viewRight = stage.scrollLeft + stage.clientWidth + 1800;
+			for (const img of galleryImgs) {
+				if (img.loading !== "lazy") continue;
+				const card = img.closest<HTMLElement>(".polaroid-card");
+				if (!card) continue;
+				const x = card.offsetLeft;
+				if (x >= viewLeft && x <= viewRight) {
+					img.loading = "eager";
+				}
+			}
+		};
+
+		if ("IntersectionObserver" in window) {
+			const stageObserver = new IntersectionObserver(
+				(entries) => {
+					if (entries.some((e) => e.isIntersecting)) {
+						warmAhead();
+						stageObserver.disconnect();
+					}
+				},
+				{ rootMargin: "400px 0px" },
+			);
+			stageObserver.observe(stage);
+		}
+		stage.addEventListener("scroll", warmAhead, { passive: true });
+		stage.addEventListener("pointerdown", warmAhead, { passive: true });
 	}
 </script>
