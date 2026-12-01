@@ -7,7 +7,6 @@ import Reviews from "../components/Reviews.astro";
 import CtaSection from "../components/CtaSection.astro";
 import Footer from "../components/Footer.astro";
 import RollButton from "../components/RollButton.astro";
-import { optimizeCloudinaryVideo, cloudinaryVideoPoster } from "../utils/media";
 import { getWhatsAppUrl } from "../utils/whatsapp";
 import { siWhatsapp } from "simple-icons";
 import {
@@ -25,18 +24,6 @@ import {
 const whatsappHref = getWhatsAppUrl(
 	"Hey NHS Tourism! I would like to know more about your Dubai desert tours and packages.",
 );
-
-const aboutVideoRaw =
-	"https://res.cloudinary.com/dpqdendsm/video/upload/v1795784154/video_fgf1us.mp4";
-const aboutVideoDesktop = optimizeCloudinaryVideo(aboutVideoRaw, {
-	width: 1920,
-	quality: "auto:best",
-});
-const aboutVideoMobile = optimizeCloudinaryVideo(aboutVideoRaw, {
-	width: 960,
-	quality: "auto:good",
-});
-const aboutVideoPoster = cloudinaryVideoPoster(aboutVideoRaw, 1280);
 
 const standards = [
 	{
@@ -100,32 +87,8 @@ const fleetCards = [
 	<Navbar currentHref="/about" />
 
 	<main class="about-page">
-		<!-- Full-Width Atmospheric Split Hero (distinct from Home Hero) -->
+		<!-- Simple Full-Width Split Hero (clean sand canvas) -->
 		<section class="about-hero-wrap" aria-label="About NHS Tourism">
-			<img
-				class="about-hero__bg"
-				src={aboutVideoPoster || "/images/DesertSafari/5.webp"}
-				alt=""
-				width="1600"
-				height="900"
-				aria-hidden="true"
-				decoding="async"
-			/>
-			<video
-				id="about-hero-video"
-				class="about-hero__video"
-				data-desktop-src={aboutVideoDesktop}
-				data-mobile-src={aboutVideoMobile}
-				autoplay
-				muted
-				loop
-				playsinline
-				preload="auto"
-				poster={aboutVideoPoster}
-				aria-hidden="true"
-			></video>
-			<div class="about-hero__scrim" aria-hidden="true" />
-
 			<div class="about-hero">
 				<div class="about-hero__copy">
 					<span class="about-hero__eyebrow">About NHS Tourism · Dubai</span>
@@ -142,7 +105,7 @@ const fleetCards = [
 							href="/#featured-tours"
 							label="Explore Our Tours"
 							size="lg"
-							style="--btn-bg: rgba(255, 253, 248, 0.1); --btn-color: #fffdf8; --btn-border: rgba(255, 253, 248, 0.78); --btn-hover-bg: #eab65e; --btn-hover-border: #eab65e; --btn-hover-color: #1b2732;"
+							style="--btn-bg: #1b2732; --btn-color: #fffdf8; --btn-border: #1b2732; --btn-hover-bg: #eab65e; --btn-hover-border: #eab65e; --btn-hover-color: #1b2732;"
 						/>
 						<a href="#story-heading" class="about-hero__jump">
 							<span>Read Our Story</span>
@@ -192,8 +155,8 @@ const fleetCards = [
 			</div>
 		</section>
 
-		<!-- Editorial Story + Sticky Company Info Sidebar -->
-		<section class="about-shell about-story-grid" aria-labelledby="story-heading">
+		<!-- Full-Width Editorial Story + Horizontal Company Details Cards -->
+		<section class="about-shell about-story-wrap" aria-labelledby="story-heading">
 			<article class="about-main">
 				<div class="about-story-block">
 					<h2 id="story-heading" class="about-section-label">Our Story</h2>
@@ -242,69 +205,83 @@ const fleetCards = [
 				</div>
 			</article>
 
-			<aside class="about-side" aria-label="NHS Tourism office and contact details">
-				<div class="about-side-box">
+			<div class="company-cards-section" aria-label="NHS Tourism office and contact details">
+				<div class="company-cards-head">
 					<h2 class="about-section-label">Company Details</h2>
-					<ul class="about-info-list">
-						<li>
-							<MapPin size={22} stroke-width={1.9} aria-hidden="true" />
-							<div>
-								<span>Dubai Office</span>
-								<strong>Hyatt Regency Deira, Dubai</strong>
-							</div>
-						</li>
-						<li>
-							<Clock size={22} stroke-width={1.9} aria-hidden="true" />
-							<div>
-								<span>Experience</span>
-								<strong>10+ Years in Dubai Dunes</strong>
-							</div>
-						</li>
-						<li>
-							<Globe size={22} stroke-width={1.9} aria-hidden="true" />
-							<div>
-								<span>Guide Languages</span>
-								<strong>English, Arabic, Hindi</strong>
-							</div>
-						</li>
-						<li>
-							<Phone size={22} stroke-width={1.9} aria-hidden="true" />
-							<div>
-								<span>Direct Phone</span>
-								<a href="tel:+971559607765">+971 55 960 7765</a>
-								<a href="tel:+971569269661">+971 56 926 9661</a>
-							</div>
-						</li>
-						<li>
-							<Mail size={22} stroke-width={1.9} aria-hidden="true" />
-							<div>
-								<span>Email</span>
-								<a href="mailto:nhstourism@gmail.com">nhstourism@gmail.com</a>
-							</div>
-						</li>
-					</ul>
-
-					<div class="about-side-cta">
-						<a
-							href={whatsappHref}
-							target="_blank"
-							rel="noopener noreferrer"
-							class="about-wa-btn"
+					<a
+						href={whatsappHref}
+						target="_blank"
+						rel="noopener noreferrer"
+						class="about-wa-btn"
+					>
+						<svg
+							width="17"
+							height="17"
+							viewBox="0 0 24 24"
+							fill="currentColor"
+							aria-hidden="true"
 						>
-							<svg
-								width="18"
-								height="18"
-								viewBox="0 0 24 24"
-								fill="currentColor"
-								aria-hidden="true"
-							>
-								<path d={siWhatsapp.path} />
-							</svg>
-							<span>Chat on WhatsApp</span>
-						</a>
+							<path d={siWhatsapp.path} />
+						</svg>
+						<span>Chat on WhatsApp</span>
+					</a>
+				</div>
+
+				<div class="company-cards-grid">
+					<div class="company-card">
+						<span class="company-card__icon" aria-hidden="true">
+							<MapPin size={18} stroke-width={2} />
+						</span>
+						<div>
+							<span class="company-card__label">Dubai Office</span>
+							<strong class="company-card__value">Hyatt Regency Deira, Dubai</strong>
+						</div>
+					</div>
+
+					<div class="company-card">
+						<span class="company-card__icon" aria-hidden="true">
+							<Clock size={18} stroke-width={2} />
+						</span>
+						<div>
+							<span class="company-card__label">Experience</span>
+							<strong class="company-card__value">10+ Years in Dubai Dunes</strong>
+						</div>
+					</div>
+
+					<div class="company-card">
+						<span class="company-card__icon" aria-hidden="true">
+							<Globe size={18} stroke-width={2} />
+						</span>
+						<div>
+							<span class="company-card__label">Guide Languages</span>
+							<strong class="company-card__value">English, Arabic, Hindi</strong>
+						</div>
+					</div>
+
+					<div class="company-card">
+						<span class="company-card__icon" aria-hidden="true">
+							<Phone size={18} stroke-width={2} />
+						</span>
+						<div>
+							<span class="company-card__label">Direct Phone</span>
+							<a href="tel:+971559607765" class="company-card__link">+971 55 960 7765</a>
+							<a href="tel:+971569269661" class="company-card__link">+971 56 926 9661</a>
+						</div>
+					</div>
+
+					<div class="company-card">
+						<span class="company-card__icon" aria-hidden="true">
+							<Mail size={18} stroke-width={2} />
+						</span>
+						<div>
+							<span class="company-card__label">Email</span>
+							<a href="mailto:nhstourism@gmail.com" class="company-card__link">
+								nhstourism@gmail.com
+							</a>
+						</div>
 					</div>
 				</div>
-			</aside>
+			</div>
 		</section>
 
 		<!-- Fleet & Desert Experience Showcase -->
@@ -353,38 +330,3 @@ const fleetCards = [
 
 	<Footer />
 </Layout>
-
-<script>
-	const aboutVideo = document.getElementById(
-		"about-hero-video",
-	) as HTMLVideoElement | null;
-	if (aboutVideo) {
-		const saveData = (
-			navigator as unknown as { connection?: { saveData?: boolean } }
-		).connection?.saveData;
-		const reducedMotion = window.matchMedia(
-			"(prefers-reduced-motion: reduce)",
-		).matches;
-
-		if (!saveData && !reducedMotion) {
-			const targetSrc =
-				window.innerWidth >= 900
-					? aboutVideo.dataset.desktopSrc
-					: aboutVideo.dataset.mobileSrc;
-			if (targetSrc && !aboutVideo.getAttribute("src")) {
-				aboutVideo.src = targetSrc;
-			}
-			const markReady = () => aboutVideo.classList.add("is-ready");
-			if (aboutVideo.readyState >= 2) {
-				markReady();
-			} else {
-				aboutVideo.addEventListener("loadeddata", markReady, {
-					once: true,
-				});
-				aboutVideo.addEventListener("playing", markReady, {
-					once: true,
-				});
-			}
-		}
-	}
-</script>
