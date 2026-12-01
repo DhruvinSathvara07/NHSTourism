@@ -274,6 +274,14 @@
 	flex-shrink: 0;
 }
 
+.row-text {
+	width: min(360px, 62%);
+	font-size: 15px;
+	font-weight: 600;
+	color: var(--ink, #1b2732);
+	line-height: 1.4;
+}
+
 .row-control {
 	box-sizing: border-box;
 	width: min(360px, 62%);

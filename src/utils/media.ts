@@ -1,6 +1,52 @@
+import optimizedManifest from "../data/optimizedImages.json";
+
 export interface CloudinaryVideoOptions {
 	width?: number;
 	quality?: "auto:eco" | "auto:good" | "auto:best";
+}
+
+export interface OptimizedImageEntry {
+	width: number;
+	height: number;
+	mobileSrc: string;
+	mobileWidth: number;
+	mobileHeight: number;
+}
+
+const imageMap = optimizedManifest as Record<string, OptimizedImageEntry>;
+
+/**
+ * Returns responsive WebP attributes (`src`, `srcset`, `width`, `height`, and
+ * fast mobile `preloadHref`) from the pre-built image optimization manifest.
+ */
+export function getResponsiveImage(
+	rawSrc: string,
+	fallbackWidth = 900,
+	fallbackHeight = 600,
+) {
+	const entry = imageMap[rawSrc];
+	const encodedFull = encodeURI(rawSrc);
+	if (!entry) {
+		return {
+			src: encodedFull,
+			srcset: undefined as string | undefined,
+			width: fallbackWidth,
+			height: fallbackHeight,
+			preloadHref: encodedFull,
+		};
+	}
+	const encodedMob = encodeURI(entry.mobileSrc);
+	const srcset =
+		entry.mobileWidth < entry.width
+			? `${encodedMob} ${entry.mobileWidth}w, ${encodedFull} ${entry.width}w`
+			: `${encodedMob} ${entry.mobileWidth}w`;
+	return {
+		src: entry.mobileWidth >= entry.width ? encodedMob : encodedFull,
+		srcset,
+		width: entry.width,
+		height: entry.height,
+		preloadHref: encodedMob,
+	};
 }
 
 /**

@@ -6,12 +6,16 @@ interface Props {
 	title?: string;
 	description?: string;
 	preloadImage?: string;
+	preloadSrcSet?: string;
+	preloadSizes?: string;
 }
 
 const {
 	title = "NHS Tourism – Guided Desert UTV Rides",
 	description = "Guided desert UTV adventures and off-road tourism experiences.",
 	preloadImage,
+	preloadSrcSet,
+	preloadSizes,
 } = Astro.props;
 ---
 
@@ -50,6 +54,8 @@ const {
 				rel="preload"
 				as="image"
 				href={preloadImage}
+				imagesrcset={preloadSrcSet}
+				imagesizes={preloadSizes}
 				fetchpriority="high"
 			/>
 		)}

@@ -34,11 +34,16 @@ export interface TourVehicleOption {
 	duration: string;
 	price: number;
 	originalPrice: number;
+	seoTitle?: string;
+	seoDescription?: string;
+	bookingOption?: string;
 	images: { src: string; alt: string }[];
 	videos?: string[];
 	overview: string[];
 	sections: TourSection[];
+	highlights?: TourHighlight[];
 	included: string[];
+	faqs?: { question: string; answer: string }[];
 }
 
 export interface TourHighlight {
@@ -301,7 +306,7 @@ export const toursData: TourItem[] = [
 		unit: "person",
 		duration: "8 Hours",
 		pickup: "Dubai Hotel Pickup",
-		tourType: "VIP Desert Safari",
+		tourType: "Adventure",
 		heroImage: "/images/PremiumDesert Safari/17.webp",
 		videos: [
 			"https://res.cloudinary.com/dpqdendsm/video/upload/v1795872465/1127_zjemux.mov",
@@ -593,60 +598,102 @@ export const toursData: TourItem[] = [
 		images: getFolderImages("buggyrides/CAN-AM Maverick R", "2 Seater Can-Am Maverick R dune buggy in Dubai desert"),
 		vehicles: [
 			{
-				id: "2-seater",
-				label: "2 Seater",
+				id: "dune-buggy-can-am-maverick-r",
+				label: "Dune Buggy CAN-AM Maverick R",
 				duration: "30 Minutes",
 				price: 799,
 				originalPrice: 900,
+				seoTitle: "Dune Buggy CAN-AM Maverick R Dubai Desert | AED 799 – NHS Tourism",
+				seoDescription: "Drive the 2-Seater Dune Buggy CAN-AM Maverick R in Dubai desert for AED 799 (30 Minutes). Self-drive red dunes trail, roll cage, safety gear & instant booking.",
+				bookingOption: "2-Seater Private Buggy",
 				videos: [
 					"https://res.cloudinary.com/dpqdendsm/video/upload/v1795938007/1127_5_ypgrju.mov",
 				],
-				images: getFolderImages("buggyrides/CAN-AM Maverick R", "2 Seater Can-Am Maverick R dune buggy in Dubai desert"),
+				images: getFolderImages("buggyrides/CAN-AM Maverick R", "Dune Buggy CAN-AM Maverick R in Dubai desert"),
 				overview: [
-					"Rated #1 Best Dune Buggy Ride in Dubai: Experience the ultimate self-drive 2-Seater Can-Am Maverick R desert safari adventure across Dubai’s towering red sand dunes.",
+					"Rated #1 Best Dune Buggy Ride in Dubai: Experience the ultimate self-drive Dune Buggy CAN-AM Maverick R desert safari adventure across Dubai’s towering red sand dunes.",
 					"Whether you’re a first-time driver or an off-road enthusiast, our #1 Dubai buggy rental delivers razor-sharp handling, full protective gear, and an unforgettable private desert trail.",
 				],
 				sections: [
 					{
-						heading: "#1 Best 2-Seater Dune Buggy Experience in Dubai Desert Safari",
+						heading: "#1 Dune Buggy CAN-AM Maverick R Experience in Dubai",
 						paragraphs: [
 							"Embark on the best dune buggy ride in Dubai aboard a high-powered 2-Seater Can-Am Maverick R. Enjoy the freedom of driving your own automatic buggy across open golden dunes and dramatic desert ridges with a dedicated lead guide.",
 							"Before departure, our team provides a complete safety briefing along with a sanitized helmet, dust goggles, and gloves so you can conquer the Dubai desert with total confidence.",
 						],
 					},
 					{
-						heading: "Why Choose NHS Tourism for Self-Drive Buggy Rides in Dubai?",
+						heading: "Why Choose the Can-Am Maverick R 2-Seater?",
 						paragraphs: [
-							"Ideal for solo riders or couples, our 2-Seater Can-Am Maverick R combines agile cornering with long-travel desert suspension, giving you #1 value, zero license requirement, and scenic high-dune photo stops.",
+							"Ideal for solo riders or couples, our Can-Am Maverick R combines agile cornering with long-travel desert suspension, giving you #1 value, zero license requirement, and scenic high-dune photo stops.",
 						],
 					},
 					{
-						heading: "What to Expect from Your 2-Seater Dubai Buggy Safari",
+						heading: "What to Expect on Your 30-Minute Dubai Buggy Ride",
 						paragraphs: [
 							"Gear up at our desert base, take the wheel across crowd-free red dunes, and unwind afterward with chilled refreshments in our air-conditioned lounge.",
 						],
 					},
 				],
+				highlights: [
+					{
+						label: "Vehicle",
+						value: "Can-Am Maverick R (2 Seater)",
+						items: ["Self-drive 2-seater cockpit", "Automatic transmission & Fox suspension"],
+					},
+					{
+						label: "License & Age",
+						value: "No driving license required",
+						items: ["No driving license required", "12+ years to ride"],
+					},
+					{
+						label: "Safety & Gear",
+						value: "Full Protective Gear",
+						items: ["Full steel roll cage & 4-point harness", "Sanitized helmet, goggles & gloves"],
+					},
+					{
+						label: "Experience",
+						value: "Guided Open Red Dunes",
+						items: ["30 minutes open-desert dune trail", "Lead marshal & high-dune photo stop"],
+					},
+				],
 				included: [
-					"2-seater dune buggy rental",
+					"2-seater Can-Am Maverick R dune buggy rental",
 					"Professional lead desert guide",
 					"Safety briefing, helmet, goggles & gloves",
 					"Full roll cage & 4-point racing harness",
 					"Short breaks for photos & refreshments",
 				],
+				faqs: [
+					{
+						question: "Do I need a driving license for the Dune Buggy CAN-AM Maverick R?",
+						answer: "No driving license is required. Before departure, our guides give a clear hands-on briefing so first-time drivers can handle the automatic Can-Am Maverick R comfortably.",
+					},
+					{
+						question: "How many people fit in the Dune Buggy CAN-AM Maverick R?",
+						answer: "This model seats up to 2 riders side-by-side (driver and passenger) with full bucket seats and 4-point racing harnesses.",
+					},
+					{
+						question: "What safety equipment is included?",
+						answer: "Every booking includes a steel roll cage, 4-point harness, sanitized helmet, dust goggles, gloves, and an experienced lead desert marshal.",
+					},
+				],
 			},
 			{
-				id: "4-seater",
-				label: "4 Seater",
+				id: "dune-buggy-can-am-maverick-r-4-seater",
+				label: "Dune Buggy CAN-AM Maverick R 4 Seater",
 				duration: "30 Minutes",
 				price: 999,
 				originalPrice: 1100,
+				seoTitle: "Dune Buggy CAN-AM Maverick R 4 Seater Dubai | AED 999 – NHS Tourism",
+				seoDescription: "Share a 4-Seater Dune Buggy CAN-AM Maverick R in Dubai desert for AED 999 (30 Minutes). Built for families & groups with full safety gear & lead guide.",
+				bookingOption: "4-Seater Family Buggy",
 				videos: [
 					"https://res.cloudinary.com/dpqdendsm/video/upload/v1795938007/1127_5_ypgrju.mov",
 				],
-				images: getFolderImages("buggyrides/CAN-AM Maverick", "4 Seater Can-Am Maverick dune buggy in Dubai desert"),
+				images: getFolderImages("buggyrides/CAN-AM Maverick", "Dune Buggy CAN-AM Maverick R 4 Seater in Dubai desert"),
 				overview: [
-					"Rated #1 Best 4-Seater Family Dune Buggy in Dubai: Share the desert safari thrill together in our flagship 4-Seater Can-Am Maverick, built for families and groups.",
+					"Rated #1 Best 4-Seater Family Dune Buggy in Dubai: Share the desert safari thrill together in our flagship Dune Buggy CAN-AM Maverick R 4 Seater, built for families and groups.",
 					"Equipped with 4-point racing harnesses, full roll cage, Fox suspension, and effortless automatic transmission, no driving license required.",
 				],
 				sections: [
@@ -670,12 +717,130 @@ export const toursData: TourItem[] = [
 						],
 					},
 				],
+				highlights: [
+					{
+						label: "Vehicle",
+						value: "Can-Am Maverick R (4 Seater)",
+						items: ["Spacious 4-passenger family cockpit", "Automatic transmission & Fox suspension"],
+					},
+					{
+						label: "License & Age",
+						value: "No driving license required",
+						items: ["No driving license required", "Family-friendly guided pace"],
+					},
+					{
+						label: "Safety & Gear",
+						value: "Full Protective Gear",
+						items: ["Full steel roll cage & 4-point harnesses", "Helmets, goggles & gloves for all 4 riders"],
+					},
+					{
+						label: "Experience",
+						value: "Guided Open Red Dunes",
+						items: ["30 minutes private desert trail", "Lead marshal & scenic photo stop"],
+					},
+				],
 				included: [
-					"4-seater dune buggy rental",
+					"4-seater Can-Am Maverick dune buggy rental",
 					"Professional lead desert guide",
 					"Helmets, goggles & gloves for all riders",
 					"Full roll cage & 4-point racing harness",
 					"Short breaks for photos & refreshments",
+				],
+				faqs: [
+					{
+						question: "Can a family ride together in the 4-Seater Can-Am Maverick?",
+						answer: "Yes! The Dune Buggy CAN-AM Maverick R 4 Seater accommodates up to 4 people together in one vehicle with individual bucket seats and harnesses.",
+					},
+					{
+						question: "Is the 4-Seater easy to drive without off-road experience?",
+						answer: "Yes, it features automatic transmission and responsive power steering, and our lead guide matches the pace to your group's comfort.",
+					},
+					{
+						question: "Is safety gear provided for all four guests?",
+						answer: "Yes, sanitized helmets, dust goggles, gloves, and refreshments are included for all 4 riders at no extra cost.",
+					},
+				],
+			},
+			{
+				id: "polaris-buggy",
+				label: "Polaris Buggy",
+				duration: "30 Minutes",
+				price: 450,
+				originalPrice: 500,
+				seoTitle: "Polaris Buggy Ride Dubai Desert | AED 450 (30 Minutes) – NHS Tourism",
+				seoDescription: "Book a self-drive Polaris Buggy adventure in Dubai desert for AED 450 (30 Minutes). Automatic drive, roll-cage safety, helmet, goggles & lead guide included.",
+				bookingOption: "Guided Self-Drive Buggy",
+				videos: [
+					"https://res.cloudinary.com/dpqdendsm/video/upload/v1795938007/1127_5_ypgrju.mov",
+				],
+				images: getFolderImages("buggyrides/Polaris Buggy", "Polaris Buggy off-road ride in Dubai desert"),
+				overview: [
+					"Experience agile, adrenaline-packed desert driving aboard our Polaris Buggy, built for smooth handling and responsive power across Dubai’s rolling red dunes.",
+					"Equipped with full roll-cage protection, bucket seats, safety harnesses, and automatic transmission—no driving license required.",
+				],
+				sections: [
+					{
+						heading: "Polaris Buggy Desert Adventure in Dubai",
+						paragraphs: [
+							"Ideal for thrill-seekers looking for an accessible yet powerful off-road ride, the Polaris Buggy carves effortlessly through open desert trails and sweeping sand bowls.",
+							"Follow our experienced desert marshal on a guided route suited to your comfort and riding pace.",
+						],
+					},
+					{
+						heading: "Why Ride a Polaris Buggy?",
+						paragraphs: [
+							"Lightweight chassis agility, automatic drive simplicity, and rugged long-travel suspension make the Polaris Buggy one of the most enjoyable buggies for a 30-minute desert blast.",
+						],
+					},
+					{
+						heading: "What to Expect on Your 30-Minute Ride",
+						paragraphs: [
+							"Includes a complete pre-ride safety briefing, helmet, goggles, and gloves, guided open-dune riding, a photo stop on the dunes, and chilled bottled water.",
+						],
+					},
+				],
+				highlights: [
+					{
+						label: "Vehicle",
+						value: "Polaris Dune Buggy",
+						items: ["Lightweight automatic off-road buggy", "Long-travel desert suspension"],
+					},
+					{
+						label: "License & Age",
+						value: "No driving license required",
+						items: ["Beginner friendly automatic drive", "12+ years to ride"],
+					},
+					{
+						label: "Safety & Gear",
+						value: "Full Protective Gear",
+						items: ["Steel roll cage & safety harness", "Sanitized helmet, goggles & gloves"],
+					},
+					{
+						label: "Experience",
+						value: "Guided Red Dune Trail",
+						items: ["30 minutes guided desert driving", "Dune ridge photo stop & water"],
+					},
+				],
+				included: [
+					"Polaris dune buggy rental (30 minutes)",
+					"Professional lead desert guide",
+					"Safety briefing, helmet, goggles & gloves",
+					"Full roll cage & safety harness",
+					"Short breaks for photos & refreshments",
+				],
+				faqs: [
+					{
+						question: "Is the Polaris Buggy suitable for beginners?",
+						answer: "Yes! The Polaris Buggy is automatic and lightweight, making it easy for first-time desert drivers after our quick pre-ride briefing.",
+					},
+					{
+						question: "What is included in the AED 450 Polaris Buggy package?",
+						answer: "Your booking includes a 30-minute guided Polaris Buggy ride, safety helmet, goggles, gloves, lead marshal escort, and chilled bottled water.",
+					},
+					{
+						question: "Do I need a UAE or international driving license?",
+						answer: "No driving license is needed for our guided desert buggy sessions.",
+					},
 				],
 			},
 		],
@@ -766,172 +931,320 @@ export const toursData: TourItem[] = [
 	{
 		slug: "quad-biking",
 		title: "Quad Biking",
-		subtitle: "#1 Quad Biking in Dubai · Yamaha Raptor 700R · Polaris RZR 1000cc · Open Red Dunes",
+		subtitle: "#1 Quad Biking in Dubai · Raptor 700 bike · Quad bike · 500cc Quad bike",
 		priceDisplay: "AED 550",
 		originalPrice: 600,
 		basePrice: 550,
 		unit: "rider",
-		duration: "1 Hour",
+		duration: "30 Minutes",
 		pickup: "Dubai Hotel Pickup",
-		tourType: "Sport Quad & Off-Road",
+		tourType: "Adventure",
 		heroImage: "/images/quadbiking/Raptor 700 R/1.webp",
 		videos: [
-			"https://res.cloudinary.com/dpqdendsm/video/upload/v1795884745/1128_1_f99nkr.mov",
-			"https://res.cloudinary.com/dpqdendsm/video/upload/v1795884052/1128_2_m6pemg.mov",
+			"https://res.cloudinary.com/dpqdendsm/video/upload/v1796146011/WhatsApp_Video_2026-12-01_at_5.42.20_PM_at3myb.mp4",
+			"https://res.cloudinary.com/dpqdendsm/video/upload/v1796146164/WhatsApp_Video_2026-12-01_at_6.35.43_PM_icwdgn.mp4",
 		],
-		images: [
-			{ src: "/images/quadbiking/Raptor 700 R/1.webp", alt: "Yamaha Raptor 700R sport quad bike on Dubai red dunes" },
-			{ src: "/images/quadbiking/Raptor 700 R/2.webp", alt: "Rider tearing across open sand dunes on Raptor 700R in Dubai" },
-			{ src: "/images/quadbiking/Raptor 700 R/3.webp", alt: "Fleet of Yamaha Raptor 700R quads ready in Dubai desert" },
-			{ src: "/images/quadbiking/Raptor 700 R/5.webp", alt: "Guided Yamaha Raptor 700R quad biking trail in Dubai" },
-			{ src: "/images/quadbiking/Raptor 700 R/6.webp", alt: "Sport quad biking across golden Dubai desert ridges" },
-			{ src: "/images/quadbiking/Raptor 700 R/7.webp", alt: "High-performance Yamaha Raptor 700R in Lahbab dunes" },
-			{ src: "/images/quadbiking/Raptor 700 R/8.webp", alt: "Sunset quad biking tour on Yamaha Raptor 700R" },
-			{ src: "/images/quadbiking/Raptor 700 R/9.webp", alt: "Open desert quad bike track in Dubai" },
-			{ src: "/images/quadbiking/Raptor 700 R/10.webp", alt: "NHS Tourism Yamaha Raptor 700R desert lineup" },
-		],
+		images: getFolderImages("quadbiking/1", "Raptor 700 bike quad biking in Dubai desert"),
 		overview: [
-			"Rated #1 Quad Biking in Dubai Desert Safari: Ride the legendary Yamaha Raptor 700R for a full 1-Hour Open-Desert Quad Bike Tour across Dubai’s towering red dunes, engineered for steep climbs, sweeping ridges, and total off-road control.",
-			"Perfect for both beginners and experienced riders looking for the best quad bike rental in Dubai, every session includes a hands-on safety briefing, sanitized helmet, dust goggles, protective gloves, and an expert desert guide.",
+			"Experience Dubai’s thrilling red dunes with our guided quad biking lineup—choose between the high-powered Raptor 700 bike, our agile 20-minute Quad bike ride, or the rugged 500cc Quad bike.",
+			"Perfect for both first-time riders and experienced adventurers, every session includes a hands-on safety briefing, sanitized helmet, dust goggles, protective gloves, and an expert desert guide.",
 		],
 		vehicles: [
 			{
-				id: "raptor-700r-1h",
-				label: "Yamaha Raptor 700R (1 Hour)",
-				duration: "1 Hour",
+				id: "raptor-700-bike",
+				label: "Raptor 700 Bike",
+				duration: "30 Minutes",
 				price: 550,
 				originalPrice: 600,
+				seoTitle: "Raptor 700 Bike Dubai Desert Tour | AED 550 (30 Minutes) – NHS Tourism",
+				seoDescription: "Book the Yamaha Raptor 700 bike in Dubai desert for AED 550 (30 Minutes). Open red-dune sport quad riding, sanitized safety gear, lead guide & instant booking.",
+				bookingOption: "Guided Sport Quad Ride",
 				videos: [
-					"https://res.cloudinary.com/dpqdendsm/video/upload/v1795884745/1128_1_f99nkr.mov",
-					"https://res.cloudinary.com/dpqdendsm/video/upload/v1795884052/1128_2_m6pemg.mov",
+					"https://res.cloudinary.com/dpqdendsm/video/upload/v1796146011/WhatsApp_Video_2026-12-01_at_5.42.20_PM_at3myb.mp4",
 				],
-				images: [
-					{ src: "/images/quadbiking/Raptor 700 R/1.webp", alt: "Yamaha Raptor 700R sport quad bike on Dubai red dunes" },
-					{ src: "/images/quadbiking/Raptor 700 R/2.webp", alt: "Rider tearing across open sand dunes on Raptor 700R in Dubai" },
-					{ src: "/images/quadbiking/Raptor 700 R/3.webp", alt: "Fleet of Yamaha Raptor 700R quads ready in Dubai desert" },
-					{ src: "/images/quadbiking/Raptor 700 R/5.webp", alt: "Guided Yamaha Raptor 700R quad biking trail in Dubai" },
-					{ src: "/images/quadbiking/Raptor 700 R/6.webp", alt: "Sport quad biking across golden Dubai desert ridges" },
-					{ src: "/images/quadbiking/Raptor 700 R/7.webp", alt: "High-performance Yamaha Raptor 700R in Lahbab dunes" },
-					{ src: "/images/quadbiking/Raptor 700 R/8.webp", alt: "Sunset quad biking tour on Yamaha Raptor 700R" },
-					{ src: "/images/quadbiking/Raptor 700 R/9.webp", alt: "Open desert quad bike track in Dubai" },
-					{ src: "/images/quadbiking/Raptor 700 R/10.webp", alt: "NHS Tourism Yamaha Raptor 700R desert lineup" },
-				],
+				images: getFolderImages("quadbiking/1", "Raptor 700 bike quad biking in Dubai desert"),
 				overview: [
-					"Experience #1 Quad Biking in Dubai aboard the legendary Yamaha Raptor 700R for a full 1-Hour Open-Desert Ride, engineered for steep dune climbs, sweeping ridges, and razor-sharp off-road control.",
+					"Experience #1 Quad Biking in Dubai aboard our flagship Raptor 700 bike, engineered for steep dune climbs, sweeping ridges, and razor-sharp off-road control.",
 					"Tailored for both first-time riders and seasoned enthusiasts, every session includes a hands-on safety briefing, sanitized helmet, goggles, gloves, and an expert desert guide.",
 				],
 				sections: [
 					{
-						heading: "#1 Yamaha Raptor 700R Open-Dune Performance in Dubai",
+						heading: "Raptor 700 Bike Open-Dune Performance in Dubai",
 						paragraphs: [
-							"The Yamaha Raptor 700R is the gold standard for Dubai desert quad biking, delivering crisp 686cc torque and agile balance across deep red sand. Our technicians inspect every machine before your ride, and our guides lead you across open-desert loops with plenty of room to climb and carve.",
-							"Midway through your 1-Hour adventure, we pause at a towering dune ridge for chilled bottled water and unforgettable Dubai desert photography.",
+							"The Raptor 700 bike delivers crisp sport torque and agile balance across deep red desert sand. Our technicians inspect every machine before departure, and our guides lead you across open-desert loops with room to climb and carve.",
+							"Midway through your ride, we pause at a scenic dune ridge for chilled bottled water and memorable Dubai desert photography.",
 						],
 					},
 					{
 						heading: "Guided Routes for Beginners & Experienced Riders",
 						paragraphs: [
-							"New riders begin on wide, forgiving sand flats to build confidence before tackling higher dunes, while experienced riders can follow a faster-paced ridge route, all with full protective gear and dedicated guide escort included.",
+							"New riders start on wide sand flats to build confidence before tackling higher dunes, while experienced riders can follow a faster-paced ridge route with full protective gear included.",
 						],
 					},
 					{
-						heading: "What to Expect on Your 1-Hour Raptor 700R Tour",
+						heading: "What to Expect on Your Raptor 700 Bike Tour",
 						paragraphs: [
-							"Enjoy optional round-trip Dubai hotel pickup and drop-off, sanitized helmet, dust goggles, and gloves, 60 full minutes of guided Raptor 700R riding across open red dunes, and chilled refreshments at AED 550 (down from AED 600).",
+							"Enjoy optional round-trip Dubai hotel pickup and drop-off, sanitized helmet, dust goggles, and gloves, guided 30-minute Raptor 700 bike riding across open red dunes, and chilled refreshments at AED 550 (down from AED 600).",
 						],
 					},
 				],
+				highlights: [
+					{
+						label: "Quad Bike",
+						value: "Yamaha Raptor 700R",
+						items: ["High-torque 686cc sport quad", "Built for steep red-dune climbs"],
+					},
+					{
+						label: "Duration",
+						value: "30 Minutes Guided Ride",
+						items: ["30 minutes open-desert trail", "Dune ridge photo stop included"],
+					},
+					{
+						label: "Eligibility",
+						value: "12+ Years · No License",
+						items: ["No driving license required", "Beginner & pro-friendly routes"],
+					},
+					{
+						label: "Safety & Gear",
+						value: "Full Protective Gear",
+						items: ["Sanitized helmet, goggles & gloves", "Lead desert marshal escort"],
+					},
+				],
 				included: [
-					"1-Hour Guided Yamaha Raptor 700R Ride",
-					"Round-Trip Dubai Hotel Pickup & Drop-off",
+					"Guided Raptor 700 bike Ride (30 Minutes)",
 					"Sanitized Helmet, Dust Goggles & Protective Gloves",
 					"Hands-on Safety Briefing Before Departure",
+					"Professional Lead Desert Guide",
 					"Chilled Bottled Water & High-Dune Photo Stops",
+				],
+				faqs: [
+					{
+						question: "Do I need prior experience to ride the Raptor 700 bike?",
+						answer: "No prior experience or driving license is needed. Our desert guides provide a full safety briefing and start you on wide, beginner-friendly dunes before tackling steeper slopes.",
+					},
+					{
+						question: "What is included with the Raptor 700 bike booking at AED 550?",
+						answer: "Your booking includes a 30-minute guided Raptor 700 bike ride across open Dubai dunes, sanitized helmet, dust goggles, gloves, lead guide escort, and chilled water.",
+					},
+					{
+						question: "What is the minimum age to ride the Raptor 700 bike?",
+						answer: "Riders should be 12+ years old. Guests under 16 ride on controlled open flats supervised directly by our desert marshal.",
+					},
 				],
 			},
 			{
-				id: "polaris-rzr-30m",
-				label: "Polaris RZR (30 Minutes)",
-				duration: "30 Minutes",
-				price: 600,
-				originalPrice: 650,
+				id: "quad-bike",
+				label: "Quad Bike",
+				duration: "20 Minutes",
+				price: 150,
+				originalPrice: 200,
+				seoTitle: "Quad Bike Ride Dubai Desert | AED 150 (20 Minutes) – NHS Tourism",
+				seoDescription: "Ride an automatic Quad bike across Dubai's golden sand dunes for AED 150 (20 Minutes). Beginner-friendly desert trail with helmet, goggles, guide & instant booking.",
+				bookingOption: "20-Min Guided Quad Ride",
 				videos: [
-					"https://res.cloudinary.com/dpqdendsm/video/upload/v1795883330/1128_ufyurd.mov",
-					"https://res.cloudinary.com/dpqdendsm/video/upload/v1795884009/1128_1_mq1b6v.mov",
+					"https://res.cloudinary.com/dpqdendsm/video/upload/v1796146164/WhatsApp_Video_2026-12-01_at_6.35.43_PM_icwdgn.mp4",
 				],
 				images: [
-					{ src: "/images/quadbiking/PolarisRZR/1.webp", alt: "Polaris RZR 1000cc off-road ride in Dubai red dunes" },
-					{ src: "/images/quadbiking/PolarisRZR/2.webp", alt: "Polaris RZR parked overlooking Dubai sand dunes" },
-					{ src: "/images/quadbiking/PolarisRZR/3.webp", alt: "Polaris RZR carving high desert ridges in Dubai" },
-					{ src: "/images/quadbiking/PolarisRZR/4.webp", alt: "Guided Polaris RZR off-road desert adventure in Dubai" },
-					{ src: "/images/quadbiking/PolarisRZR/5.webp", alt: "Polaris RZR 1000cc suspension tackling steep sand dunes" },
-					{ src: "/images/quadbiking/PolarisRZR/6.webp", alt: "Open-desert Polaris RZR trail at golden hour" },
-					{ src: "/images/quadbiking/PolarisRZR/7.webp", alt: "NHS Tourism Polaris RZR fleet ready for desert ride" },
+					{
+						src: "/images/quadbiking/2/2.webp",
+						alt: "Red quad bike riding in Dubai desert (1)",
+					},
+					{
+						src: "/images/quadbiking/2/3.webp",
+						alt: "Quad bike riding in Dubai desert (2)",
+					},
 				],
 				overview: [
-					"Prefer a roll-cage 1000cc side-by-side thrill? Command our Polaris RZR for an action-packed 30-Minute Open-Desert Ride across Dubai’s towering red dunes with a dedicated lead guide.",
-					"Equipped with bucket seats, 4-point racing harnesses, long-travel suspension, and automatic transmission for effortless, high-power dune handling at AED 600 (down from AED 650).",
+					"Hop on an easy-to-ride automatic Quad bike for an exhilarating 20-Minute desert adventure across Dubai’s rolling golden dunes.",
+					"Ideal for beginners, families, and first-time riders looking for an accessible, action-packed quad bike ride at AED 150 for 20 minutes.",
 				],
 				sections: [
 					{
-						heading: "#1 Polaris RZR 1000cc Dubai Desert Trail",
+						heading: "20-Minute Guided Quad Bike Adventure in Dubai",
 						paragraphs: [
-							"Built for pure desert power and stability, the Polaris RZR 1000cc lets you carve through sweeping valleys and climb high dune crests with confidence. Automatic transmission makes it easy to drive for beginners and thrilling for off-road enthusiasts.",
+							"Automatic transmission and responsive handling make this Quad bike effortless to control from the moment you set off onto the dunes.",
+							"Ride along open desert trails under the guidance of an experienced desert marshal.",
 						],
 					},
 					{
-						heading: "Full Roll-Cage Safety & Protective Gear Included",
+						heading: "Safety Gear & Pre-Ride Briefing Included",
 						paragraphs: [
-							"Every 30-Minute Polaris RZR session includes a reinforced steel roll cage, 4-point safety harnesses, sanitized helmets, dust goggles, gloves, and a complete pre-ride briefing from our experienced desert guides.",
+							"Every rider receives a sanitized helmet, dust goggles, gloves, and a clear safety orientation before entering the dunes.",
 						],
 					},
 					{
-						heading: "What to Expect on Your 30-Minute Polaris RZR Ride",
+						heading: "What to Expect on Your 20-Minute Quad Bike Ride",
 						paragraphs: [
-							"Includes round-trip Dubai hotel transfers, 30 minutes of guided Polaris RZR driving across open red dunes, scenic ridge photo stops, and chilled bottled water.",
+							"Includes 20 minutes of guided quad bike riding, dune photo stops, safety gear, and chilled bottled water.",
 						],
 					},
 				],
+				highlights: [
+					{
+						label: "Quad Bike",
+						value: "Automatic Desert Quad",
+						items: ["Easy thumb-throttle automatic drive", "Ideal for beginners & first-time riders"],
+					},
+					{
+						label: "Duration",
+						value: "20 Minutes Guided Ride",
+						items: ["20 minutes open-dune riding", "Quick pre-ride orientation included"],
+					},
+					{
+						label: "Eligibility",
+						value: "12+ Years · No License",
+						items: ["No driving license required", "Beginner-friendly open sand area"],
+					},
+					{
+						label: "Safety & Gear",
+						value: "Full Protective Gear",
+						items: ["Sanitized helmet, goggles & gloves", "Lead desert marshal escort"],
+					},
+				],
 				included: [
-					"30-Minute Guided Polaris RZR 1000cc Ride",
-					"Round-Trip Dubai Hotel Pickup & Drop-off",
-					"Full Roll Cage, Bucket Seats & 4-Point Harness",
+					"20-Minute Guided Quad Bike Ride",
 					"Sanitized Helmet, Dust Goggles & Protective Gloves",
-					"Chilled Bottled Water & Scenic Dune Photo Stops",
+					"Hands-on Safety Briefing Before Departure",
+					"Lead Desert Marshal Support",
+					"Chilled Bottled Water & Photo Stops",
+				],
+				faqs: [
+					{
+						question: "Is the 20-minute Quad bike ride easy for complete beginners?",
+						answer: "Yes! Our Quad bikes are fully automatic—just throttle and steer. Our guide briefs you before you ride and stays nearby throughout the 20-minute session.",
+					},
+					{
+						question: "What does the AED 150 Quad bike package include?",
+						answer: "It includes a 20-minute quad bike session in the Dubai desert, sanitized helmet, goggles, gloves, safety briefing, and chilled water.",
+					},
+					{
+						question: "Can kids or teens ride this Quad bike?",
+						answer: "Guests aged 12 and above can ride under our desert marshal's supervision.",
+					},
+				],
+			},
+			{
+				id: "500cc-quad-bike",
+				label: "500cc Quad Bike",
+				duration: "30 Minutes",
+				price: 350,
+				originalPrice: 400,
+				seoTitle: "500cc Quad Bike Dubai Desert Tour | AED 350 (30 Minutes) – NHS Tourism",
+				seoDescription: "Experience 4x4 dune power on a 500cc Quad bike in Dubai desert for AED 350 (30 Minutes). Guided red-dune adventure, full safety gear & instant booking.",
+				bookingOption: "30-Min 4x4 Quad Ride",
+				videos: [],
+				images: [
+					{
+						src: "/images/quadbiking/4x4 500cc Quad/4.webp",
+						alt: "500cc Quad bike riding at sunset in Dubai desert (1)",
+					},
+					{
+						src: "/images/quadbiking/4x4 500cc Quad/1.webp",
+						alt: "500cc Quad bike riding in Dubai desert (2)",
+					},
+					{
+						src: "/images/quadbiking/4x4 500cc Quad/2.webp",
+						alt: "500cc Quad bike riding in Dubai desert (3)",
+					},
+					{
+						src: "/images/quadbiking/4x4 500cc Quad/3.webp",
+						alt: "500cc Quad bike riding in Dubai desert (4)",
+					},
+				],
+				overview: [
+					"Command extra 4x4 traction and steady dune-climbing power on our 500cc Quad bike for an action-packed 30-Minute Dubai desert ride.",
+					"Built with wide-stance stability, automatic drive, and rugged suspension for confident off-road handling at AED 350 for 30 minutes.",
+				],
+				sections: [
+					{
+						heading: "500cc 4x4 Quad Bike Power on Open Red Dunes",
+						paragraphs: [
+							"With 500cc of smooth automatic power and balanced four-wheel traction, this quad bike tackles sweeping sand bowls and steep dune faces with ease.",
+						],
+					},
+					{
+						heading: "Safety-First Guided Desert Trail",
+						paragraphs: [
+							"Equipped with protective helmet, goggles, and gloves, you’ll ride a guided route tailored to your pace with photo stops at scenic ridge viewpoints.",
+						],
+					},
+					{
+						heading: "What to Expect on Your 30-Minute 500cc Quad Bike Tour",
+						paragraphs: [
+							"Enjoy 30 full minutes on the 500cc Quad bike across open desert dunes, complete safety gear, guide escort, and chilled refreshments.",
+						],
+					},
+				],
+				highlights: [
+					{
+						label: "Quad Bike",
+						value: "4x4 500cc Automatic Quad",
+						items: ["Powerful 500cc four-wheel traction", "Wide-stance stability on steep dunes"],
+					},
+					{
+						label: "Duration",
+						value: "30 Minutes Guided Ride",
+						items: ["30 minutes open red-dune trail", "Scenic ridge photo stop included"],
+					},
+					{
+						label: "Eligibility",
+						value: "12+ Years · No License",
+						items: ["Automatic transmission, no gears", "No driving license required"],
+					},
+					{
+						label: "Safety & Gear",
+						value: "Full Protective Gear",
+						items: ["Sanitized helmet, goggles & gloves", "Professional desert guide escort"],
+					},
+				],
+				included: [
+					"30-Minute Guided 500cc Quad Bike Ride",
+					"Sanitized Helmet, Dust Goggles & Protective Gloves",
+					"Hands-on Safety Briefing Before Departure",
+					"Professional Lead Desert Guide",
+					"Chilled Bottled Water & High-Dune Photo Stops",
+				],
+				faqs: [
+					{
+						question: "What makes the 500cc Quad bike different from the standard Quad bike?",
+						answer: "The 500cc Quad bike features 4x4 traction, higher torque, wider stance stability, and a longer 30-minute ride across taller red dunes.",
+					},
+					{
+						question: "Is the 500cc Quad bike automatic?",
+						answer: "Yes, it runs a smooth automatic transmission—no manual clutch or shifting required.",
+					},
+					{
+						question: "What is included in the AED 350 500cc Quad bike ride?",
+						answer: "Includes 30 minutes of guided 500cc 4x4 quad riding, helmet, goggles, gloves, pre-ride safety briefing, and chilled water.",
+					},
 				],
 			},
 		],
 		sections: [
 			{
-				heading: "#1 Yamaha Raptor 700R Open-Dune Performance in Dubai",
+				heading: "Guided Quad Biking Adventures in Dubai",
 				paragraphs: [
-					"The Yamaha Raptor 700R is the gold standard for Dubai desert quad biking, delivering crisp 686cc torque and agile balance across deep red sand. Our technicians inspect every machine before your ride, and our guides lead you across open-desert loops with plenty of room to climb and carve.",
-					"Midway through your 1-Hour adventure, we pause at a towering dune ridge for chilled bottled water and unforgettable Dubai desert photography.",
+					"From the agile 20-minute Quad bike and 30-minute 500cc Quad bike to the flagship Raptor 700 bike, our fleet covers every experience level across Dubai’s red sand dunes.",
+					"Every bike is inspected daily and led by trained desert marshals for safe, unforgettable off-road thrills.",
 				],
 			},
 			{
-				heading: "Guided Routes for Beginners & Experienced Riders",
+				heading: "Safety Briefing & Protective Gear Included",
 				paragraphs: [
-					"New riders begin on wide, forgiving sand flats to build confidence before tackling higher dunes, while experienced riders can follow a faster-paced ridge route, all with full protective gear and dedicated guide escort included.",
-				],
-			},
-			{
-				heading: "What to Expect on Your 1-Hour Raptor 700R Tour",
-				paragraphs: [
-					"Enjoy optional round-trip Dubai hotel pickup and drop-off, sanitized helmet, dust goggles, and gloves, 60 full minutes of guided Raptor 700R riding across open red dunes, and chilled refreshments at AED 550 (down from AED 600).",
+					"All riders receive sanitized helmets, dust goggles, gloves, and pre-ride instruction—no driving license required.",
 				],
 			},
 		],
 		highlights: [
 			{
-				label: "Machine",
-				value: "Yamaha Raptor 700R & Polaris RZR",
-				items: ["Yamaha Raptor 700R (1 Hour)", "Polaris RZR 1000cc (30 Minutes)"],
+				label: "Machines",
+				value: "Raptor 700, 500cc & Quad Bike",
+				items: ["Raptor 700 bike (AED 550)", "Quad bike (20 Min – AED 150)", "500cc Quad bike (30 Min – AED 350)"],
 			},
 			{
 				label: "Riding Duration",
-				value: "1 Hour / 30 Mins",
-				items: ["1 Hour on Yamaha Raptor 700R", "30 Minutes on Polaris RZR"],
+				value: "20 Min / 30 Min",
+				items: ["20 Minutes on Quad bike", "30 Minutes on 500cc Quad bike", "30 Minutes on Raptor 700 bike"],
 			},
 			{
 				label: "Skill Level",
@@ -945,8 +1258,7 @@ export const toursData: TourItem[] = [
 			},
 		],
 		included: [
-			"1-Hour Guided Yamaha Raptor 700R Ride",
-			"Round-Trip Dubai Hotel Pickup & Drop-off",
+			"Guided Quad Bike Desert Ride",
 			"Sanitized Helmet, Dust Goggles & Protective Gloves",
 			"Hands-on Safety Briefing Before Departure",
 			"Chilled Bottled Water & High-Dune Photo Stops",
@@ -997,7 +1309,7 @@ export const toursData: TourItem[] = [
 		unit: "person",
 		duration: "15 Minutes",
 		pickup: "Dubai",
-		tourType: "Traditional Camel Trek",
+		tourType: "Adventure",
 		heroImage: "/images/Camelride/1.webp",
 		videos: [
 			"https://res.cloudinary.com/dpqdendsm/video/upload/v1795872456/1127_4_az89by.mov",

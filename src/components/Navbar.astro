@@ -1,6 +1,7 @@
 ---
 import "../styles/Navbar.css";
 import { ChevronDown } from "@lucide/astro";
+import RollButton from "./RollButton.astro";
 
 interface DropdownItem {
 	label: string;
@@ -186,57 +187,118 @@ const navLinks: NavLink[] = [
 		id="mobile-nav"
 		class="mobile-nav"
 		aria-label="Mobile navigation"
-		hidden
+		aria-hidden="true"
 	>
 		<ul class="mobile-links">
-			{navLinks.map((link) => (
-				<li>
-					<a
-						href={link.href}
-						class:list={[
-							"mobile-link",
-							{ "is-active": currentHref === link.href },
-						]}
-						aria-current={
-							currentHref === link.href ? "page" : undefined
-						}
-					>
-						{link.label}
-					</a>
-					{link.children && (
-						<ul class="mobile-sublinks" aria-label={`${link.label} list`}>
-							{link.children.map((item) => (
-								<li>
-									<a href={item.href} class="mobile-sublink">
-										<span>{item.label}</span>
-										{item.meta && (
-											<span class="mobile-sublink-meta">{item.meta}</span>
-										)}
-									</a>
-								</li>
-							))}
-						</ul>
+			{navLinks.map((link, idx) => (
+				<li
+					class:list={["mobile-item", { "has-accordion": !!link.children }]}
+					style={`--idx: ${idx}`}
+				>
+					{link.children ? (
+						<>
+							<button
+								type="button"
+								class="mobile-link mobile-accordion-btn"
+								aria-expanded="false"
+							>
+								<span>{link.label}</span>
+								<ChevronDown
+									size={22}
+									stroke-width={2.2}
+									class="mobile-chevron"
+									aria-hidden="true"
+								/>
+							</button>
+							<div class="mobile-accordion-panel">
+								<div class="mobile-accordion-inner">
+									<ul class="mobile-sublinks" aria-label={`${link.label} list`}>
+										{link.children.map((item) => (
+											<li>
+												<a href={item.href} class="mobile-sublink">
+													<span>{item.label}</span>
+													{item.meta && (
+														<span class="mobile-sublink-meta">{item.meta}</span>
+													)}
+												</a>
+											</li>
+										))}
+									</ul>
+								</div>
+							</div>
+						</>
+					) : (
+						<a
+							href={link.href}
+							class:list={[
+								"mobile-link",
+								{ "is-active": currentHref === link.href },
+							]}
+							aria-current={
+								currentHref === link.href ? "page" : undefined
+							}
+						>
+							<span>{link.label}</span>
+						</a>
 					)}
 				</li>
 			))}
 		</ul>
+
+		<div class="mobile-nav__footer">
+			<RollButton
+				href="/#featured-tours"
+				label="Book Your Best Tour"
+				size="lg"
+				class="mobile-nav__roll-btn"
+				style="--btn-bg: rgba(27, 39, 50, 0.05); --btn-color: var(--ink, #1b2732); --btn-border: rgba(27, 39, 50, 0.78); --btn-hover-bg: var(--ink, #1b2732); --btn-hover-color: #fffdf8;"
+			/>
+		</div>
 	</nav>
 </header>
 
 <script>
+	const siteHeader = document.querySelector<HTMLElement>(".site-header");
 	const toggle = document.querySelector<HTMLButtonElement>(".menu-toggle");
 	const mobileNav = document.getElementById("mobile-nav");
 
 	if (toggle && mobileNav) {
+		const accordionItems = Array.from(
+			mobileNav.querySelectorAll<HTMLElement>(".mobile-item.has-accordion"),
+		);
+
 		const setMenuState = (open: boolean) => {
 			toggle.setAttribute("aria-expanded", String(open));
 			toggle.classList.toggle("is-open", open);
-			mobileNav.hidden = !open;
+			mobileNav.classList.toggle("is-open", open);
+			mobileNav.setAttribute("aria-hidden", String(!open));
+			siteHeader?.classList.toggle("is-menu-open", open);
+			document.documentElement.style.overflow = open ? "hidden" : "";
+
+			if (!open) {
+				accordionItems.forEach((item) => {
+					item.classList.remove("is-expanded");
+					item
+						.querySelector<HTMLButtonElement>(".mobile-accordion-btn")
+						?.setAttribute("aria-expanded", "false");
+				});
+			}
 		};
 
 		toggle.addEventListener("click", () => {
 			const isExpanded = toggle.getAttribute("aria-expanded") === "true";
 			setMenuState(!isExpanded);
+		});
+
+		accordionItems.forEach((item) => {
+			const btn = item.querySelector<HTMLButtonElement>(
+				".mobile-accordion-btn",
+			);
+			btn?.addEventListener("click", () => {
+				const expanded = !item.classList.contains("is-expanded");
+				item.classList.toggle("is-expanded", expanded);
+				btn.setAttribute("aria-expanded", String(expanded));
+			});
 		});
 
 		mobileNav.querySelectorAll("a").forEach((link) => {

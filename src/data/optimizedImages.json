@@ -1,0 +1,233 @@
+{
+  "/images/buggyrides/CAN-AM Maverick/buggyride1.webp": {
+    "width": 960,
+    "height": 720,
+    "mobileSrc": "/images/opt/tours/buggyrides-can-am-maverick-buggyride1-480w.webp",
+    "mobileWidth": 480,
+    "mobileHeight": 360
+  },
+  "/images/buggyrides/CAN-AM Maverick/buggyride2.webp": {
+    "width": 720,
+    "height": 960,
+    "mobileSrc": "/images/opt/tours/buggyrides-can-am-maverick-buggyride2-480w.webp",
+    "mobileWidth": 480,
+    "mobileHeight": 640
+  },
+  "/images/buggyrides/CAN-AM Maverick/buggyride3.webp": {
+    "width": 960,
+    "height": 300,
+    "mobileSrc": "/images/opt/tours/buggyrides-can-am-maverick-buggyride3-480w.webp",
+    "mobileWidth": 480,
+    "mobileHeight": 150
+  },
+  "/images/buggyrides/CAN-AM Maverick/buggyride4.webp": {
+    "width": 720,
+    "height": 960,
+    "mobileSrc": "/images/opt/tours/buggyrides-can-am-maverick-buggyride4-480w.webp",
+    "mobileWidth": 480,
+    "mobileHeight": 640
+  },
+  "/images/buggyrides/CAN-AM Maverick R/buggyrides1.webp": {
+    "width": 960,
+    "height": 960,
+    "mobileSrc": "/images/opt/tours/buggyrides-can-am-maverick-r-buggyrides1-480w.webp",
+    "mobileWidth": 480,
+    "mobileHeight": 480
+  },
+  "/images/buggyrides/CAN-AM Maverick R/buggyrides12.webp": {
+    "width": 960,
+    "height": 502,
+    "mobileSrc": "/images/opt/tours/buggyrides-can-am-maverick-r-buggyrides12-480w.webp",
+    "mobileWidth": 480,
+    "mobileHeight": 251
+  },
+  "/images/buggyrides/CAN-AM Maverick R/buggyrides13.webp": {
+    "width": 698,
+    "height": 960,
+    "mobileSrc": "/images/opt/tours/buggyrides-can-am-maverick-r-buggyrides13-480w.webp",
+    "mobileWidth": 480,
+    "mobileHeight": 660
+  },
+  "/images/buggyrides/CAN-AM Maverick R/buggyrides4.webp": {
+    "width": 720,
+    "height": 960,
+    "mobileSrc": "/images/opt/tours/buggyrides-can-am-maverick-r-buggyrides4-480w.webp",
+    "mobileWidth": 480,
+    "mobileHeight": 640
+  },
+  "/images/buggyrides/Polaris Buggy/1.webp": {
+    "width": 720,
+    "height": 960,
+    "mobileSrc": "/images/opt/tours/buggyrides-polaris-buggy-1-480w.webp",
+    "mobileWidth": 480,
+    "mobileHeight": 640
+  },
+  "/images/buggyrides/Polaris Buggy/2.webp": {
+    "width": 960,
+    "height": 720,
+    "mobileSrc": "/images/opt/tours/buggyrides-polaris-buggy-2-480w.webp",
+    "mobileWidth": 480,
+    "mobileHeight": 360
+  },
+  "/images/buggyrides/Polaris Buggy/3.webp": {
+    "width": 960,
+    "height": 720,
+    "mobileSrc": "/images/opt/tours/buggyrides-polaris-buggy-3-480w.webp",
+    "mobileWidth": 480,
+    "mobileHeight": 360
+  },
+  "/images/buggyrides/Polaris Buggy/4.webp": {
+    "width": 720,
+    "height": 960,
+    "mobileSrc": "/images/opt/tours/buggyrides-polaris-buggy-4-480w.webp",
+    "mobileWidth": 480,
+    "mobileHeight": 640
+  },
+  "/images/buggyrides/Polaris Buggy/5.webp": {
+    "width": 652,
+    "height": 471,
+    "mobileSrc": "/images/opt/tours/buggyrides-polaris-buggy-5-480w.webp",
+    "mobileWidth": 480,
+    "mobileHeight": 347
+  },
+  "/images/buggyrides/Polaris Buggy/6.webp": {
+    "width": 960,
+    "height": 655,
+    "mobileSrc": "/images/opt/tours/buggyrides-polaris-buggy-6-480w.webp",
+    "mobileWidth": 480,
+    "mobileHeight": 328
+  },
+  "/images/buggyrides/Polaris Buggy/7.webp": {
+    "width": 678,
+    "height": 452,
+    "mobileSrc": "/images/opt/tours/buggyrides-polaris-buggy-7-480w.webp",
+    "mobileWidth": 480,
+    "mobileHeight": 320
+  },
+  "/images/buggyrides/Polaris Buggy/8.webp": {
+    "width": 547,
+    "height": 365,
+    "mobileSrc": "/images/opt/tours/buggyrides-polaris-buggy-8-480w.webp",
+    "mobileWidth": 480,
+    "mobileHeight": 320
+  },
+  "/images/buggyrides/Polaris Buggy/9.webp": {
+    "width": 652,
+    "height": 471,
+    "mobileSrc": "/images/opt/tours/buggyrides-polaris-buggy-9-480w.webp",
+    "mobileWidth": 480,
+    "mobileHeight": 347
+  },
+  "/images/quadbiking/1/1.webp": {
+    "width": 960,
+    "height": 720,
+    "mobileSrc": "/images/opt/tours/quadbiking-1-1-480w.webp",
+    "mobileWidth": 480,
+    "mobileHeight": 360
+  },
+  "/images/quadbiking/1/2.webp": {
+    "width": 720,
+    "height": 960,
+    "mobileSrc": "/images/opt/tours/quadbiking-1-2-480w.webp",
+    "mobileWidth": 480,
+    "mobileHeight": 640
+  },
+  "/images/quadbiking/1/3.webp": {
+    "width": 720,
+    "height": 960,
+    "mobileSrc": "/images/opt/tours/quadbiking-1-3-480w.webp",
+    "mobileWidth": 480,
+    "mobileHeight": 640
+  },
+  "/images/quadbiking/1/4.webp": {
+    "width": 720,
+    "height": 960,
+    "mobileSrc": "/images/opt/tours/quadbiking-1-4-480w.webp",
+    "mobileWidth": 480,
+    "mobileHeight": 640
+  },
+  "/images/quadbiking/2/1.webp": {
+    "width": 720,
+    "height": 960,
+    "mobileSrc": "/images/opt/tours/quadbiking-2-1-480w.webp",
+    "mobileWidth": 480,
+    "mobileHeight": 640
+  },
+  "/images/quadbiking/2/2.webp": {
+    "width": 669,
+    "height": 446,
+    "mobileSrc": "/images/opt/tours/quadbiking-2-2-480w.webp",
+    "mobileWidth": 480,
+    "mobileHeight": 320
+  },
+  "/images/quadbiking/2/3.webp": {
+    "width": 960,
+    "height": 609,
+    "mobileSrc": "/images/opt/tours/quadbiking-2-3-480w.webp",
+    "mobileWidth": 480,
+    "mobileHeight": 304
+  },
+  "/images/quadbiking/4x4 500cc Quad/1.webp": {
+    "width": 960,
+    "height": 639,
+    "mobileSrc": "/images/opt/tours/quadbiking-4x4-500cc-quad-1-480w.webp",
+    "mobileWidth": 480,
+    "mobileHeight": 320
+  },
+  "/images/quadbiking/4x4 500cc Quad/2.webp": {
+    "width": 727,
+    "height": 960,
+    "mobileSrc": "/images/opt/tours/quadbiking-4x4-500cc-quad-2-480w.webp",
+    "mobileWidth": 480,
+    "mobileHeight": 634
+  },
+  "/images/quadbiking/4x4 500cc Quad/3.webp": {
+    "width": 960,
+    "height": 708,
+    "mobileSrc": "/images/opt/tours/quadbiking-4x4-500cc-quad-3-480w.webp",
+    "mobileWidth": 480,
+    "mobileHeight": 354
+  },
+  "/images/quadbiking/4x4 500cc Quad/4.webp": {
+    "width": 790,
+    "height": 960,
+    "mobileSrc": "/images/opt/tours/quadbiking-4x4-500cc-quad-4-480w.webp",
+    "mobileWidth": 480,
+    "mobileHeight": 583
+  },
+  "/images/quadbiking/Raptor 700 R/1.webp": {
+    "width": 669,
+    "height": 446,
+    "mobileSrc": "/images/opt/tours/quadbiking-raptor-700-r-1-480w.webp",
+    "mobileWidth": 480,
+    "mobileHeight": 320
+  },
+  "/images/DesertSafari/7.webp": {
+    "width": 1000,
+    "height": 989,
+    "mobileSrc": "/images/opt/card-desert-safari-480w.webp",
+    "mobileWidth": 480,
+    "mobileHeight": 475
+  },
+  "/images/DesertSafari/1.webp": {
+    "width": 1672,
+    "height": 941,
+    "mobileSrc": "/images/opt/hero-640w.webp",
+    "mobileWidth": 640,
+    "mobileHeight": 360
+  },
+  "/images/tours/premium-desert-safari-card.webp": {
+    "width": 720,
+    "height": 480,
+    "mobileSrc": "/images/opt/card-premium-480w.webp",
+    "mobileWidth": 480,
+    "mobileHeight": 320
+  },
+  "/images/Camelride/1.webp": {
+    "width": 1400,
+    "height": 1000,
+    "mobileSrc": "/images/opt/card-camel-480w.webp",
+    "mobileWidth": 480,
+    "mobileHeight": 343
+  }
+}

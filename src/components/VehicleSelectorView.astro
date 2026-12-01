@@ -6,6 +6,7 @@ import BookNowButton from "./BookNowButton.astro";
 import Reviews from "./Reviews.astro";
 import Footer from "./Footer.astro";
 import type { TourItem } from "../data/tours";
+import { getResponsiveImage } from "../utils/media";
 
 interface Props {
 	tour: TourItem;
@@ -13,12 +14,27 @@ interface Props {
 
 const { tour } = Astro.props;
 const vehicles = tour.vehicles ?? [];
+const isBuggyRides = tour.slug === "buggy-rides";
+const isQuadBiking = tour.slug === "quad-biking";
+const isCompactSelector = isBuggyRides || isQuadBiking;
+const firstCardImg = getResponsiveImage(
+	vehicles[0]?.images[0]?.src ?? tour.heroImage,
+	760,
+	480,
+);
+const cardSizes = "(max-width: 819px) 92vw, 46vw";
 ---
 
 <Layout
-	title={`Select Your Vehicle – ${tour.title} | NHS Tourism Dubai`}
+	title={isBuggyRides
+		? "Select Your Buggy Ride – NHS Tourism Dubai"
+		: isQuadBiking
+			? "Select Your Quad Bike – NHS Tourism Dubai"
+			: `Select Your Vehicle – ${tour.title} | NHS Tourism Dubai`}
 	description={`Choose your ${tour.title} vehicle in Dubai with NHS Tourism. Compare options and book online in seconds.`}
-	preloadImage={encodeURI(vehicles[0]?.images[0]?.src ?? tour.heroImage)}
+	preloadImage={firstCardImg.preloadHref}
+	preloadSrcSet={firstCardImg.srcset}
+	preloadSizes={firstCardImg.srcset ? cardSizes : undefined}
 >
 	<Navbar />
 
@@ -29,33 +45,54 @@ const vehicles = tour.vehicles ?? [];
 			aria-labelledby="vehicle-select-heading"
 		>
 			<div class="services__container">
-				<div class="sv-head">
+				<div class={isCompactSelector ? "sv-head sv-head--compact" : "sv-head"}>
 					<h1 id="vehicle-select-heading" class="services__title">
-						Select Your <span class="accent">Vehicle</span>
+						{isBuggyRides ? (
+							<>
+								Select Your{" "}
+								<span class="accent">Buggy Ride</span>
+							</>
+						) : isQuadBiking ? (
+							<>
+								Select Your{" "}
+								<span class="accent">Quad Bike</span>
+							</>
+						) : (
+							<>
+								Select Your <span class="accent">Vehicle</span>
+							</>
+						)}
 					</h1>
-					<p class="services__subtitle">
-						{tour.title}: {tour.subtitle}
-					</p>
+					{!isCompactSelector && (
+						<p class="services__subtitle">
+							{tour.title}: {tour.subtitle}
+						</p>
+					)}
 				</div>
 
 				<div class="services__grid">
 					{vehicles.map((v, idx) => {
-						const cardImg = v.images[0]?.src ?? tour.heroImage;
+						const rawCardImg = v.images[0]?.src ?? tour.heroImage;
+						const cardImg = getResponsiveImage(rawCardImg, 760, 480);
 						const cardAlt = v.images[0]?.alt ?? `${tour.title} - ${v.label}`;
 						return (
 							<a
 								href={`/tours/${tour.slug}/${v.id}/`}
-								class="tour-tile"
-								aria-label={`Select ${v.label} - AED ${v.price}`}
+								class={isCompactSelector ? "tour-tile tour-tile--vehicle" : "tour-tile"}
+								aria-label={`Select ${v.label} - AED ${v.price}${v.duration ? ` for ${v.duration}` : ""}`}
 							>
 								<img
-									src={encodeURI(cardImg)}
+									src={cardImg.src}
+									srcset={cardImg.srcset}
+									sizes={cardImg.srcset ? cardSizes : undefined}
 									alt={cardAlt}
-									width="760"
-									height="480"
+									width={cardImg.width}
+									height={cardImg.height}
 									loading={idx < 2 ? "eager" : "lazy"}
-									decoding="async"
+									fetchpriority={idx === 0 ? "high" : undefined}
+									decoding={idx === 0 ? "sync" : "async"}
 									class="tour-tile__img"
+									style={v.id === "500cc-quad-bike" ? "object-position: center 78%;" : undefined}
 								/>
 								<div class="tour-tile__scrim" aria-hidden="true" />
 
@@ -85,3 +122,13 @@ const vehicles = tour.vehicles ?? [];
 	<Reviews />
 	<Footer />
 </Layout>
+
+<style>
+	.sv-head--compact .services__title {
+		margin-bottom: clamp(28px, 3.5vw, 44px);
+	}
+
+	.tour-tile--vehicle .tour-tile__title {
+		font-size: clamp(20px, 2vw, 30px);
+	}
+</style>

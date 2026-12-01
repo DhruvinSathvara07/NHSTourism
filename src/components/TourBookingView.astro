@@ -9,6 +9,7 @@ import { toursData, type TourItem } from "../data/tours";
 import { allCountries } from "country-telephone-data";
 import {
 	cloudinaryVideoPoster,
+	getResponsiveImage,
 	optimizeCloudinaryVideo,
 } from "../utils/media";
 import {
@@ -34,23 +35,50 @@ interface Props {
 }
 
 const { tour, initialVehicleId } = Astro.props;
-const otherTours = toursData.filter((t) => t.slug !== tour.slug);
+const isVehiclePage = Boolean(initialVehicleId && tour.vehicles?.some((v) => v.id === initialVehicleId));
 const defaultVehicle =
 	(initialVehicleId
 		? tour.vehicles?.find((v) => v.id === initialVehicleId)
 		: undefined) ?? tour.vehicles?.[0];
+const pageTitle = isVehiclePage && defaultVehicle ? defaultVehicle.label : tour.title;
+const activeHighlights =
+	isVehiclePage && defaultVehicle?.highlights
+		? defaultVehicle.highlights
+		: tour.highlights;
+const activeFaqs =
+	isVehiclePage && defaultVehicle?.faqs ? defaultVehicle.faqs : tour.faqs;
+
+const relatedCards = [
+	...(isVehiclePage && tour.vehicles
+		? tour.vehicles
+				.filter((v) => v.id !== defaultVehicle?.id)
+				.map((v) => ({
+					title: v.label,
+					href: `/tours/${tour.slug}/${v.id}/`,
+					image: v.images[0]?.src ?? tour.heroImage,
+				}))
+		: []),
+	...toursData
+		.filter((t) => t.slug !== tour.slug)
+		.map((t) => ({
+			title: t.title,
+			href: `/tours/${t.slug}`,
+			image: t.heroImage,
+		})),
+];
 const initialPrice = defaultVehicle ? defaultVehicle.price : tour.basePrice;
 const initialOriginalPrice = defaultVehicle
 	? defaultVehicle.originalPrice
 	: tour.originalPrice;
 
-const tourVideos = defaultVehicle?.videos?.length
-	? defaultVehicle.videos
-	: tour.videos?.length
-		? tour.videos
-		: [
-				"https://res.cloudinary.com/dpqdendsm/video/upload/v1795784154/video_fgf1us.mp4",
-			];
+const tourVideos =
+	defaultVehicle?.videos !== undefined
+		? defaultVehicle.videos
+		: tour.videos?.length
+			? tour.videos
+			: [
+					"https://res.cloudinary.com/dpqdendsm/video/upload/v1795784154/video_fgf1us.mp4",
+				];
 
 const serializedVehicles = tour.vehicles?.map((v) => ({
 	...v,
@@ -119,11 +147,9 @@ while (vCursor < tourVideos.length) {
 const firstVideoIdx = mediaSlides.findIndex((s) => s.kind === "video");
 const rawFirstSrc =
 	defaultVehicle?.images[0]?.src ?? tour.images[0]?.src ?? tour.heroImage;
-const firstPreloadImage = encodeURI(
-	rawFirstSrc === "/images/DesertSafari/1.webp"
-		? "/images/opt/hero-640w.webp"
-		: rawFirstSrc,
-);
+const firstSlideImg = getResponsiveImage(rawFirstSrc, 900, 600);
+const sliderImgSizes = "(max-width: 640px) 84vw, 42vw";
+const firstPreloadImage = firstSlideImg.preloadHref;
 
 function isoToFlag(iso2: string): string {
 	return iso2
@@ -148,32 +174,94 @@ const uaeCountry = countries.find((c) => c.iso2 === "ae") ?? {
 };
 
 const seoTitle =
-	tour.slug === "camel-ride"
-		? "#1 Camel Ride in Dubai Desert Safari | AED 35 for 15 Mins – NHS Tourism"
-		: `${tour.title} – NHS Tourism Dubai`;
+	isVehiclePage && defaultVehicle?.seoTitle
+		? defaultVehicle.seoTitle
+		: tour.slug === "camel-ride"
+			? "#1 Camel Ride in Dubai Desert Safari | AED 35 for 15 Mins – NHS Tourism"
+			: `${pageTitle} – NHS Tourism Dubai`;
 
 const seoDescription =
-	tour.slug === "camel-ride"
-		? "Book the #1 Camel Ride in Dubai Desert Safari for just AED 35 per person (15 minutes). Enjoy scenic red-dune camel trekking, Bedouin hospitality, photo stops & instant booking with NHS Tourism."
-		: `${tour.title}: ${tour.subtitle}. Starting at ${tour.priceDisplay}. Book now with NHS Tourism Dubai.`;
+	isVehiclePage && defaultVehicle?.seoDescription
+		? defaultVehicle.seoDescription
+		: tour.slug === "camel-ride"
+			? "Book the #1 Camel Ride in Dubai Desert Safari for just AED 35 per person (15 minutes). Enjoy scenic red-dune camel trekking, Bedouin hospitality, photo stops & instant booking with NHS Tourism."
+			: `${tour.title}: ${tour.subtitle}. Starting at ${tour.priceDisplay}. Book now with NHS Tourism Dubai.`;
+
+const jsonLdGraph: Record<string, unknown>[] = [
+	{
+		"@type": "TouristTrip",
+		name: `${pageTitle} – Dubai Desert Safari | NHS Tourism`,
+		description: seoDescription,
+		touristType: tour.tourType,
+		image: encodeURI(rawFirstSrc),
+		provider: {
+			"@type": "TourOperator",
+			name: "NHS Tourism",
+		},
+		offers: {
+			"@type": "Offer",
+			price: initialPrice,
+			priceCurrency: "AED",
+			availability: "https://schema.org/InStock",
+		},
+	},
+	{
+		"@type": "BreadcrumbList",
+		itemListElement: isVehiclePage
+			? [
+					{
+						"@type": "ListItem",
+						position: 1,
+						name: "Home",
+						item: "/",
+					},
+					{
+						"@type": "ListItem",
+						position: 2,
+						name: tour.title,
+						item: `/tours/${tour.slug}/`,
+					},
+					{
+						"@type": "ListItem",
+						position: 3,
+						name: pageTitle,
+						item: `/tours/${tour.slug}/${defaultVehicle?.id}/`,
+					},
+				]
+			: [
+					{
+						"@type": "ListItem",
+						position: 1,
+						name: "Home",
+						item: "/",
+					},
+					{
+						"@type": "ListItem",
+						position: 2,
+						name: pageTitle,
+						item: `/tours/${tour.slug}/`,
+					},
+				],
+	},
+];
+
+if (activeFaqs?.length) {
+	jsonLdGraph.push({
+		"@type": "FAQPage",
+		mainEntity: activeFaqs.map((f) => ({
+			"@type": "Question",
+			name: f.question,
+			acceptedAnswer: {
+				"@type": "Answer",
+				text: f.answer,
+			},
+		})),
+	});
+}
 
 const jsonLd = {
 	"@context": "https://schema.org",
-	"@type": "TouristTrip",
-	name: `${tour.title} – Dubai Desert Safari | NHS Tourism`,
-	description: seoDescription,
-	touristType: tour.tourType,
-	image: encodeURI(tour.heroImage),
-	provider: {
-		"@type": "TourOperator",
-		name: "NHS Tourism",
-	},
-	offers: {
-		"@type": "Offer",
-		price: initialPrice,
-		priceCurrency: "AED",
-		availability: "https://schema.org/InStock",
-	},
+	"@graph": jsonLdGraph,
 };
 ---
 
@@ -181,7 +269,14 @@ const jsonLd = {
 	title={seoTitle}
 	description={seoDescription}
 	preloadImage={firstPreloadImage}
+	preloadSrcSet={firstSlideImg.srcset}
+	preloadSizes={firstSlideImg.srcset ? sliderImgSizes : undefined}
 >
+	<meta
+		property="og:image"
+		content={encodeURI(rawFirstSrc)}
+		slot="head"
+	/>
 	<script
 		type="application/ld+json"
 		slot="head"
@@ -258,44 +353,39 @@ const jsonLd = {
 										aria-hidden="true"
 									/>
 								</div>
-							) : (
-								<div
-									class="top-slide"
-									data-slide-idx={slide.imgIdx}
-									aria-hidden={
-										dupIdx === 1 ? "true" : undefined
-									}
-								>
-									<img
-										src={encodeURI(slide.src)}
-										srcset={
-											slide.src === "/images/DesertSafari/1.webp"
-												? "/images/opt/hero-640w.webp 640w, /images/DesertSafari/1.webp 1280w"
-												: undefined
+							) : (() => {
+								const rImg = getResponsiveImage(slide.src, 900, 600);
+								return (
+									<div
+										class="top-slide"
+										data-slide-idx={slide.imgIdx}
+										aria-hidden={
+											dupIdx === 1 ? "true" : undefined
 										}
-										sizes={
-											slide.src === "/images/DesertSafari/1.webp"
-												? "(max-width: 640px) 84vw, 42vw"
-												: undefined
-										}
-										alt={dupIdx === 0 ? slide.alt : ""}
-										width="900"
-										height="600"
-										loading={
-											dupIdx === 0 && slide.imgIdx < 2
-												? "eager"
-												: "lazy"
-										}
-										fetchpriority={
-											dupIdx === 0 && slide.imgIdx === 0
-												? "high"
-												: undefined
-										}
-										decoding={dupIdx === 0 && slide.imgIdx === 0 ? "sync" : "async"}
-										draggable="false"
-									/>
-								</div>
-							),
+									>
+										<img
+											src={rImg.src}
+											srcset={rImg.srcset}
+											sizes={rImg.srcset ? sliderImgSizes : undefined}
+											alt={dupIdx === 0 ? slide.alt : ""}
+											width={rImg.width}
+											height={rImg.height}
+											loading={
+												dupIdx === 0 && slide.imgIdx < 2
+													? "eager"
+													: "lazy"
+											}
+											fetchpriority={
+												dupIdx === 0 && slide.imgIdx === 0
+													? "high"
+													: undefined
+											}
+											decoding={dupIdx === 0 && slide.imgIdx === 0 ? "sync" : "async"}
+											draggable="false"
+										/>
+									</div>
+								);
+							})(),
 						),
 					)}
 				</div>
@@ -314,7 +404,7 @@ const jsonLd = {
 		<!-- Summary Header Strip -->
 		<section class="summary-bar">
 			<div class="shell summary-bar__inner">
-				<h1 class="tour-title">{tour.title}</h1>
+				<h1 class="tour-title">{pageTitle}</h1>
 
 				<div class="summary-bar__specs">
 					<div class="spec-item">
@@ -373,7 +463,7 @@ const jsonLd = {
 					<form
 						class="booking-form"
 						id="booking-form"
-						data-tour-title={tour.title}
+						data-tour-title={pageTitle}
 						data-base-price={initialPrice}
 						data-original-price={initialOriginalPrice ?? 0}
 						data-vehicles={
@@ -394,12 +484,14 @@ const jsonLd = {
 							/>
 						</div>
 
-						{tour.vehicles && (
+						{!isVehiclePage && tour.vehicles && (
 							<div class="form-row">
 								<label for="vehicle-select" class="row-label">
 									{tour.slug === "buggy-rides"
-										? "Seater"
-										: "Package"}
+										? "Buggy"
+										: tour.slug === "quad-biking"
+											? "Quad Bike"
+											: "Package"}
 								</label>
 								<select id="vehicle-select" class="row-control">
 									{tour.vehicles.map((v) => (
@@ -414,18 +506,28 @@ const jsonLd = {
 							</div>
 						)}
 
-						<div class="form-row">
-							<label for="tour-time" class="row-label">
-								Preferred Time
-							</label>
-							<input
-								type="time"
-								id="tour-time"
-								class="row-control"
-								value="09:00"
-								required
-							/>
-						</div>
+						{tour.slug === "desert-safari" ||
+						tour.slug === "premium-desert-safari" ? (
+							<div class="form-row">
+								<span class="row-label">Safari Timings</span>
+								<span class="row-text">
+									Morning Safari / Evening Safari
+								</span>
+							</div>
+						) : (
+							<div class="form-row">
+								<label for="tour-time" class="row-label">
+									Preferred Time
+								</label>
+								<input
+									type="time"
+									id="tour-time"
+									class="row-control"
+									value="09:00"
+									required
+								/>
+							</div>
+						)}
 
 						<div class="form-row">
 							<label for="adults-select" class="row-label">
@@ -677,7 +779,7 @@ const jsonLd = {
 					<!-- Inline Reading-Flow Book Now CTA -->
 					<div class="inline-book-cta">
 						<div class="inline-book-cta__copy">
-							<strong>Ready to reserve your {tour.title}?</strong>
+							<strong>Ready to reserve your {pageTitle}?</strong>
 							<span>
 								Instant WhatsApp confirmation with Dubai hotel
 								pickup.
@@ -691,7 +793,7 @@ const jsonLd = {
 					<div class="body-block">
 						<h3 class="body-heading">Key Details</h3>
 						<dl class="details-table">
-							{tour.highlights.map((h) => (
+							{activeHighlights.map((h) => (
 								<div class="details-table__row">
 									<dt>{h.label}</dt>
 									<dd>
@@ -717,7 +819,7 @@ const jsonLd = {
 				<div class="side-box">
 					<h2 class="section-label">Tour Information</h2>
 					<ul class="info-list">
-						{tour.slug !== "buggy-rides" && (
+						{(tour.slug !== "buggy-rides" || isVehiclePage) && (
 							<li>
 								<Clock
 									size={24}
@@ -726,7 +828,7 @@ const jsonLd = {
 								/>
 								<div>
 									<span>Duration</span>
-									<strong>{tour.duration}</strong>
+									<strong>{defaultVehicle?.duration ?? tour.duration}</strong>
 								</div>
 							</li>
 						)}
@@ -757,9 +859,11 @@ const jsonLd = {
 							<div>
 								<span>Booking Options</span>
 								<strong>
-									{tour.slug === "buggy-rides"
-										? "2 Seater & 4 Seater"
-										: "Shared & Private Tours"}
+									{isVehiclePage && defaultVehicle?.bookingOption
+										? defaultVehicle.bookingOption
+										: tour.slug === "buggy-rides"
+											? "2 Seater & 4 Seater"
+											: "Shared & Private Tours"}
 								</strong>
 							</div>
 						</li>
@@ -796,30 +900,35 @@ const jsonLd = {
 				<div class="side-box side-box--desktop-only">
 					<h2 class="section-label">More Dubai Tours</h2>
 					<div class="side-tours-stack">
-						{otherTours.map((other) => (
-							<a
-								href={`/tours/${other.slug}`}
-								class="other-card other-card--compact"
-							>
-								<img
-									src={encodeURI(other.heroImage)}
-									alt={other.title}
-									width="420"
-									height="240"
-									loading="lazy"
-									decoding="async"
-								/>
-								<div
-									class="other-card__scrim"
-									aria-hidden="true"
-								/>
-								<div class="other-card__caption">
-									<strong class="other-card__title">
-										{other.title}
-									</strong>
-								</div>
-							</a>
-						))}
+						{relatedCards.map((other) => {
+							const rThumb = getResponsiveImage(other.image, 420, 240);
+							return (
+								<a
+									href={other.href}
+									class="other-card other-card--compact"
+								>
+									<img
+										src={rThumb.src}
+										srcset={rThumb.srcset}
+										sizes={rThumb.srcset ? "(max-width: 819px) 92vw, 380px" : undefined}
+										alt={other.title}
+										width={rThumb.width}
+										height={rThumb.height}
+										loading="lazy"
+										decoding="async"
+									/>
+									<div
+										class="other-card__scrim"
+										aria-hidden="true"
+									/>
+									<div class="other-card__caption">
+										<strong class="other-card__title">
+											{other.title}
+										</strong>
+									</div>
+								</a>
+							);
+						})}
 					</div>
 				</div>
 			</aside>
@@ -834,29 +943,34 @@ const jsonLd = {
 				More Dubai Tours
 			</h2>
 			<div class="other-tours-grid">
-				{otherTours.map((other) => (
-					<a href={`/tours/${other.slug}`} class="other-card">
-						<img
-							src={encodeURI(other.heroImage)}
-							alt={other.title}
-							width="460"
-							height="320"
-							loading="lazy"
-							decoding="async"
-						/>
-						<div class="other-card__scrim" aria-hidden="true" />
-						<div class="other-card__caption">
-							<strong class="other-card__title">
-								{other.title}
-							</strong>
-						</div>
-					</a>
-				))}
+				{relatedCards.map((other) => {
+					const rCard = getResponsiveImage(other.image, 460, 320);
+					return (
+						<a href={other.href} class="other-card">
+							<img
+								src={rCard.src}
+								srcset={rCard.srcset}
+								sizes={rCard.srcset ? "(max-width: 819px) 92vw, 360px" : undefined}
+								alt={other.title}
+								width={rCard.width}
+								height={rCard.height}
+								loading="lazy"
+								decoding="async"
+							/>
+							<div class="other-card__scrim" aria-hidden="true" />
+							<div class="other-card__caption">
+								<strong class="other-card__title">
+									{other.title}
+								</strong>
+							</div>
+						</a>
+					);
+				})}
 			</div>
 		</section>
 	</main>
 
-	<FaqSection faqs={tour.faqs} />
+	<FaqSection faqs={activeFaqs} />
 	<Reviews />
 	<Footer />
 </Layout>
@@ -1272,7 +1386,7 @@ const jsonLd = {
 			const track = document.getElementById("top-slider-track");
 			if (!track) return;
 
-			if (videoSlides && videoSlides.length > 0) {
+			if (videoSlides) {
 				type DynSlide =
 					| {
 							kind: "image";
@@ -1437,7 +1551,7 @@ const jsonLd = {
 				"",
 				`- Tour: ${tourLine}`,
 				`- Date: ${formattedDate}`,
-				`- Preferred Time: ${formattedTime}`,
+				...(timeInput ? [`- Preferred Time: ${formattedTime}`] : []),
 				`- Adults: ${adults} | Children: ${children}`,
 				`- Total: AED ${total.toLocaleString("en-US")}`,
 				`- Contact: ${phoneVal}`,
