@@ -6,7 +6,7 @@ import WhyChooseUs from "../components/WhyChooseUs.astro";
 import Reviews from "../components/Reviews.astro";
 import CtaSection from "../components/CtaSection.astro";
 import Footer from "../components/Footer.astro";
-import RollButton from "../components/RollButton.astro";
+import { cloudinaryVideoPoster, optimizeCloudinaryVideo } from "../utils/media";
 import { getWhatsAppUrl } from "../utils/whatsapp";
 import { siWhatsapp } from "simple-icons";
 import {
@@ -25,26 +25,46 @@ const whatsappHref = getWhatsAppUrl(
 	"Hey NHS Tourism! I would like to know more about your Dubai desert tours and packages.",
 );
 
+const aboutVideoRaw =
+	"https://res.cloudinary.com/dpqdendsm/video/upload/v1795784154/video_fgf1us.mp4";
+const aboutVideoDesktop = optimizeCloudinaryVideo(aboutVideoRaw, {
+	width: 1920,
+	quality: "auto:best",
+});
+const aboutVideoMobile = optimizeCloudinaryVideo(aboutVideoRaw, {
+	width: 960,
+	quality: "auto:good",
+});
+const aboutVideoPoster = cloudinaryVideoPoster(aboutVideoRaw, 1280);
+
 const standards = [
 	{
 		icon: ShieldCheck,
 		title: "Safety-First Fleet",
 		desc: "Every 4x4 Land Cruiser features full roll-bar protection, and every buggy and quad rider receives sanitized helmets, goggles, and gloves.",
+		image: "/images/quadbiking/Raptor 700 R/2.webp",
+		alt: "Sport quad biking with full safety gear across Dubai sand dunes",
 	},
 	{
 		icon: Users,
 		title: "Licensed Desert Guides",
 		desc: "Experienced multilingual marshals and drivers who tailor dune bashing and riding pace for families, couples, and thrill-seekers.",
+		image: "/images/DesertSafari/9.webp",
+		alt: "Guided 4x4 desert safari ridge tour at golden hour in Dubai",
 	},
 	{
 		icon: Award,
 		title: "Transparent Inclusions",
 		desc: "No surprise camp fees—hotel pickup and drop-off, sandboarding, camel rides, BBQ dinner, and live shows are clearly stated upfront.",
+		image: "/images/PremiumDesert Safari/12.webp",
+		alt: "VIP desert camp dining and Arabian hospitality in Dubai",
 	},
 	{
 		icon: Clock,
 		title: "Flexible Daily Slots",
 		desc: "Sunrise, morning, and sunset desert departures available every day for both shared tours and private group bookings.",
+		image: "/images/Camelride/3.webp",
+		alt: "Traditional Bedouin camel caravan across Dubai red dunes",
 	},
 ];
 
@@ -82,75 +102,44 @@ const fleetCards = [
 <Layout
 	title="About Us – NHS Tourism Dubai | 10+ Years of Desert Safari & Off-Road Adventures"
 	description="Learn about NHS Tourism Dubai—over 10 years of guided 4x4 desert safaris, VIP Arabian camps, Can-Am dune buggy rides, quad biking, and camel treks from our Deira, Dubai office."
-	preloadImage="/images/PremiumDesert%20Safari/1.webp"
+	preloadImage={aboutVideoPoster || "/images/DesertSafari/1.webp"}
 >
 	<Navbar currentHref="/about" />
 
 	<main class="about-page">
-		<!-- Simple Full-Width Split Hero (clean sand canvas) -->
+		<!-- Compact Centered Hero Banner (Navbar-aligned width + HD Video) -->
 		<section class="about-hero-wrap" aria-label="About NHS Tourism">
 			<div class="about-hero">
+				<img
+					class="about-hero__bg"
+					src={aboutVideoPoster || "/images/DesertSafari/1.webp"}
+					alt=""
+					width="1600"
+					height="400"
+					fetchpriority="high"
+					decoding="sync"
+					aria-hidden="true"
+				/>
+				<video
+					id="about-hero-video"
+					class="about-hero__video"
+					data-desktop-src={aboutVideoDesktop}
+					data-mobile-src={aboutVideoMobile}
+					autoplay
+					muted
+					loop
+					playsinline
+					preload="auto"
+					poster={aboutVideoPoster}
+					aria-hidden="true"
+				></video>
+				<div class="about-hero__scrim" aria-hidden="true" />
+
 				<div class="about-hero__copy">
-					<span class="about-hero__eyebrow">About NHS Tourism · Dubai</span>
-					<h1 class="about-hero__title">
-						Real Desert Guides. <span class="accent">Honest</span> Dubai Adventures.
-					</h1>
+					<h1 class="about-hero__title">About Us</h1>
 					<p class="about-hero__sub">
-						For over 10 years, our team at Hyatt Regency Deira has guided travelers
-						into Dubai’s Lahbab red dunes—combining roll-bar 4x4 safaris, VIP Arabian
-						camps, and self-drive buggy &amp; quad rides with zero hidden surprises.
+						Over 10 years of guided desert safaris &amp; off-road adventures in Dubai.
 					</p>
-					<div class="about-hero__actions">
-						<RollButton
-							href="/#featured-tours"
-							label="Explore Our Tours"
-							size="lg"
-							style="--btn-bg: #1b2732; --btn-color: #fffdf8; --btn-border: #1b2732; --btn-hover-bg: #eab65e; --btn-hover-border: #eab65e; --btn-hover-color: #1b2732;"
-						/>
-						<a href="#story-heading" class="about-hero__jump">
-							<span>Read Our Story</span>
-							<ArrowRight size={16} stroke-width={2.2} aria-hidden="true" />
-						</a>
-					</div>
-
-					<div class="about-hero__metrics">
-						<div class="hero-metric">
-							<strong>10+ Years</strong>
-							<span>In Dubai Dunes</span>
-						</div>
-						<div class="hero-metric">
-							<strong>4.9 ★</strong>
-							<span>Verified Guest Rating</span>
-						</div>
-						<div class="hero-metric">
-							<strong>Deira, Dubai</strong>
-							<span>Hyatt Regency Office</span>
-						</div>
-					</div>
-				</div>
-
-				<div class="about-hero__visual">
-					<div class="hero-frame-main">
-						<img
-							src={encodeURI("/images/PremiumDesert Safari/1.webp")}
-							alt="4x4 Land Cruiser kicking up golden sand in Dubai desert"
-							width="900"
-							height="990"
-							fetchpriority="high"
-							decoding="sync"
-						/>
-					</div>
-					<div class="hero-frame-inset">
-						<img
-							src="/images/Camelride/1.webp"
-							alt="Traditional camel ride across Dubai red sand dunes"
-							width="480"
-							height="360"
-							fetchpriority="high"
-							decoding="async"
-						/>
-					</div>
-					<span class="hero-frame-caption">Lahbab Red Dunes · Dubai</span>
 				</div>
 			</div>
 		</section>
@@ -181,26 +170,41 @@ const fleetCards = [
 
 				<div class="about-story-block">
 					<h2 class="about-section-label">Our Standards</h2>
-					<div class="standards-card">
-						<div class="standards-grid">
-							{standards.map((item) => {
-								const Icon = item.icon;
-								return (
-									<div class="standard-item">
-										<Icon
-											size={22}
-											stroke-width={2}
-											class="standard-icon"
-											aria-hidden="true"
+					<div class="standards-timeline" id="standards-timeline">
+						<svg class="standards-svg" id="standards-svg" aria-hidden="true">
+							<path
+								id="standards-svg-path"
+								fill="none"
+								stroke="var(--ink, #1b2732)"
+								stroke-width="8"
+								stroke-linecap="round"
+								stroke-linejoin="round"
+							/>
+						</svg>
+						{standards.map((item) => {
+							const Icon = item.icon;
+							return (
+								<div class="standard-row">
+									<div class="standard-media">
+										<img
+											src={encodeURI(item.image)}
+											alt={item.alt}
+											width="640"
+											height="400"
+											loading="lazy"
+											decoding="async"
 										/>
-										<div>
-											<strong>{item.title}</strong>
-											<p>{item.desc}</p>
-										</div>
 									</div>
-								);
-							})}
-						</div>
+									<div class="standard-content">
+										<span class="standard-icon-box" aria-hidden="true">
+											<Icon size={22} stroke-width={2} />
+										</span>
+										<h3 class="standard-title">{item.title}</h3>
+										<p class="standard-desc">{item.desc}</p>
+									</div>
+								</div>
+							);
+						})}
 					</div>
 				</div>
 			</article>
@@ -330,3 +334,107 @@ const fleetCards = [
 
 	<Footer />
 </Layout>
+
+<script>
+	const aboutVideo = document.getElementById(
+		"about-hero-video",
+	) as HTMLVideoElement | null;
+	if (aboutVideo) {
+		const saveData = (
+			navigator as unknown as { connection?: { saveData?: boolean } }
+		).connection?.saveData;
+		const reducedMotion = window.matchMedia(
+			"(prefers-reduced-motion: reduce)",
+		).matches;
+
+		if (!saveData && !reducedMotion) {
+			const targetSrc =
+				window.innerWidth >= 900
+					? aboutVideo.dataset.desktopSrc
+					: aboutVideo.dataset.mobileSrc;
+			if (targetSrc && !aboutVideo.getAttribute("src")) {
+				aboutVideo.src = targetSrc;
+			}
+			const markReady = () => aboutVideo.classList.add("is-ready");
+			if (aboutVideo.readyState >= 2) {
+				markReady();
+			} else {
+				aboutVideo.addEventListener("loadeddata", markReady, {
+					once: true,
+				});
+				aboutVideo.addEventListener("playing", markReady, {
+					once: true,
+				});
+			}
+		}
+	}
+
+	const timelineEl = document.getElementById("standards-timeline");
+	const svgEl = document.getElementById("standards-svg");
+	const pathEl = document.getElementById("standards-svg-path");
+
+	const drawStandardsCurve = () => {
+		if (!timelineEl || !svgEl || !pathEl) return;
+		if (window.innerWidth <= 768) {
+			pathEl.setAttribute("d", "");
+			return;
+		}
+		const rows = Array.from(
+			timelineEl.querySelectorAll<HTMLElement>(".standard-row"),
+		);
+		if (rows.length === 0) return;
+
+		const W = timelineEl.clientWidth;
+		const sw = 8;
+		const pad = sw / 2;
+		svgEl.setAttribute("viewBox", `0 0 ${W} ${timelineEl.scrollHeight}`);
+
+		const cmds: string[] = [];
+		const firstTop = rows[0].offsetTop + pad;
+		const firstBottom = rows[0].offsetTop + rows[0].offsetHeight - pad;
+		const r0 = (firstBottom - firstTop) / 2;
+
+		cmds.push(`M ${(W * 0.45).toFixed(1)} ${firstTop.toFixed(1)}`);
+		cmds.push(`L ${(pad + r0).toFixed(1)} ${firstTop.toFixed(1)}`);
+		cmds.push(
+			`A ${r0.toFixed(1)} ${r0.toFixed(1)} 0 0 0 ${(pad + r0).toFixed(1)} ${firstBottom.toFixed(1)}`,
+		);
+
+		for (let i = 1; i < rows.length; i++) {
+			const top = rows[i].offsetTop + pad;
+			const bottom = rows[i].offsetTop + rows[i].offsetHeight - pad;
+			const r = (bottom - top) / 2;
+			const isOdd = i % 2 === 0; // 0-indexed: i=1 is 2nd row (even)
+
+			if (!isOdd) {
+				// Even row (curves on the right)
+				cmds.push(`L ${(W - pad - r).toFixed(1)} ${top.toFixed(1)}`);
+				cmds.push(
+					`A ${r.toFixed(1)} ${r.toFixed(1)} 0 0 1 ${(W - pad - r).toFixed(1)} ${bottom.toFixed(1)}`,
+				);
+			} else {
+				// Odd row (curves on the left)
+				cmds.push(`L ${(pad + r).toFixed(1)} ${top.toFixed(1)}`);
+				cmds.push(
+					`A ${r.toFixed(1)} ${r.toFixed(1)} 0 0 0 ${(pad + r).toFixed(1)} ${bottom.toFixed(1)}`,
+				);
+			}
+		}
+
+		const lastRow = rows[rows.length - 1];
+		const lastBottom = lastRow.offsetTop + lastRow.offsetHeight - pad;
+		const lastIsOdd = (rows.length - 1) % 2 === 0;
+		const endX = lastIsOdd ? W * 0.85 : W * 0.14;
+		cmds.push(`L ${endX.toFixed(1)} ${lastBottom.toFixed(1)}`);
+
+		pathEl.setAttribute("d", cmds.join(" "));
+	};
+
+	if (timelineEl) {
+		drawStandardsCurve();
+		if ("ResizeObserver" in window) {
+			new ResizeObserver(drawStandardsCurve).observe(timelineEl);
+		}
+		window.addEventListener("resize", drawStandardsCurve, { passive: true });
+	}
+</script>

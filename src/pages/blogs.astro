@@ -1,0 +1,260 @@
+---
+import "../styles/Blogs.css";
+import Layout from "../layouts/Layout.astro";
+import Navbar from "../components/Navbar.astro";
+import CtaSection from "../components/CtaSection.astro";
+import Footer from "../components/Footer.astro";
+import { blogPosts } from "../data/blogs";
+import { cloudinaryVideoPoster, optimizeCloudinaryVideo } from "../utils/media";
+import { ArrowRight } from "@lucide/astro";
+
+const blogsVideoRaw =
+	"https://res.cloudinary.com/dpqdendsm/video/upload/v1795784154/video_fgf1us.mp4";
+const blogsVideoDesktop = optimizeCloudinaryVideo(blogsVideoRaw, {
+	width: 1920,
+	quality: "auto:best",
+});
+const blogsVideoMobile = optimizeCloudinaryVideo(blogsVideoRaw, {
+	width: 960,
+	quality: "auto:good",
+});
+const blogsVideoPoster = cloudinaryVideoPoster(blogsVideoRaw, 1280);
+
+const featuredPost = blogPosts.find((p) => p.featured) ?? blogPosts[0];
+const gridPosts = blogPosts.filter((p) => p.slug !== featuredPost.slug);
+const categories = ["All", "Desert Safari", "Buggy & Quad", "Travel Tips"];
+---
+
+<Layout
+	title="Blogs & Desert Guides – NHS Tourism Dubai"
+	description="Read Dubai desert safari tips, buggy & quad biking guides, seasonal advice, and insider recommendations from NHS Tourism."
+	preloadImage={blogsVideoPoster || "/images/DesertSafari/1.webp"}
+>
+	<Navbar currentHref="/blogs" />
+
+	<main class="blogs-page">
+		<!-- Hero Banner (exact Home & About Hero height, radius & Dubai typography) -->
+		<section class="blogs-hero-wrap" aria-label="NHS Tourism Blog">
+			<div class="blogs-hero">
+				<img
+					class="blogs-hero__bg"
+					src={blogsVideoPoster || "/images/DesertSafari/1.webp"}
+					alt=""
+					width="1600"
+					height="900"
+					fetchpriority="high"
+					decoding="sync"
+					aria-hidden="true"
+				/>
+				<video
+					id="blogs-hero-video"
+					class="blogs-hero__video"
+					data-desktop-src={blogsVideoDesktop}
+					data-mobile-src={blogsVideoMobile}
+					autoplay
+					muted
+					loop
+					playsinline
+					preload="auto"
+					poster={blogsVideoPoster}
+					aria-hidden="true"
+				></video>
+				<div class="blogs-hero__scrim" aria-hidden="true" />
+
+				<div class="blogs-hero__copy">
+					<h1 class="blogs-hero__title">Desert Guides &amp; Blogs</h1>
+					<p class="blogs-hero__sub">
+						Tips, routes, and insights for planning your Dubai desert safari and off-road ride.
+					</p>
+				</div>
+			</div>
+		</section>
+
+		<!-- Blog Directory -->
+		<section class="blogs-shell blogs-main" aria-labelledby="blogs-heading">
+			<div class="blogs-toolbar">
+				<h2 id="blogs-heading" class="blogs-section-label">Latest Stories</h2>
+
+				<div class="blogs-filters" role="group" aria-label="Filter articles by category">
+					{categories.map((cat, idx) => (
+						<button
+							type="button"
+							class={`filter-pill ${idx === 0 ? "is-active" : ""}`}
+							data-filter={cat}
+							aria-pressed={idx === 0 ? "true" : "false"}
+						>
+							{cat}
+						</button>
+					))}
+				</div>
+			</div>
+
+			<a
+				href={`/blogs/${featuredPost.slug}`}
+				class="featured-post"
+				data-category={featuredPost.category}
+			>
+				<div class="featured-post__media">
+					<img
+						src={encodeURI(featuredPost.image)}
+						alt={featuredPost.alt}
+						width="900"
+						height="560"
+						loading="eager"
+						decoding="async"
+					/>
+				</div>
+				<div class="featured-post__body">
+					<div class="post-meta">
+						<span>{featuredPost.category}</span>
+						<span class="post-meta__dot" aria-hidden="true">·</span>
+						<span class="post-meta__time">{featuredPost.readTime}</span>
+					</div>
+					<h3 class="featured-post__title">{featuredPost.title}</h3>
+					<p class="featured-post__excerpt">{featuredPost.excerpt}</p>
+					<span class="post-read-link">
+						<span>Read Full Guide</span>
+						<ArrowRight size={16} stroke-width={2.2} aria-hidden="true" />
+					</span>
+				</div>
+			</a>
+
+			<div class="blogs-grid" id="blogs-grid">
+				<a
+					href={`/blogs/${featuredPost.slug}`}
+					class="blog-card"
+					data-category={featuredPost.category}
+					data-featured-clone="true"
+					hidden
+				>
+					<div class="blog-card__media">
+						<img
+							src={encodeURI(featuredPost.image)}
+							alt={featuredPost.alt}
+							width="640"
+							height="400"
+							loading="lazy"
+							decoding="async"
+						/>
+					</div>
+					<div class="blog-card__body">
+						<div class="post-meta">
+							<span>{featuredPost.category}</span>
+							<span class="post-meta__dot" aria-hidden="true">·</span>
+							<span class="post-meta__time">{featuredPost.readTime}</span>
+						</div>
+						<h3 class="blog-card__title">{featuredPost.title}</h3>
+						<p class="blog-card__excerpt">{featuredPost.excerpt}</p>
+						<span class="post-read-link">
+							<span>Read Guide</span>
+							<ArrowRight size={15} stroke-width={2.2} aria-hidden="true" />
+						</span>
+					</div>
+				</a>
+				{gridPosts.map((post) => (
+					<a
+						href={`/blogs/${post.slug}`}
+						class="blog-card"
+						data-category={post.category}
+					>
+						<div class="blog-card__media">
+							<img
+								src={encodeURI(post.image)}
+								alt={post.alt}
+								width="640"
+								height="400"
+								loading="lazy"
+								decoding="async"
+							/>
+						</div>
+						<div class="blog-card__body">
+							<div class="post-meta">
+								<span>{post.category}</span>
+								<span class="post-meta__dot" aria-hidden="true">·</span>
+								<span class="post-meta__time">{post.readTime}</span>
+							</div>
+							<h3 class="blog-card__title">{post.title}</h3>
+							<p class="blog-card__excerpt">{post.excerpt}</p>
+							<span class="post-read-link">
+								<span>Read Guide</span>
+								<ArrowRight size={15} stroke-width={2.2} aria-hidden="true" />
+							</span>
+						</div>
+					</a>
+				))}
+			</div>
+		</section>
+
+		<CtaSection />
+	</main>
+
+	<Footer />
+</Layout>
+
+<script>
+	const blogsVideo = document.getElementById(
+		"blogs-hero-video",
+	) as HTMLVideoElement | null;
+	if (blogsVideo) {
+		const saveData = (
+			navigator as unknown as { connection?: { saveData?: boolean } }
+		).connection?.saveData;
+		const reducedMotion = window.matchMedia(
+			"(prefers-reduced-motion: reduce)",
+		).matches;
+
+		if (!saveData && !reducedMotion) {
+			const targetSrc =
+				window.innerWidth >= 900
+					? blogsVideo.dataset.desktopSrc
+					: blogsVideo.dataset.mobileSrc;
+			if (targetSrc && !blogsVideo.getAttribute("src")) {
+				blogsVideo.src = targetSrc;
+			}
+			const markReady = () => blogsVideo.classList.add("is-ready");
+			if (blogsVideo.readyState >= 2) {
+				markReady();
+			} else {
+				blogsVideo.addEventListener("loadeddata", markReady, {
+					once: true,
+				});
+				blogsVideo.addEventListener("playing", markReady, {
+					once: true,
+				});
+			}
+		}
+	}
+
+	const filterButtons = Array.from(
+		document.querySelectorAll<HTMLButtonElement>(".filter-pill"),
+	);
+	const featuredCard = document.querySelector<HTMLElement>(".featured-post");
+	const gridCards = Array.from(
+		document.querySelectorAll<HTMLElement>("#blogs-grid .blog-card"),
+	);
+
+	filterButtons.forEach((btn) => {
+		btn.addEventListener("click", () => {
+			const chosen = btn.dataset.filter || "All";
+			const isAll = chosen === "All";
+
+			filterButtons.forEach((b) => {
+				const active = b === btn;
+				b.classList.toggle("is-active", active);
+				b.setAttribute("aria-pressed", String(active));
+			});
+
+			if (featuredCard) {
+				featuredCard.hidden = !isAll;
+			}
+
+			gridCards.forEach((card) => {
+				if (card.dataset.featuredClone === "true") {
+					card.hidden = isAll || card.dataset.category !== chosen;
+				} else {
+					card.hidden = !isAll && card.dataset.category !== chosen;
+				}
+			});
+		});
+	});
+</script>

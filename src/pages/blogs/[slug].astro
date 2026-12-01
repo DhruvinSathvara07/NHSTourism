@@ -1,0 +1,191 @@
+---
+import "../../styles/Blogs.css";
+import Layout from "../../layouts/Layout.astro";
+import Navbar from "../../components/Navbar.astro";
+import CtaSection from "../../components/CtaSection.astro";
+import Footer from "../../components/Footer.astro";
+import { blogPosts, type BlogPost } from "../../data/blogs";
+import { getWhatsAppUrl } from "../../utils/whatsapp";
+import { siWhatsapp } from "simple-icons";
+import { ArrowLeft, ArrowRight, Calendar, Clock, Compass, Tag } from "@lucide/astro";
+
+export function getStaticPaths() {
+	return blogPosts.map((post) => ({
+		params: { slug: post.slug },
+		props: { post },
+	}));
+}
+
+interface Props {
+	post: BlogPost;
+}
+
+const { post } = Astro.props;
+const relatedPosts = blogPosts.filter((p) => p.slug !== post.slug).slice(0, 3);
+const whatsappHref = getWhatsAppUrl(
+	`Hey NHS Tourism! I read "${post.title}" and would like to book a Dubai tour.`,
+);
+---
+
+<Layout
+	title={`${post.title} – NHS Tourism Dubai`}
+	description={post.excerpt}
+	preloadImage={encodeURI(post.image)}
+>
+	<Navbar currentHref="/blogs" />
+
+	<main class="blogs-page">
+		<!-- Hero Banner (exact Home, About & Blogs Hero height, radius & Dubai typography) -->
+		<section class="blogs-hero-wrap" aria-label={post.title}>
+			<div class="blogs-hero">
+				<img
+					class="blogs-hero__bg"
+					src={encodeURI(post.image)}
+					alt={post.alt}
+					width="1600"
+					height="900"
+					fetchpriority="high"
+					decoding="sync"
+				/>
+				<div class="blogs-hero__scrim" aria-hidden="true" />
+
+				<div class="blogs-hero__copy">
+					<div class="article-hero-meta">
+						<span>{post.category}</span>
+						<span aria-hidden="true">·</span>
+						<span>{post.date}</span>
+						<span aria-hidden="true">·</span>
+						<span>{post.readTime}</span>
+					</div>
+					<h1 class="blogs-hero__title">{post.title}</h1>
+					<p class="blogs-hero__sub">{post.excerpt}</p>
+					<a href="/blogs" class="article-hero-back">
+						<ArrowLeft size={16} stroke-width={2.2} aria-hidden="true" />
+						<span>Back to All Blogs</span>
+					</a>
+				</div>
+			</div>
+		</section>
+
+		<!-- 2-Column Editorial Article + Sticky Sidebar -->
+		<div class="blogs-shell article-grid">
+			<article class="article-main">
+				{post.sections.map((sec) => (
+					<section class="article-section">
+						<h2>{sec.heading}</h2>
+						{sec.paragraphs.map((p) => (
+							<p>{p}</p>
+						))}
+					</section>
+				))}
+
+				<div class="inline-book-cta">
+					<div class="inline-book-cta__copy">
+						<strong>
+							Ready to reserve your {post.tourLabel.replace(/^(Explore|Book)\s+/i, "").replace("Premium Safari", "Premium Desert Safari")}?
+						</strong>
+						<span>
+							Instant WhatsApp confirmation with Dubai hotel pickup.
+						</span>
+					</div>
+					<a href={`${post.tourHref}#booking-heading`} class="inline-book-cta__btn">
+						Book Now
+					</a>
+				</div>
+			</article>
+
+			<aside class="article-side" aria-label="Guide summary and booking">
+				<div class="article-side-box">
+					<h2 class="blogs-section-label">Guide Details</h2>
+					<ul class="article-info-list">
+						<li>
+							<Tag size={20} stroke-width={1.9} aria-hidden="true" />
+							<div>
+								<span>Category</span>
+								<strong>{post.category}</strong>
+							</div>
+						</li>
+						<li>
+							<Calendar size={20} stroke-width={1.9} aria-hidden="true" />
+							<div>
+								<span>Updated</span>
+								<strong>{post.date}</strong>
+							</div>
+						</li>
+						<li>
+							<Clock size={20} stroke-width={1.9} aria-hidden="true" />
+							<div>
+								<span>Reading Time</span>
+								<strong>{post.readTime}</strong>
+							</div>
+						</li>
+						<li>
+							<Compass size={20} stroke-width={1.9} aria-hidden="true" />
+							<div>
+								<span>Recommended Tour</span>
+								<strong>{post.tourLabel}</strong>
+							</div>
+						</li>
+					</ul>
+
+					<a
+						href={whatsappHref}
+						target="_blank"
+						rel="noopener noreferrer"
+						class="article-side-wa"
+					>
+						<svg
+							width="17"
+							height="17"
+							viewBox="0 0 24 24"
+							fill="currentColor"
+							aria-hidden="true"
+						>
+							<path d={siWhatsapp.path} />
+						</svg>
+						<span>Book via WhatsApp</span>
+					</a>
+				</div>
+			</aside>
+		</div>
+
+		<section class="blogs-shell" style="padding-bottom: 32px;" aria-label="More desert guides">
+			<div class="blogs-toolbar">
+				<h2 class="blogs-section-label">More Desert Guides</h2>
+			</div>
+			<div class="blogs-grid">
+				{relatedPosts.map((other) => (
+					<a href={`/blogs/${other.slug}`} class="blog-card">
+						<div class="blog-card__media">
+							<img
+								src={encodeURI(other.image)}
+								alt={other.alt}
+								width="640"
+								height="400"
+								loading="lazy"
+								decoding="async"
+							/>
+						</div>
+						<div class="blog-card__body">
+							<div class="post-meta">
+								<span>{other.category}</span>
+								<span class="post-meta__dot" aria-hidden="true">·</span>
+								<span class="post-meta__time">{other.readTime}</span>
+							</div>
+							<h3 class="blog-card__title">{other.title}</h3>
+							<p class="blog-card__excerpt">{other.excerpt}</p>
+							<span class="post-read-link">
+								<span>Read Guide</span>
+								<ArrowRight size={15} stroke-width={2.2} aria-hidden="true" />
+							</span>
+						</div>
+					</a>
+				))}
+			</div>
+		</section>
+
+		<CtaSection />
+	</main>
+
+	<Footer />
+</Layout>
