@@ -18,36 +18,6 @@ export interface BlogPost {
 
 export const blogPosts: BlogPost[] = [
 	{
-		slug: "best-time-for-dubai-desert-safari",
-		title: "Best Time of Year & Day for a Dubai Desert Safari",
-		excerpt:
-			"From crisp November–March evenings to golden-hour sunset slots, here is how to pick the ideal season and departure time for your desert trip.",
-		category: "Travel Tips",
-		readTime: "4 min read",
-		date: "November 2026",
-		image: "/images/blogs/best-time-desert-safari.jpg",
-		alt: "4x4 Land Cruiser on golden Dubai desert dunes at sunset",
-		featured: true,
-		tourHref: "/tours/desert-safari",
-		tourLabel: "Explore Desert Safari",
-		sections: [
-			{
-				heading: "Cooler Months: November to March",
-				paragraphs: [
-					"Between November and March, daytime temperatures in Dubai sit comfortably around 22°C to 28°C, and desert evenings cool down nicely under clear skies. This is peak season for evening desert safaris, open-air BBQ dinners, and longer buggy or quad sessions.",
-					"If you are traveling during these months, booking your slot a few days ahead ensures you get your preferred 4x4 hotel pickup window.",
-				],
-			},
-			{
-				heading: "Morning vs. Sunset Departures",
-				paragraphs: [
-					"Morning slots (around 8:00 AM – 9:00 AM) are ideal if you want cooler sand, softer morning light, and fewer convoys on the Lahbab red dunes—especially for self-drive Can-Am buggy rides and Yamaha Raptor 700R quad biking.",
-					"Sunset and evening safaris (afternoon pickup) give you dramatic golden-hour ridge photography followed by camel rides, henna painting, live BBQ dinner, and Belly Dance, Fire, and Tanura shows at camp.",
-				],
-			},
-		],
-	},
-	{
 		slug: "desert-safari-vs-premium-desert-safari",
 		title: "Desert Safari vs. Premium Desert Safari: Which Should You Book?",
 		excerpt:

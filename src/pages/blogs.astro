@@ -20,13 +20,11 @@ const blogsVideoMobile = optimizeCloudinaryVideo(blogsVideoRaw, {
 });
 const blogsVideoPoster = cloudinaryVideoPoster(blogsVideoRaw, 1280);
 
-const featuredPost = blogPosts.find((p) => p.featured) ?? blogPosts[0];
-const gridPosts = blogPosts.filter((p) => p.slug !== featuredPost.slug);
 const categories = ["All", "Desert Safari", "Buggy & Quad", "Travel Tips"];
 ---
 
 <Layout
-	title="Blogs & Desert Guides – NHS Tourism Dubai"
+	title="Blogs – NHS Tourism Dubai"
 	description="Read Dubai desert safari tips, buggy & quad biking guides, seasonal advice, and insider recommendations from NHS Tourism."
 	preloadImage={blogsVideoPoster || "/images/DesertSafari/1.webp"}
 >
@@ -62,7 +60,7 @@ const categories = ["All", "Desert Safari", "Buggy & Quad", "Travel Tips"];
 				<div class="blogs-hero__scrim" aria-hidden="true" />
 
 				<div class="blogs-hero__copy">
-					<h1 class="blogs-hero__title">Desert Guides &amp; Blogs</h1>
+					<h1 class="blogs-hero__title">Blogs</h1>
 					<p class="blogs-hero__sub">
 						Tips, routes, and insights for planning your Dubai desert safari and off-road ride.
 					</p>
@@ -89,69 +87,8 @@ const categories = ["All", "Desert Safari", "Buggy & Quad", "Travel Tips"];
 				</div>
 			</div>
 
-			<a
-				href={`/blogs/${featuredPost.slug}`}
-				class="featured-post"
-				data-category={featuredPost.category}
-			>
-				<div class="featured-post__media">
-					<img
-						src={encodeURI(featuredPost.image)}
-						alt={featuredPost.alt}
-						width="900"
-						height="560"
-						loading="eager"
-						decoding="async"
-					/>
-				</div>
-				<div class="featured-post__body">
-					<div class="post-meta">
-						<span>{featuredPost.category}</span>
-						<span class="post-meta__dot" aria-hidden="true">·</span>
-						<span class="post-meta__time">{featuredPost.readTime}</span>
-					</div>
-					<h3 class="featured-post__title">{featuredPost.title}</h3>
-					<p class="featured-post__excerpt">{featuredPost.excerpt}</p>
-					<span class="post-read-link">
-						<span>Read Full Guide</span>
-						<ArrowRight size={16} stroke-width={2.2} aria-hidden="true" />
-					</span>
-				</div>
-			</a>
-
 			<div class="blogs-grid" id="blogs-grid">
-				<a
-					href={`/blogs/${featuredPost.slug}`}
-					class="blog-card"
-					data-category={featuredPost.category}
-					data-featured-clone="true"
-					hidden
-				>
-					<div class="blog-card__media">
-						<img
-							src={encodeURI(featuredPost.image)}
-							alt={featuredPost.alt}
-							width="640"
-							height="400"
-							loading="lazy"
-							decoding="async"
-						/>
-					</div>
-					<div class="blog-card__body">
-						<div class="post-meta">
-							<span>{featuredPost.category}</span>
-							<span class="post-meta__dot" aria-hidden="true">·</span>
-							<span class="post-meta__time">{featuredPost.readTime}</span>
-						</div>
-						<h3 class="blog-card__title">{featuredPost.title}</h3>
-						<p class="blog-card__excerpt">{featuredPost.excerpt}</p>
-						<span class="post-read-link">
-							<span>Read Guide</span>
-							<ArrowRight size={15} stroke-width={2.2} aria-hidden="true" />
-						</span>
-					</div>
-				</a>
-				{gridPosts.map((post) => (
+				{blogPosts.map((post) => (
 					<a
 						href={`/blogs/${post.slug}`}
 						class="blog-card"
@@ -170,8 +107,6 @@ const categories = ["All", "Desert Safari", "Buggy & Quad", "Travel Tips"];
 						<div class="blog-card__body">
 							<div class="post-meta">
 								<span>{post.category}</span>
-								<span class="post-meta__dot" aria-hidden="true">·</span>
-								<span class="post-meta__time">{post.readTime}</span>
 							</div>
 							<h3 class="blog-card__title">{post.title}</h3>
 							<p class="blog-card__excerpt">{post.excerpt}</p>
@@ -228,7 +163,6 @@ const categories = ["All", "Desert Safari", "Buggy & Quad", "Travel Tips"];
 	const filterButtons = Array.from(
 		document.querySelectorAll<HTMLButtonElement>(".filter-pill"),
 	);
-	const featuredCard = document.querySelector<HTMLElement>(".featured-post");
 	const gridCards = Array.from(
 		document.querySelectorAll<HTMLElement>("#blogs-grid .blog-card"),
 	);
@@ -244,16 +178,8 @@ const categories = ["All", "Desert Safari", "Buggy & Quad", "Travel Tips"];
 				b.setAttribute("aria-pressed", String(active));
 			});
 
-			if (featuredCard) {
-				featuredCard.hidden = !isAll;
-			}
-
 			gridCards.forEach((card) => {
-				if (card.dataset.featuredClone === "true") {
-					card.hidden = isAll || card.dataset.category !== chosen;
-				} else {
-					card.hidden = !isAll && card.dataset.category !== chosen;
-				}
+				card.hidden = !isAll && card.dataset.category !== chosen;
 			});
 		});
 	});
