@@ -1,0 +1,467 @@
+---
+import "../styles/Contact.css";
+import Layout from "../layouts/Layout.astro";
+import Navbar from "../components/Navbar.astro";
+import Footer from "../components/Footer.astro";
+import { toursData } from "../data/tours";
+import { cloudinaryVideoPoster, optimizeCloudinaryVideo } from "../utils/media";
+import { WHATSAPP_NUMBER } from "../utils/whatsapp";
+import { allCountries } from "country-telephone-data";
+import { siWhatsapp } from "simple-icons";
+import {
+	ChevronDown,
+	Clock,
+	Globe,
+	Mail,
+	MapPin,
+	Phone,
+	Search,
+} from "@lucide/astro";
+
+const contactVideoRaw =
+	"https://res.cloudinary.com/dpqdendsm/video/upload/v1795784154/video_fgf1us.mp4";
+const contactVideoDesktop = optimizeCloudinaryVideo(contactVideoRaw, {
+	width: 1920,
+	quality: "auto:best",
+});
+const contactVideoMobile = optimizeCloudinaryVideo(contactVideoRaw, {
+	width: 960,
+	quality: "auto:good",
+});
+const contactVideoPoster = cloudinaryVideoPoster(contactVideoRaw, 1280);
+
+function isoToFlag(iso2: string): string {
+	return iso2
+		.toUpperCase()
+		.replace(/./g, (c) => String.fromCodePoint(127397 + c.charCodeAt(0)));
+}
+
+const countries = allCountries.map(
+	(c: { name: string; iso2: string; dialCode: string }) => ({
+		name: c.name.replace(/\s*\([^)]*\)/g, "").trim(),
+		iso2: c.iso2,
+		dialCode: `+${c.dialCode}`,
+		flag: isoToFlag(c.iso2),
+	}),
+);
+
+const uaeCountry = countries.find((c) => c.iso2 === "ae") ?? {
+	name: "United Arab Emirates",
+	iso2: "ae",
+	dialCode: "+971",
+	flag: "🇦🇪",
+};
+---
+
+<Layout
+	title="Contact Us – NHS Tourism Dubai | Instant WhatsApp Tour Booking"
+	description="Contact NHS Tourism Dubai at Hyatt Regency Deira for instant desert safari, dune buggy, quad biking, and camel ride bookings via WhatsApp, phone, or email."
+	preloadImage={contactVideoPoster || "/images/DesertSafari/1.webp"}
+>
+	<Navbar currentHref="/contact" />
+
+	<main class="contact-page">
+		<!-- Hero Banner (exact Home, About & Blogs Hero height, radius & Dubai typography) -->
+		<section class="contact-hero-wrap" aria-label="Contact NHS Tourism">
+			<div class="contact-hero">
+				<img
+					class="contact-hero__bg"
+					src={contactVideoPoster || "/images/DesertSafari/1.webp"}
+					alt=""
+					width="1600"
+					height="900"
+					fetchpriority="high"
+					decoding="sync"
+					aria-hidden="true"
+				/>
+				<video
+					id="contact-hero-video"
+					class="contact-hero__video"
+					data-desktop-src={contactVideoDesktop}
+					data-mobile-src={contactVideoMobile}
+					autoplay
+					muted
+					loop
+					playsinline
+					preload="auto"
+					poster={contactVideoPoster}
+					aria-hidden="true"
+				></video>
+				<div class="contact-hero__scrim" aria-hidden="true" />
+
+				<div class="contact-hero__copy">
+					<h1 class="contact-hero__title">Contact Us</h1>
+					<p class="contact-hero__sub">
+						Instant Dubai tour bookings, private group inquiries &amp; direct WhatsApp support.
+					</p>
+				</div>
+			</div>
+		</section>
+
+		<!-- 2-Column Contact Form + Sticky Office Info -->
+		<div class="contact-shell contact-grid">
+			<section class="contact-card" aria-labelledby="inquiry-heading">
+				<h2 id="inquiry-heading" class="contact-section-label">
+					Send an Inquiry
+				</h2>
+				<p class="contact-lead">
+					Share your preferred date, tour, and pickup details—your message opens directly in
+					WhatsApp with our Dubai team.
+				</p>
+
+				<form
+					class="contact-form"
+					id="contact-form"
+					data-wa-number={WHATSAPP_NUMBER}
+				>
+					<div class="c-form-row">
+						<label for="contact-name" class="c-row-label">
+							Full Name
+						</label>
+						<input
+							type="text"
+							id="contact-name"
+							class="c-row-control"
+							placeholder="Your name"
+							required
+						/>
+					</div>
+
+					<div class="c-form-row">
+						<label for="contact-phone" class="c-row-label">
+							WhatsApp / Phone
+						</label>
+						<div class="c-phone-field">
+							<div class="c-country-picker" id="c-country-picker">
+								<button
+									type="button"
+									class="c-country-trigger"
+									id="c-country-trigger"
+									aria-haspopup="listbox"
+									aria-expanded="false"
+								>
+									<span id="c-selected-flag">{uaeCountry.flag}</span>
+									<span id="c-selected-dial">{uaeCountry.dialCode}</span>
+									<ChevronDown size={14} stroke-width={2.2} aria-hidden="true" />
+								</button>
+
+								<div class="c-country-dropdown" id="c-country-dropdown" hidden>
+									<div class="c-country-search-wrap">
+										<Search size={14} stroke-width={2} aria-hidden="true" />
+										<input
+											type="search"
+											id="c-country-search"
+											class="c-country-search"
+											placeholder="Search country or code..."
+											autocomplete="off"
+										/>
+									</div>
+									<ul class="c-country-list" id="c-country-list" role="listbox">
+										{countries.map((c) => (
+											<li
+												role="option"
+												class={`c-country-option ${c.iso2 === uaeCountry.iso2 ? "is-selected" : ""}`}
+												data-name={c.name.toLowerCase()}
+												data-iso={c.iso2.toLowerCase()}
+												data-dial={c.dialCode}
+												data-flag={c.flag}
+											>
+												<span class="c-flag">{c.flag}</span>
+												<span class="c-name">{c.name}</span>
+												<span class="c-dial">({c.dialCode})</span>
+											</li>
+										))}
+									</ul>
+								</div>
+							</div>
+
+							<input
+								type="tel"
+								id="contact-phone"
+								class="c-phone-input"
+								placeholder="50 123 4567"
+								required
+							/>
+						</div>
+					</div>
+
+					<div class="c-form-row">
+						<label for="contact-email" class="c-row-label">
+							Email (Optional)
+						</label>
+						<input
+							type="email"
+							id="contact-email"
+							class="c-row-control"
+							placeholder="you@example.com"
+						/>
+					</div>
+
+					<div class="c-form-row">
+						<label for="contact-tour" class="c-row-label">
+							Tour / Subject
+						</label>
+						<select id="contact-tour" class="c-row-control">
+							<option value="General Inquiry">General Inquiry</option>
+							{toursData.map((t) => (
+								<option value={t.title}>{t.title}</option>
+							))}
+							<option value="Private Group / Corporate Event">
+								Private Group / Corporate Event
+							</option>
+						</select>
+					</div>
+
+					<div class="c-form-row">
+						<label for="contact-date" class="c-row-label">
+							Preferred Date
+						</label>
+						<input type="date" id="contact-date" class="c-row-control" />
+					</div>
+
+					<div class="c-form-row c-form-row--textarea">
+						<label for="contact-message" class="c-row-label">
+							Message / Hotel Pickup
+						</label>
+						<textarea
+							id="contact-message"
+							class="c-row-control"
+							placeholder="Number of guests, Dubai hotel/location, or any questions..."
+							required
+						></textarea>
+					</div>
+
+					<button type="submit" class="book-btn">
+						<svg
+							width="18"
+							height="18"
+							viewBox="0 0 24 24"
+							fill="currentColor"
+							aria-hidden="true"
+						>
+							<path d={siWhatsapp.path} />
+						</svg>
+						<span>Book Now on WhatsApp</span>
+					</button>
+				</form>
+			</section>
+
+			<aside class="contact-side" aria-label="NHS Tourism Dubai office details">
+				<div class="contact-side-box">
+					<h2 class="contact-section-label">Dubai Office</h2>
+					<ul class="contact-info-list">
+						<li>
+							<MapPin size={21} stroke-width={1.9} aria-hidden="true" />
+							<div>
+								<span>Address</span>
+								<strong>Office Hyatt Regency Deira, Dubai</strong>
+							</div>
+						</li>
+						<li>
+							<Phone size={21} stroke-width={1.9} aria-hidden="true" />
+							<div>
+								<span>Phone &amp; WhatsApp</span>
+								<a href="tel:+971559607765">+971 55 960 7765</a>
+								<a href="tel:+971569269661">+971 56 926 9661</a>
+							</div>
+						</li>
+						<li>
+							<Mail size={21} stroke-width={1.9} aria-hidden="true" />
+							<div>
+								<span>Email</span>
+								<a href="mailto:nhstourism@gmail.com">nhstourism@gmail.com</a>
+							</div>
+						</li>
+						<li>
+							<Clock size={21} stroke-width={1.9} aria-hidden="true" />
+							<div>
+								<span>Daily Tours</span>
+								<strong>Sunrise, Morning &amp; Sunset Slots</strong>
+							</div>
+						</li>
+						<li>
+							<Globe size={21} stroke-width={1.9} aria-hidden="true" />
+							<div>
+								<span>Languages</span>
+								<strong>English, Arabic, Hindi</strong>
+							</div>
+						</li>
+					</ul>
+				</div>
+
+				<div class="contact-map-box">
+					<iframe
+						class="contact-map-frame"
+						title="NHS Tourism Office Location – Hyatt Regency Deira, Dubai"
+						src="https://maps.google.com/maps?q=Hyatt+Regency+Dubai+Deira&t=&z=14&ie=UTF8&iwloc=&output=embed"
+						loading="lazy"
+						referrerpolicy="no-referrer-when-downgrade"
+					></iframe>
+				</div>
+			</aside>
+		</div>
+	</main>
+
+	<Footer />
+</Layout>
+
+<script>
+	const contactVideo = document.getElementById(
+		"contact-hero-video",
+	) as HTMLVideoElement | null;
+	if (contactVideo) {
+		const saveData = (
+			navigator as unknown as { connection?: { saveData?: boolean } }
+		).connection?.saveData;
+		const reducedMotion = window.matchMedia(
+			"(prefers-reduced-motion: reduce)",
+		).matches;
+
+		if (!saveData && !reducedMotion) {
+			const targetSrc =
+				window.innerWidth >= 900
+					? contactVideo.dataset.desktopSrc
+					: contactVideo.dataset.mobileSrc;
+			if (targetSrc && !contactVideo.getAttribute("src")) {
+				contactVideo.src = targetSrc;
+			}
+			const markReady = () => contactVideo.classList.add("is-ready");
+			if (contactVideo.readyState >= 2) {
+				markReady();
+			} else {
+				contactVideo.addEventListener("loadeddata", markReady, {
+					once: true,
+				});
+				contactVideo.addEventListener("playing", markReady, {
+					once: true,
+				});
+			}
+		}
+	}
+
+	const picker = document.getElementById("c-country-picker");
+	const trigger = document.getElementById("c-country-trigger");
+	const dropdown = document.getElementById("c-country-dropdown");
+	const searchInput = document.getElementById(
+		"c-country-search",
+	) as HTMLInputElement | null;
+	const countryList = document.getElementById("c-country-list");
+	const selectedFlagEl = document.getElementById("c-selected-flag");
+	const selectedDialEl = document.getElementById("c-selected-dial");
+	let activeDial = selectedDialEl?.textContent?.trim() || "+971";
+
+	const countryAliases: Record<string, string> = {
+		usa: "united states",
+		uk: "united kingdom",
+		uae: "united arab emirates",
+		ksa: "saudi arabia",
+	};
+
+	if (picker && trigger && dropdown && countryList) {
+		const options = Array.from(
+			countryList.querySelectorAll<HTMLElement>(".c-country-option"),
+		);
+
+		const toggleDropdown = (open?: boolean) => {
+			const next = open ?? dropdown.hidden;
+			dropdown.hidden = !next;
+			trigger.setAttribute("aria-expanded", String(next));
+			if (next && searchInput) {
+				searchInput.value = "";
+				options.forEach((o) => (o.hidden = false));
+				setTimeout(() => searchInput.focus(), 10);
+			}
+		};
+
+		trigger.addEventListener("click", (e) => {
+			e.stopPropagation();
+			toggleDropdown();
+		});
+
+		searchInput?.addEventListener("input", () => {
+			const raw = searchInput.value.trim().toLowerCase();
+			const q = countryAliases[raw] || raw;
+			options.forEach((opt) => {
+				const name = opt.dataset.name || "";
+				const iso = opt.dataset.iso || "";
+				const dial = opt.dataset.dial || "";
+				const match =
+					!q ||
+					name.includes(q) ||
+					iso.includes(raw) ||
+					dial.includes(raw);
+				opt.hidden = !match;
+			});
+		});
+
+		options.forEach((opt) => {
+			opt.addEventListener("click", () => {
+				options.forEach((o) => o.classList.remove("is-selected"));
+				opt.classList.add("is-selected");
+				activeDial = opt.dataset.dial || "+971";
+				if (selectedFlagEl)
+					selectedFlagEl.textContent = opt.dataset.flag || "🇦🇪";
+				if (selectedDialEl) selectedDialEl.textContent = activeDial;
+				toggleDropdown(false);
+			});
+		});
+
+		document.addEventListener("click", (e) => {
+			if (!picker.contains(e.target as Node)) {
+				toggleDropdown(false);
+			}
+		});
+	}
+
+	const contactForm = document.getElementById(
+		"contact-form",
+	) as HTMLFormElement | null;
+	const dateInput = document.getElementById(
+		"contact-date",
+	) as HTMLInputElement | null;
+
+	if (dateInput) {
+		const today = new Date().toISOString().split("T")[0];
+		dateInput.min = today;
+	}
+
+	contactForm?.addEventListener("submit", (e) => {
+		e.preventDefault();
+		const waNumber = contactForm.dataset.waNumber || "971559607765";
+		const name = (
+			document.getElementById("contact-name") as HTMLInputElement | null
+		)?.value.trim();
+		const phone = (
+			document.getElementById("contact-phone") as HTMLInputElement | null
+		)?.value.trim();
+		const email = (
+			document.getElementById("contact-email") as HTMLInputElement | null
+		)?.value.trim();
+		const tour = (
+			document.getElementById("contact-tour") as HTMLSelectElement | null
+		)?.value;
+		const rawDate = dateInput?.value || "";
+		const message = (
+			document.getElementById("contact-message") as HTMLTextAreaElement | null
+		)?.value.trim();
+
+		const lines = [
+			"Hello NHS Tourism!",
+			"",
+			"New Contact Inquiry:",
+			`- Name: ${name || "Guest"}`,
+			`- Phone: ${activeDial} ${phone || ""}`.trim(),
+			...(email ? [`- Email: ${email}`] : []),
+			`- Tour / Subject: ${tour || "General Inquiry"}`,
+			...(rawDate ? [`- Preferred Date: ${rawDate}`] : []),
+			"",
+			`Message: ${message || ""}`,
+		];
+
+		window.open(
+			`https://wa.me/${waNumber}?text=${encodeURIComponent(lines.join("\r\n"))}`,
+			"_blank",
+			"noopener,noreferrer",
+		);
+	});
+</script>
