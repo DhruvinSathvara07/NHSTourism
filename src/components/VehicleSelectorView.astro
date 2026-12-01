@@ -1,0 +1,87 @@
+---
+import "../styles/FeaturedTours.css";
+import Layout from "../layouts/Layout.astro";
+import Navbar from "./Navbar.astro";
+import BookNowButton from "./BookNowButton.astro";
+import Reviews from "./Reviews.astro";
+import Footer from "./Footer.astro";
+import type { TourItem } from "../data/tours";
+
+interface Props {
+	tour: TourItem;
+}
+
+const { tour } = Astro.props;
+const vehicles = tour.vehicles ?? [];
+---
+
+<Layout
+	title={`Select Your Vehicle – ${tour.title} | NHS Tourism Dubai`}
+	description={`Choose your ${tour.title} vehicle in Dubai with NHS Tourism. Compare options and book online in seconds.`}
+	preloadImage={encodeURI(vehicles[0]?.images[0]?.src ?? tour.heroImage)}
+>
+	<Navbar />
+
+	<main>
+		<section
+			class="services"
+			style="padding-top: clamp(32px, 4vw, 56px);"
+			aria-labelledby="vehicle-select-heading"
+		>
+			<div class="services__container">
+				<div class="sv-head">
+					<h1 id="vehicle-select-heading" class="services__title">
+						Select Your <span class="accent">Vehicle</span>
+					</h1>
+					<p class="services__subtitle">
+						{tour.title}: {tour.subtitle}
+					</p>
+				</div>
+
+				<div class="services__grid">
+					{vehicles.map((v, idx) => {
+						const cardImg = v.images[0]?.src ?? tour.heroImage;
+						const cardAlt = v.images[0]?.alt ?? `${tour.title} - ${v.label}`;
+						return (
+							<a
+								href={`/tours/${tour.slug}/${v.id}/`}
+								class="tour-tile"
+								aria-label={`Select ${v.label} - AED ${v.price}`}
+							>
+								<img
+									src={encodeURI(cardImg)}
+									alt={cardAlt}
+									width="760"
+									height="480"
+									loading={idx < 2 ? "eager" : "lazy"}
+									decoding="async"
+									class="tour-tile__img"
+								/>
+								<div class="tour-tile__scrim" aria-hidden="true" />
+
+								<div class="tour-tile__top">
+									<span class="tour-tile__price">
+										{v.originalPrice && v.originalPrice > v.price && (
+											<s class="tour-tile__price-old">
+												AED {v.originalPrice.toLocaleString("en-US")}
+											</s>
+										)}
+										<span>AED {v.price.toLocaleString("en-US")}</span>
+									</span>
+								</div>
+
+								<div class="tour-tile__bottom">
+									<h2 class="tour-tile__title">{v.label}</h2>
+									<BookNowButton label="Book Now" asSpan={true} />
+								</div>
+							</a>
+						);
+					})}
+				</div>
+			</div>
+		</section>
+	</main>
+
+	<Reviews />
+	<Footer />
+</Layout>

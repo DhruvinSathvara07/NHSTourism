@@ -156,7 +156,6 @@
 .about-story-block+.about-story-block {
 	margin-top: clamp(28px, 3.2vw, 42px);
 	padding-top: clamp(24px, 2.8vw, 36px);
-	border-top: 1px solid var(--border-subtle, rgba(27, 39, 50, 0.09));
 }
 
 /* Serpentine S-Curve Timeline for Our Standards (seamless bold SVG S-curve) */
@@ -183,20 +182,20 @@
 	display: grid;
 	grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
 	align-items: center;
-	gap: clamp(24px, 3.5vw, 52px);
-	padding: clamp(26px, 3vw, 38px);
+	gap: clamp(28px, 3.8vw, 56px);
+	padding: clamp(32px, 3.6vw, 46px) clamp(40px, 4.5vw, 60px);
 }
 
 .standard-row + .standard-row {
-	margin-top: -8px;
+	margin-top: -14px;
 }
 
 .standard-row:nth-child(odd) {
-	padding-left: clamp(26px, 3vw, 38px);
+	padding-left: clamp(44px, 5vw, 68px);
 }
 
 .standard-row:nth-child(even) {
-	padding-right: clamp(26px, 3vw, 38px);
+	padding-right: clamp(44px, 5vw, 68px);
 }
 
 .standard-row:nth-child(even) .standard-media {
@@ -240,6 +239,12 @@
 	align-items: flex-start;
 	gap: 10px;
 	padding: 6px clamp(4px, 1.5vw, 18px);
+	transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1), opacity 360ms ease;
+}
+
+.standard-row.is-active .standard-content {
+	transform: translateY(0);
+	opacity: 1;
 }
 
 .standard-icon-box {
@@ -284,10 +289,10 @@
 	.standard-row:nth-child(even) {
 		grid-template-columns: minmax(0, 1fr);
 		gap: 16px;
-		padding: 16px;
+		padding: 18px;
 		margin-top: 0;
-		border: 1px solid rgba(27, 39, 50, 0.14);
-		border-radius: 18px;
+		border: 3px solid var(--ink, #1b2732);
+		border-radius: 24px;
 		background: var(--cream-white, #fffdf8);
 	}
 
@@ -305,7 +310,6 @@
 /* Horizontal Company Details Cards Row */
 .company-cards-section {
 	padding-top: clamp(24px, 2.8vw, 36px);
-	border-top: 1px solid var(--border-subtle, rgba(27, 39, 50, 0.09));
 }
 
 .company-cards-head {

@@ -1,0 +1,36 @@
+---
+import TourBookingView from "../../../components/TourBookingView.astro";
+import { toursData, type TourItem } from "../../../data/tours";
+
+export function getStaticPaths() {
+	const paths: Array<{
+		params: { slug: string; vehicle: string };
+		props: { tour: TourItem; vehicleId: string };
+	}> = [];
+
+	for (const tour of toursData) {
+		if (
+			(tour.slug === "buggy-rides" || tour.slug === "quad-biking") &&
+			tour.vehicles
+		) {
+			for (const v of tour.vehicles) {
+				paths.push({
+					params: { slug: tour.slug, vehicle: v.id },
+					props: { tour, vehicleId: v.id },
+				});
+			}
+		}
+	}
+
+	return paths;
+}
+
+interface Props {
+	tour: TourItem;
+	vehicleId: string;
+}
+
+const { tour, vehicleId } = Astro.props;
+---
+
+<TourBookingView tour={tour} initialVehicleId={vehicleId} />

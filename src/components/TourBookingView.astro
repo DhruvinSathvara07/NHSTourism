@@ -1,0 +1,1457 @@
+---
+import "../styles/TourDetail.css";
+import Layout from "../layouts/Layout.astro";
+import Navbar from "./Navbar.astro";
+import FaqSection from "./FaqSection.astro";
+import Reviews from "./Reviews.astro";
+import Footer from "./Footer.astro";
+import { toursData, type TourItem } from "../data/tours";
+import { allCountries } from "country-telephone-data";
+import {
+	cloudinaryVideoPoster,
+	optimizeCloudinaryVideo,
+} from "../utils/media";
+import {
+	Check,
+	ChevronDown,
+	ChevronLeft,
+	ChevronRight,
+	Clock,
+	Compass,
+	Flame,
+	Globe,
+	Search,
+	Tag,
+	Users,
+	UserCheck,
+	X,
+} from "@lucide/astro";
+import { siWhatsapp } from "simple-icons";
+
+interface Props {
+	tour: TourItem;
+	initialVehicleId?: string;
+}
+
+const { tour, initialVehicleId } = Astro.props;
+const otherTours = toursData.filter((t) => t.slug !== tour.slug);
+const defaultVehicle =
+	(initialVehicleId
+		? tour.vehicles?.find((v) => v.id === initialVehicleId)
+		: undefined) ?? tour.vehicles?.[0];
+const initialPrice = defaultVehicle ? defaultVehicle.price : tour.basePrice;
+const initialOriginalPrice = defaultVehicle
+	? defaultVehicle.originalPrice
+	: tour.originalPrice;
+
+const tourVideos = defaultVehicle?.videos?.length
+	? defaultVehicle.videos
+	: tour.videos?.length
+		? tour.videos
+		: [
+				"https://res.cloudinary.com/dpqdendsm/video/upload/v1795784154/video_fgf1us.mp4",
+			];
+
+const serializedVehicles = tour.vehicles?.map((v) => ({
+	...v,
+	videoSlides: (v.videos ?? []).map((vUrl) => ({
+		src: optimizeCloudinaryVideo(vUrl, {
+			width: 640,
+			quality: "auto:eco",
+		}),
+		poster: cloudinaryVideoPoster(vUrl, 640),
+	})),
+}));
+
+type MediaSlide =
+	| { kind: "image"; src: string; alt: string; imgIdx: number }
+	| {
+			kind: "video";
+			src: string;
+			srcMobile: string;
+			poster: string;
+			posterMobile: string;
+	  };
+
+// Interleave: start with 2 car/tour images, then 1 video every 2 images
+const mediaSlides: MediaSlide[] = [];
+let vCursor = 0;
+(defaultVehicle?.images ?? tour.images).forEach((img, idx) => {
+	mediaSlides.push({
+		kind: "image",
+		src: img.src,
+		alt: img.alt,
+		imgIdx: idx,
+	});
+	if ((idx + 1) % 2 === 0 && vCursor < tourVideos.length) {
+		const vUrl = tourVideos[vCursor++];
+		mediaSlides.push({
+			kind: "video",
+			src: optimizeCloudinaryVideo(vUrl, {
+				width: 640,
+				quality: "auto:eco",
+			}),
+			srcMobile: optimizeCloudinaryVideo(vUrl, {
+				width: 480,
+				quality: "auto:eco",
+			}),
+			poster: cloudinaryVideoPoster(vUrl, 640),
+			posterMobile: cloudinaryVideoPoster(vUrl, 400, 360),
+		});
+	}
+});
+while (vCursor < tourVideos.length) {
+	const vUrl = tourVideos[vCursor++];
+	mediaSlides.push({
+		kind: "video",
+		src: optimizeCloudinaryVideo(vUrl, {
+			width: 640,
+			quality: "auto:eco",
+		}),
+		srcMobile: optimizeCloudinaryVideo(vUrl, {
+			width: 480,
+			quality: "auto:eco",
+		}),
+		poster: cloudinaryVideoPoster(vUrl, 640),
+		posterMobile: cloudinaryVideoPoster(vUrl, 400, 360),
+	});
+}
+const firstVideoIdx = mediaSlides.findIndex((s) => s.kind === "video");
+const rawFirstSrc =
+	defaultVehicle?.images[0]?.src ?? tour.images[0]?.src ?? tour.heroImage;
+const firstPreloadImage = encodeURI(
+	rawFirstSrc === "/images/DesertSafari/1.webp"
+		? "/images/opt/hero-640w.webp"
+		: rawFirstSrc,
+);
+
+function isoToFlag(iso2: string): string {
+	return iso2
+		.toUpperCase()
+		.replace(/./g, (c) => String.fromCodePoint(127397 + c.charCodeAt(0)));
+}
+
+const countries = allCountries.map(
+	(c: { name: string; iso2: string; dialCode: string }) => ({
+		name: c.name.replace(/\s*\([^)]*\)/g, "").trim(),
+		iso2: c.iso2,
+		dialCode: `+${c.dialCode}`,
+		flag: isoToFlag(c.iso2),
+	}),
+);
+
+const uaeCountry = countries.find((c) => c.iso2 === "ae") ?? {
+	name: "United Arab Emirates",
+	iso2: "ae",
+	dialCode: "+971",
+	flag: "🇦🇪",
+};
+
+const seoTitle =
+	tour.slug === "camel-ride"
+		? "#1 Camel Ride in Dubai Desert Safari | AED 35 for 15 Mins – NHS Tourism"
+		: `${tour.title} – NHS Tourism Dubai`;
+
+const seoDescription =
+	tour.slug === "camel-ride"
+		? "Book the #1 Camel Ride in Dubai Desert Safari for just AED 35 per person (15 minutes). Enjoy scenic red-dune camel trekking, Bedouin hospitality, photo stops & instant booking with NHS Tourism."
+		: `${tour.title}: ${tour.subtitle}. Starting at ${tour.priceDisplay}. Book now with NHS Tourism Dubai.`;
+
+const jsonLd = {
+	"@context": "https://schema.org",
+	"@type": "TouristTrip",
+	name: `${tour.title} – Dubai Desert Safari | NHS Tourism`,
+	description: seoDescription,
+	touristType: tour.tourType,
+	image: encodeURI(tour.heroImage),
+	provider: {
+		"@type": "TourOperator",
+		name: "NHS Tourism",
+	},
+	offers: {
+		"@type": "Offer",
+		price: initialPrice,
+		priceCurrency: "AED",
+		availability: "https://schema.org/InStock",
+	},
+};
+---
+
+<Layout
+	title={seoTitle}
+	description={seoDescription}
+	preloadImage={firstPreloadImage}
+>
+	<script
+		type="application/ld+json"
+		slot="head"
+		set:html={JSON.stringify(jsonLd)}
+	/>
+	<Navbar />
+
+	<main class="tour-page">
+		<!-- Top Full-Width Auto-Sliding & Draggable Media Strip (Video + Images) -->
+		<section
+			class="top-slider-wrap"
+			aria-label={`${tour.title} media gallery`}
+		>
+			<button
+				type="button"
+				class="slider-arrow slider-arrow--prev"
+				id="tour-slider-prev"
+				aria-label="Previous slide"
+			>
+				<ChevronLeft size={22} stroke-width={2.4} aria-hidden="true" />
+			</button>
+
+			<div
+				id="tour-media-stage"
+				class="top-slider-stage"
+				role="region"
+				aria-label="Tour photos and video"
+			>
+				<div class="top-slider-track" id="top-slider-track">
+					{[0, 1].map((dupIdx) =>
+						mediaSlides.map((slide, sIdx) =>
+							slide.kind === "video" ? (
+								<div
+									class="top-slide top-slide--video"
+									aria-hidden={
+										dupIdx === 1 ? "true" : undefined
+									}
+								>
+									{slide.poster && (
+										<picture>
+											<source
+												media="(max-width: 640px)"
+												srcset={slide.posterMobile}
+											/>
+											<img
+												class="video-poster"
+												src={slide.poster}
+												alt=""
+												width="900"
+												height="600"
+												loading={
+													dupIdx === 0 && sIdx <= 3
+														? "eager"
+														: "lazy"
+												}
+												decoding="async"
+												draggable="false"
+												aria-hidden="true"
+											/>
+										</picture>
+									)}
+									<video
+										data-src={slide.src}
+										data-src-mobile={slide.srcMobile}
+										data-first-video={
+											dupIdx === 0 && sIdx === firstVideoIdx
+												? "true"
+												: undefined
+										}
+										muted
+										loop
+										playsinline
+										preload="none"
+										aria-hidden="true"
+									/>
+								</div>
+							) : (
+								<div
+									class="top-slide"
+									data-slide-idx={slide.imgIdx}
+									aria-hidden={
+										dupIdx === 1 ? "true" : undefined
+									}
+								>
+									<img
+										src={encodeURI(slide.src)}
+										srcset={
+											slide.src === "/images/DesertSafari/1.webp"
+												? "/images/opt/hero-640w.webp 640w, /images/DesertSafari/1.webp 1280w"
+												: undefined
+										}
+										sizes={
+											slide.src === "/images/DesertSafari/1.webp"
+												? "(max-width: 640px) 84vw, 42vw"
+												: undefined
+										}
+										alt={dupIdx === 0 ? slide.alt : ""}
+										width="900"
+										height="600"
+										loading={
+											dupIdx === 0 && slide.imgIdx < 2
+												? "eager"
+												: "lazy"
+										}
+										fetchpriority={
+											dupIdx === 0 && slide.imgIdx === 0
+												? "high"
+												: undefined
+										}
+										decoding={dupIdx === 0 && slide.imgIdx === 0 ? "sync" : "async"}
+										draggable="false"
+									/>
+								</div>
+							),
+						),
+					)}
+				</div>
+			</div>
+
+			<button
+				type="button"
+				class="slider-arrow slider-arrow--next"
+				id="tour-slider-next"
+				aria-label="Next slide"
+			>
+				<ChevronRight size={22} stroke-width={2.4} aria-hidden="true" />
+			</button>
+		</section>
+
+		<!-- Summary Header Strip -->
+		<section class="summary-bar">
+			<div class="shell summary-bar__inner">
+				<h1 class="tour-title">{tour.title}</h1>
+
+				<div class="summary-bar__specs">
+					<div class="spec-item">
+						<Tag size={26} stroke-width={2} aria-hidden="true" />
+						<div>
+							<span class="spec-label">From</span>
+							<strong class="spec-value" id="summary-price">
+								AED {initialPrice.toLocaleString("en-US")}
+							</strong>
+						</div>
+					</div>
+					{(defaultVehicle?.duration || tour.duration) && (
+						<div class="spec-item">
+							<Clock
+								size={26}
+								stroke-width={2}
+								aria-hidden="true"
+							/>
+							<div>
+								<span class="spec-label">Duration</span>
+								<strong
+									class="spec-value"
+									id="summary-duration"
+								>
+									{defaultVehicle?.duration ?? tour.duration}
+								</strong>
+							</div>
+						</div>
+					)}
+					{tour.tourType && (
+						<div class="spec-item">
+							<Compass
+								size={26}
+								stroke-width={2}
+								aria-hidden="true"
+							/>
+							<div>
+								<span class="spec-label">Tour Type</span>
+								<strong class="spec-value">{tour.tourType}</strong>
+							</div>
+						</div>
+					)}
+				</div>
+			</div>
+		</section>
+
+		<!-- Main 2-Column Editorial Content -->
+		<div class="shell content-grid">
+			<!-- Left Main Column: Booking Box + Tour Information -->
+			<div class="main-col">
+				<section class="booking-card" aria-labelledby="booking-heading">
+					<h2 id="booking-heading" class="section-label">
+						Booking Tour
+					</h2>
+
+					<form
+						class="booking-form"
+						id="booking-form"
+						data-tour-title={tour.title}
+						data-base-price={initialPrice}
+						data-original-price={initialOriginalPrice ?? 0}
+						data-vehicles={
+							serializedVehicles
+								? JSON.stringify(serializedVehicles)
+								: ""
+						}
+					>
+						<div class="form-row">
+							<label for="tour-date" class="row-label">
+								Date
+							</label>
+							<input
+								type="date"
+								id="tour-date"
+								class="row-control"
+								required
+							/>
+						</div>
+
+						{tour.vehicles && (
+							<div class="form-row">
+								<label for="vehicle-select" class="row-label">
+									{tour.slug === "buggy-rides"
+										? "Seater"
+										: "Package"}
+								</label>
+								<select id="vehicle-select" class="row-control">
+									{tour.vehicles.map((v) => (
+										<option
+											value={v.id}
+											selected={v.id === defaultVehicle?.id}
+										>
+											{v.label}
+										</option>
+									))}
+								</select>
+							</div>
+						)}
+
+						<div class="form-row">
+							<label for="tour-time" class="row-label">
+								Preferred Time
+							</label>
+							<input
+								type="time"
+								id="tour-time"
+								class="row-control"
+								value="09:00"
+								required
+							/>
+						</div>
+
+						<div class="form-row">
+							<label for="adults-select" class="row-label">
+								Adults
+							</label>
+							<select
+								id="adults-select"
+								class="row-control"
+								aria-label="Number of adults"
+							>
+								{[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((n) => (
+									<option value={n} selected={n === 1}>
+										{n}
+									</option>
+								))}
+							</select>
+						</div>
+
+						<div class="form-row">
+							<label for="children-select" class="row-label">
+								Children
+							</label>
+							<select
+								id="children-select"
+								class="row-control"
+								aria-label="Number of children"
+							>
+								{[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((n) => (
+									<option value={n} selected={n === 0}>
+										{n}
+									</option>
+								))}
+							</select>
+						</div>
+
+						<div class="form-row">
+							<label for="contact-phone" class="row-label">
+								Contact Number
+							</label>
+							<div class="phone-field">
+								<div class="country-picker" id="country-picker">
+									<button
+										type="button"
+										class="country-trigger"
+										id="country-trigger"
+										aria-haspopup="listbox"
+										aria-expanded="false"
+									>
+										<span id="selected-flag">
+											{uaeCountry.flag}
+										</span>
+										<span id="selected-dial">
+											{uaeCountry.dialCode}
+										</span>
+										<ChevronDown
+											size={14}
+											stroke-width={2.2}
+											aria-hidden="true"
+										/>
+									</button>
+
+									<div
+										class="country-dropdown"
+										id="country-dropdown"
+										hidden
+									>
+										<div class="country-search-wrap">
+											<Search
+												size={14}
+												stroke-width={2}
+												aria-hidden="true"
+											/>
+											<input
+												type="search"
+												id="country-search"
+												class="country-search"
+												placeholder="Search country or code..."
+												autocomplete="off"
+											/>
+										</div>
+										<ul
+											class="country-list"
+											id="country-list"
+											role="listbox"
+										>
+											{countries.map((c) => (
+												<li
+													role="option"
+													class={`country-option ${c.iso2 === uaeCountry.iso2 ? "is-selected" : ""}`}
+													data-name={c.name.toLowerCase()}
+													data-iso={c.iso2.toLowerCase()}
+													data-dial={c.dialCode}
+													data-flag={c.flag}
+												>
+													<span class="c-flag">
+														{c.flag}
+													</span>
+													<span class="c-name">
+														{c.name}
+													</span>
+													<span class="c-dial">
+														({c.dialCode})
+													</span>
+												</li>
+											))}
+										</ul>
+									</div>
+								</div>
+
+								<input
+									type="tel"
+									id="contact-phone"
+									class="phone-input"
+									placeholder="50 123 4567"
+									required
+								/>
+							</div>
+						</div>
+
+						<div class="form-total-row">
+							<span class="total-label">Total</span>
+							<div class="total-values">
+								<s
+									class="total-strike"
+									id="live-original-price"
+									hidden={
+										!(
+											initialOriginalPrice &&
+											initialOriginalPrice > initialPrice
+										)
+									}
+								>
+									AED{" "}
+									{(initialOriginalPrice ?? 0).toLocaleString(
+										"en-US",
+									)}
+								</s>
+								<strong class="total-amount" id="live-price">
+									AED {initialPrice.toLocaleString("en-US")}
+								</strong>
+							</div>
+						</div>
+
+						<button type="submit" class="book-btn">
+							<svg
+								width="18"
+								height="18"
+								viewBox="0 0 24 24"
+								fill="currentColor"
+								aria-hidden="true"
+							>
+								<path d={siWhatsapp.path} />
+							</svg>
+							<span>Book Now on WhatsApp</span>
+						</button>
+					</form>
+				</section>
+
+				<!-- Scrollable Tour Description & Details -->
+				<article class="editorial-body">
+					<div class="body-block" id="dynamic-overview">
+						<h2 class="body-heading">About This Experience</h2>
+						{(defaultVehicle?.overview ?? tour.overview).map(
+							(para) => (
+								<p class="body-copy">{para}</p>
+							),
+						)}
+					</div>
+
+					<!-- Framed Luxury Menu-Style Included / Excluded -->
+					<div class="body-block">
+						<div class="menu-card">
+							<div class="menu-card__inner">
+								<div class="menu-card__header">
+									<span class="menu-card__kicker">
+										INCLUDED / EXCLUDED
+									</span>
+									<div
+										class="menu-card__divider"
+										aria-hidden="true"
+									>
+										<span></span>
+										<i>◆</i>
+										<span></span>
+									</div>
+								</div>
+
+								<div class="menu-card__cols">
+									<div class="menu-card__col">
+										<span class="menu-card__sub">
+											WHAT IS INCLUDED
+										</span>
+										<ul
+											class="inc-list"
+											id="dynamic-included"
+										>
+											{(
+												defaultVehicle?.included ??
+												tour.included
+											).map((item) => (
+												<li>
+													<Check
+														size={17}
+														stroke-width={2.5}
+														aria-hidden="true"
+													/>
+													<span>{item}</span>
+												</li>
+											))}
+										</ul>
+									</div>
+
+									<div class="menu-card__col">
+										<span class="menu-card__sub">
+											EXCLUDED
+										</span>
+										<ul class="exc-list">
+											{tour.excluded.map((item) => (
+												<li>
+													<X
+														size={17}
+														stroke-width={2.5}
+														aria-hidden="true"
+													/>
+													<span>{item}</span>
+												</li>
+											))}
+										</ul>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+
+					<!-- Dynamic Vehicle / Tour Sections -->
+					<div class="dynamic-sections" id="dynamic-sections">
+						{(defaultVehicle?.sections ?? tour.sections).map(
+							(sec) => (
+								<div class="body-block">
+									<h3 class="body-heading">{sec.heading}</h3>
+									{sec.paragraphs.map((para) => (
+										<p class="body-copy">{para}</p>
+									))}
+								</div>
+							),
+						)}
+					</div>
+
+					<!-- Inline Reading-Flow Book Now CTA -->
+					<div class="inline-book-cta">
+						<div class="inline-book-cta__copy">
+							<strong>Ready to reserve your {tour.title}?</strong>
+							<span>
+								Instant WhatsApp confirmation with Dubai hotel
+								pickup.
+							</span>
+						</div>
+						<a href="#booking-heading" class="inline-book-cta__btn">
+							Book Now
+						</a>
+					</div>
+
+					<div class="body-block">
+						<h3 class="body-heading">Key Details</h3>
+						<dl class="details-table">
+							{tour.highlights.map((h) => (
+								<div class="details-table__row">
+									<dt>{h.label}</dt>
+									<dd>
+										{h.items ? (
+											<ul class="detail-stack">
+												{h.items.map((line) => (
+													<li>{line}</li>
+												))}
+											</ul>
+										) : (
+											h.value
+										)}
+									</dd>
+								</div>
+							))}
+						</dl>
+					</div>
+				</article>
+			</div>
+
+			<!-- Right Sticky Sidebar: Tour Information -->
+			<aside class="side-col" aria-label="Tour information">
+				<div class="side-box">
+					<h2 class="section-label">Tour Information</h2>
+					<ul class="info-list">
+						{tour.slug !== "buggy-rides" && (
+							<li>
+								<Clock
+									size={24}
+									stroke-width={1.9}
+									aria-hidden="true"
+								/>
+								<div>
+									<span>Duration</span>
+									<strong>{tour.duration}</strong>
+								</div>
+							</li>
+						)}
+						{(tour.slug === "desert-safari" ||
+							tour.slug === "premium-desert-safari") && (
+							<li>
+								<Flame
+									size={24}
+									stroke-width={1.9}
+									aria-hidden="true"
+								/>
+								<div>
+									<span>Camp &amp; Shows</span>
+									<strong>
+										{tour.slug === "premium-desert-safari"
+											? "VIP Majlis, BBQ & Live Shows"
+											: "Live BBQ Dinner & 3 Shows"}
+									</strong>
+								</div>
+							</li>
+						)}
+						<li>
+							<Users
+								size={24}
+								stroke-width={1.9}
+								aria-hidden="true"
+							/>
+							<div>
+								<span>Booking Options</span>
+								<strong>
+									{tour.slug === "buggy-rides"
+										? "2 Seater & 4 Seater"
+										: "Shared & Private Tours"}
+								</strong>
+							</div>
+						</li>
+						{(tour.slug === "buggy-rides" ||
+							tour.slug === "quad-biking") && (
+							<li>
+								<UserCheck
+									size={24}
+									stroke-width={1.9}
+									aria-hidden="true"
+								/>
+								<div>
+									<span>Age &amp; Eligibility</span>
+									<strong>
+										12+ Years (No License Required)
+									</strong>
+								</div>
+							</li>
+						)}
+						<li>
+							<Globe
+								size={24}
+								stroke-width={1.9}
+								aria-hidden="true"
+							/>
+							<div>
+								<span>Languages</span>
+								<strong>English, Arabic, Hindi</strong>
+							</div>
+						</li>
+					</ul>
+				</div>
+
+				<div class="side-box side-box--desktop-only">
+					<h2 class="section-label">More Dubai Tours</h2>
+					<div class="side-tours-stack">
+						{otherTours.map((other) => (
+							<a
+								href={`/tours/${other.slug}`}
+								class="other-card other-card--compact"
+							>
+								<img
+									src={encodeURI(other.heroImage)}
+									alt={other.title}
+									width="420"
+									height="240"
+									loading="lazy"
+									decoding="async"
+								/>
+								<div
+									class="other-card__scrim"
+									aria-hidden="true"
+								/>
+								<div class="other-card__caption">
+									<strong class="other-card__title">
+										{other.title}
+									</strong>
+								</div>
+							</a>
+						))}
+					</div>
+				</div>
+			</aside>
+		</div>
+
+		<!-- More Dubai Tours (Full-width bottom grid on all screens) -->
+		<section
+			class="shell more-tours-section"
+			aria-labelledby="more-tours-heading"
+		>
+			<h2 id="more-tours-heading" class="section-label">
+				More Dubai Tours
+			</h2>
+			<div class="other-tours-grid">
+				{otherTours.map((other) => (
+					<a href={`/tours/${other.slug}`} class="other-card">
+						<img
+							src={encodeURI(other.heroImage)}
+							alt={other.title}
+							width="460"
+							height="320"
+							loading="lazy"
+							decoding="async"
+						/>
+						<div class="other-card__scrim" aria-hidden="true" />
+						<div class="other-card__caption">
+							<strong class="other-card__title">
+								{other.title}
+							</strong>
+						</div>
+					</a>
+				))}
+			</div>
+		</section>
+	</main>
+
+	<FaqSection faqs={tour.faqs} />
+	<Reviews />
+	<Footer />
+</Layout>
+
+<script>
+	// 1. Top Auto-Sliding + Button + Mouse Drag + Touch Swipe + Trackpad Media Slider
+	const stage = document.getElementById("tour-media-stage");
+	if (stage) {
+		const reduceMotion = window.matchMedia(
+			"(prefers-reduced-motion: reduce)",
+		).matches;
+		let isDown = false;
+		let startX = 0;
+		let scrollStart = 0;
+		let lastClientX = 0;
+		let lastMoveTime = 0;
+		let velocity = 0;
+		let touchActive = false;
+		let animTargetDelta = 0;
+
+		let cachedHalf = 0;
+		let cachedSlideStep = 360;
+		let currentScroll = stage.scrollLeft;
+		const measureSlider = () => {
+			cachedHalf = stage.scrollWidth / 2;
+			const firstSlide = stage.querySelector<HTMLElement>(".top-slide");
+			if (firstSlide) cachedSlideStep = firstSlide.offsetWidth + 4;
+		};
+		if ("ResizeObserver" in window) {
+			const ro = new ResizeObserver(measureSlider);
+			ro.observe(stage);
+			const trackEl = document.getElementById("top-slider-track");
+			if (trackEl) ro.observe(trackEl);
+		}
+
+		const wrapScroll = () => {
+			if (cachedHalf <= 0) return;
+			if (stage.scrollLeft >= cachedHalf) {
+				stage.scrollLeft -= cachedHalf;
+				scrollStart -= cachedHalf;
+			} else if (stage.scrollLeft <= 0) {
+				stage.scrollLeft += cachedHalf;
+				scrollStart += cachedHalf;
+			}
+			currentScroll = stage.scrollLeft;
+		};
+
+		requestAnimationFrame(() => {
+			measureSlider();
+		});
+
+		const stepSlide = (dir: -1 | 1) => {
+			animTargetDelta += dir * cachedSlideStep;
+			velocity = 0;
+		};
+
+		document
+			.getElementById("tour-slider-prev")
+			?.addEventListener("click", () => stepSlide(-1));
+		document
+			.getElementById("tour-slider-next")
+			?.addEventListener("click", () => stepSlide(1));
+
+		stage.addEventListener("pointerdown", (e) => {
+			isDown = true;
+			velocity = 0;
+			animTargetDelta = 0;
+			startX = e.clientX;
+			lastClientX = e.clientX;
+			lastMoveTime = performance.now();
+			scrollStart = stage.scrollLeft;
+			stage.classList.add("is-dragging");
+			stage.setPointerCapture(e.pointerId);
+		});
+
+		stage.addEventListener("pointermove", (e) => {
+			if (!isDown) return;
+			const now = performance.now();
+			const dt = Math.max(now - lastMoveTime, 1);
+			const dx = e.clientX - lastClientX;
+			velocity = Math.max(-0.9, Math.min(0.9, (-dx * 0.65) / dt));
+			lastClientX = e.clientX;
+			lastMoveTime = now;
+
+			const walk = e.clientX - startX;
+			stage.scrollLeft = scrollStart - walk;
+			wrapScroll();
+		});
+
+		const endDrag = (e: PointerEvent) => {
+			if (!isDown) return;
+			isDown = false;
+			stage.classList.remove("is-dragging");
+			if (stage.hasPointerCapture(e.pointerId)) {
+				stage.releasePointerCapture(e.pointerId);
+			}
+			if (performance.now() - lastMoveTime > 80) {
+				velocity = 0;
+			}
+		};
+
+		stage.addEventListener("pointerup", endDrag);
+		stage.addEventListener("pointercancel", endDrag);
+		stage.addEventListener(
+			"touchstart",
+			() => {
+				touchActive = true;
+			},
+			{ passive: true },
+		);
+		stage.addEventListener(
+			"touchend",
+			() => {
+				touchActive = false;
+			},
+			{ passive: true },
+		);
+		stage.addEventListener("scroll", wrapScroll, { passive: true });
+
+		let lastTime = performance.now();
+		const speedPxPerSec = 42;
+		let autoDriftEnabled = false;
+		window.setTimeout(() => {
+			currentScroll = stage.scrollLeft;
+			autoDriftEnabled = true;
+		}, 4500);
+
+		const tick = (now: number) => {
+			const dtMs = Math.min(now - lastTime, 50);
+			const dt = dtMs / 1000;
+			lastTime = now;
+
+			if (!isDown && !touchActive && cachedHalf > 0) {
+				if (Math.abs(animTargetDelta) > 0.5) {
+					const step = animTargetDelta * Math.min(0.22, dtMs / 45);
+					currentScroll += step;
+					animTargetDelta -= step;
+					if (currentScroll >= cachedHalf) currentScroll -= cachedHalf;
+					else if (currentScroll <= 0) currentScroll += cachedHalf;
+					stage.scrollLeft = currentScroll;
+				} else if (Math.abs(velocity) > 0.04) {
+					animTargetDelta = 0;
+					currentScroll += velocity * dtMs;
+					velocity *= Math.pow(0.88, dtMs / 16);
+					if (currentScroll >= cachedHalf) currentScroll -= cachedHalf;
+					else if (currentScroll <= 0) currentScroll += cachedHalf;
+					stage.scrollLeft = currentScroll;
+				} else if (!reduceMotion && autoDriftEnabled) {
+					animTargetDelta = 0;
+					velocity = 0;
+					currentScroll += speedPxPerSec * dt;
+					if (currentScroll >= cachedHalf) currentScroll -= cachedHalf;
+					else if (currentScroll <= 0) currentScroll += cachedHalf;
+					stage.scrollLeft = currentScroll;
+				}
+			}
+
+			requestAnimationFrame(tick);
+		};
+
+		requestAnimationFrame(tick);
+
+		// 1b. Lazy-load & reveal slider videos over crisp WebP posters (zero blank frames)
+		let videoObserver: IntersectionObserver | null = null;
+		const initSliderVideos = () => {
+			if (videoObserver) {
+				videoObserver.disconnect();
+				videoObserver = null;
+			}
+			const sliderVideos = Array.from(
+				stage.querySelectorAll<HTMLVideoElement>(
+					".top-slide--video video",
+				),
+			);
+			const revealVideo = (v: HTMLVideoElement) => {
+				if (v.readyState >= 2) {
+					v.classList.add("is-ready");
+					return;
+				}
+				const onReady = () => v.classList.add("is-ready");
+				v.addEventListener("loadeddata", onReady, { once: true });
+				v.addEventListener("playing", onReady, { once: true });
+			};
+
+			sliderVideos.forEach((v) => {
+				if (v.getAttribute("src")) {
+					revealVideo(v);
+					v.play().catch(() => {});
+				}
+			});
+
+			if ("IntersectionObserver" in window) {
+				videoObserver = new IntersectionObserver(
+					(entries) => {
+						const isMobile = window.innerWidth < 640;
+						for (const entry of entries) {
+							const v = entry.target as HTMLVideoElement;
+							if (entry.isIntersecting) {
+								if (!v.getAttribute("src")) {
+									const chosen =
+										(isMobile ? v.dataset.srcMobile : undefined) ??
+										v.dataset.src;
+									if (chosen) {
+										v.src = chosen;
+										v.load();
+										revealVideo(v);
+									}
+								}
+								v.play().catch(() => {});
+							} else {
+								v.pause();
+							}
+						}
+					},
+					{
+						root: stage,
+						rootMargin: "0px 700px 0px 700px",
+						threshold: 0.01,
+					},
+				);
+				sliderVideos.forEach((v) => videoObserver!.observe(v));
+			}
+		};
+
+		// Defer video observer arming slightly so LCP image & hero paint finish first
+		window.setTimeout(initSliderVideos, 600);
+		(stage as unknown as { __initVideos?: () => void }).__initVideos =
+			initSliderVideos;
+
+		// Warm only the next ~3 slides ahead of stage.scrollLeft so we never flood initial load
+		const warmAhead = () => {
+			const imgs = Array.from(stage.querySelectorAll<HTMLImageElement>("img"));
+			const viewLeft = stage.scrollLeft - 200;
+			const viewRight = stage.scrollLeft + stage.clientWidth + 1000;
+			for (const img of imgs) {
+				if (img.loading !== "lazy") continue;
+				const slideEl = img.closest<HTMLElement>(".top-slide");
+				if (!slideEl) continue;
+				if (slideEl.offsetLeft >= viewLeft && slideEl.offsetLeft <= viewRight) {
+					img.loading = "eager";
+				}
+			}
+		};
+		stage.addEventListener("scroll", warmAhead, { passive: true });
+		stage.addEventListener("pointerdown", warmAhead, { passive: true });
+	}
+
+	// 2. Searchable Country Code Picker (with alias + CSS [hidden] fix)
+	const picker = document.getElementById("country-picker");
+	const trigger = document.getElementById("country-trigger");
+	const dropdown = document.getElementById("country-dropdown");
+	const searchInput = document.getElementById(
+		"country-search",
+	) as HTMLInputElement | null;
+	const countryList = document.getElementById("country-list");
+	const selectedFlagEl = document.getElementById("selected-flag");
+	const selectedDialEl = document.getElementById("selected-dial");
+	let activeDial = selectedDialEl?.textContent?.trim() || "+971";
+
+	const countryAliases: Record<string, string> = {
+		usa: "united states",
+		uk: "united kingdom",
+		uae: "united arab emirates",
+		ksa: "saudi arabia",
+	};
+
+	if (picker && trigger && dropdown && countryList) {
+		const options = Array.from(
+			countryList.querySelectorAll<HTMLElement>(".country-option"),
+		);
+
+		const toggleDropdown = (open?: boolean) => {
+			const next = open ?? dropdown.hidden;
+			dropdown.hidden = !next;
+			trigger.setAttribute("aria-expanded", String(next));
+			if (next && searchInput) {
+				searchInput.value = "";
+				options.forEach((o) => (o.hidden = false));
+				setTimeout(() => searchInput.focus(), 10);
+			}
+		};
+
+		trigger.addEventListener("click", (e) => {
+			e.stopPropagation();
+			toggleDropdown();
+		});
+
+		searchInput?.addEventListener("input", () => {
+			const raw = searchInput.value.trim().toLowerCase();
+			const q = countryAliases[raw] || raw;
+			options.forEach((opt) => {
+				const name = opt.dataset.name || "";
+				const iso = opt.dataset.iso || "";
+				const dial = opt.dataset.dial || "";
+				const match =
+					!q ||
+					name.includes(q) ||
+					iso.includes(raw) ||
+					dial.includes(raw);
+				opt.hidden = !match;
+			});
+		});
+
+		options.forEach((opt) => {
+			opt.addEventListener("click", () => {
+				options.forEach((o) => o.classList.remove("is-selected"));
+				opt.classList.add("is-selected");
+				activeDial = opt.dataset.dial || "+971";
+				if (selectedFlagEl)
+					selectedFlagEl.textContent = opt.dataset.flag || "🇦🇪";
+				if (selectedDialEl) selectedDialEl.textContent = activeDial;
+				toggleDropdown(false);
+			});
+		});
+
+		document.addEventListener("click", (e) => {
+			if (!picker.contains(e.target as Node)) {
+				toggleDropdown(false);
+			}
+		});
+	}
+
+	// 3. Dynamic Vehicle Slider + Content Swap + Guest Pricing + WhatsApp Booking
+	const form = document.getElementById(
+		"booking-form",
+	) as HTMLFormElement | null;
+	if (form) {
+		const tourTitle = form.dataset.tourTitle || "Dubai Tour";
+		const vehicleSelect = document.getElementById(
+			"vehicle-select",
+		) as HTMLSelectElement | null;
+		const dateInput = document.getElementById(
+			"tour-date",
+		) as HTMLInputElement | null;
+		const timeInput = document.getElementById(
+			"tour-time",
+		) as HTMLInputElement | null;
+		const adultsSelect = document.getElementById(
+			"adults-select",
+		) as HTMLSelectElement | null;
+		const childrenSelect = document.getElementById(
+			"children-select",
+		) as HTMLSelectElement | null;
+		const phoneInput = document.getElementById(
+			"contact-phone",
+		) as HTMLInputElement | null;
+
+		const livePriceEl = document.getElementById("live-price");
+		const liveOriginalEl = document.getElementById("live-original-price");
+		const summaryPriceEl = document.getElementById("summary-price");
+		const summaryDurationEl = document.getElementById("summary-duration");
+		const overviewEl = document.getElementById("dynamic-overview");
+		const includedEl = document.getElementById("dynamic-included");
+		const sectionsEl = document.getElementById("dynamic-sections");
+
+		let unitPrice = Number(form.dataset.basePrice || 0);
+		let unitOriginal = Number(form.dataset.originalPrice || 0);
+		let selectedVehicleLabel = "";
+
+		type VideoSlideData = { src: string; poster: string };
+		type VehicleData = {
+			id: string;
+			label: string;
+			duration: string;
+			price: number;
+			originalPrice: number;
+			images: { src: string; alt: string }[];
+			videoSlides?: VideoSlideData[];
+			overview: string[];
+			sections: { heading: string; paragraphs: string[] }[];
+			included: string[];
+		};
+
+		const vehicles = form.dataset.vehicles
+			? (JSON.parse(form.dataset.vehicles) as VehicleData[])
+			: [];
+
+		if (vehicles.length > 0) {
+			selectedVehicleLabel = vehicles[0].label;
+		}
+
+		if (dateInput) {
+			const today = new Date().toISOString().split("T")[0];
+			dateInput.min = today;
+			dateInput.value = today;
+		}
+
+		const updateRatesAndTotals = () => {
+			const adults = Number(adultsSelect?.value || 0);
+			const children = Number(childrenSelect?.value || 0);
+			const qty = Math.max(adults + children, 0);
+
+			const total = qty * unitPrice;
+			const totalOriginal = qty * unitOriginal;
+
+			if (livePriceEl) {
+				livePriceEl.textContent = `AED ${total.toLocaleString("en-US")}`;
+			}
+			if (liveOriginalEl) {
+				if (unitOriginal > unitPrice && qty > 0) {
+					liveOriginalEl.hidden = false;
+					liveOriginalEl.textContent = `AED ${totalOriginal.toLocaleString("en-US")}`;
+				} else {
+					liveOriginalEl.hidden = true;
+				}
+			}
+		};
+
+		const swapSliderMedia = (
+			images: { src: string; alt: string }[],
+			videoSlides?: VideoSlideData[],
+		) => {
+			const track = document.getElementById("top-slider-track");
+			if (!track) return;
+
+			if (videoSlides && videoSlides.length > 0) {
+				type DynSlide =
+					| {
+							kind: "image";
+							src: string;
+							alt: string;
+							imgIdx: number;
+					  }
+					| { kind: "video"; src: string; poster: string };
+				const rebuilt: DynSlide[] = [];
+				let vc = 0;
+				images.forEach((img, idx) => {
+					rebuilt.push({
+						kind: "image",
+						src: img.src,
+						alt: img.alt,
+						imgIdx: idx,
+					});
+					if ((idx + 1) % 2 === 0 && vc < videoSlides.length) {
+						rebuilt.push({ kind: "video", ...videoSlides[vc++] });
+					}
+				});
+				while (vc < videoSlides.length) {
+					rebuilt.push({ kind: "video", ...videoSlides[vc++] });
+				}
+				const firstV = rebuilt.findIndex((s) => s.kind === "video");
+
+				track.innerHTML = [0, 1]
+					.map((dupIdx) =>
+						rebuilt
+							.map((s, sIdx) => {
+								if (s.kind === "video") {
+									const isFirst =
+										dupIdx === 0 && sIdx === firstV;
+									return `<div class="top-slide top-slide--video"${dupIdx === 1 ? ' aria-hidden="true"' : ""}><img class="video-poster" src="${s.poster}" alt="" width="900" height="600" loading="${dupIdx === 0 && sIdx <= 3 ? "eager" : "lazy"}" decoding="async" draggable="false" aria-hidden="true" /><video ${isFirst ? `src="${s.src}" autoplay preload="auto"` : `data-src="${s.src}" preload="none"`} muted loop playsinline poster="${s.poster}" aria-hidden="true"></video></div>`;
+								}
+								return `<div class="top-slide" data-slide-idx="${s.imgIdx}"${dupIdx === 1 ? ' aria-hidden="true"' : ""}><img src="${encodeURI(s.src)}" alt="${dupIdx === 0 ? s.alt.replace(/"/g, "&quot;") : ""}" width="900" height="600" loading="${dupIdx === 0 && s.imgIdx < 2 ? "eager" : "lazy"}" decoding="async" draggable="false" /></div>`;
+							})
+							.join(""),
+					)
+					.join("");
+
+				if (stage) {
+					stage.scrollLeft = 4;
+					(
+						stage as unknown as { __initVideos?: () => void }
+					).__initVideos?.();
+				}
+				return;
+			}
+
+			const slides = Array.from(
+				track.querySelectorAll<HTMLElement>(
+					".top-slide[data-slide-idx]",
+				),
+			);
+			slides.forEach((slide) => {
+				const idx = Number(slide.dataset.slideIdx || 0);
+				const imgData = images[idx % images.length];
+				const imgEl = slide.querySelector("img");
+				if (imgEl && imgData) {
+					imgEl.src = encodeURI(imgData.src);
+					if (imgEl.getAttribute("alt")) {
+						imgEl.alt = imgData.alt;
+					}
+				}
+			});
+		};
+
+		const swapVehicleContent = (v: VehicleData) => {
+			if (overviewEl) {
+				const paras = v.overview
+					.map((p) => `<p class="body-copy">${p}</p>`)
+					.join("");
+				overviewEl.innerHTML = `<h2 class="body-heading">About This Experience</h2>${paras}`;
+			}
+
+			if (includedEl) {
+				const firstSvg =
+					includedEl.querySelector("svg")?.outerHTML || "✓";
+				includedEl.innerHTML = v.included
+					.map((item) => `<li>${firstSvg}<span>${item}</span></li>`)
+					.join("");
+			}
+
+			if (sectionsEl) {
+				sectionsEl.innerHTML = v.sections
+					.map(
+						(sec) =>
+							`<div class="body-block"><h3 class="body-heading">${sec.heading}</h3>${sec.paragraphs
+								.map((p) => `<p class="body-copy">${p}</p>`)
+								.join("")}</div>`,
+					)
+					.join("");
+			}
+		};
+
+		vehicleSelect?.addEventListener("change", () => {
+			const v = vehicles.find((item) => item.id === vehicleSelect.value);
+			if (!v) return;
+			unitPrice = v.price;
+			unitOriginal = v.originalPrice;
+			selectedVehicleLabel = v.label;
+
+			if (summaryPriceEl) {
+				summaryPriceEl.textContent = `AED ${unitPrice.toLocaleString("en-US")}`;
+			}
+			if (summaryDurationEl && v.duration) {
+				summaryDurationEl.textContent = v.duration;
+			}
+
+			swapSliderMedia(v.images, v.videoSlides);
+			swapVehicleContent(v);
+			updateRatesAndTotals();
+		});
+
+		adultsSelect?.addEventListener("change", updateRatesAndTotals);
+		childrenSelect?.addEventListener("change", updateRatesAndTotals);
+
+		form.addEventListener("submit", (e) => {
+			e.preventDefault();
+			const adults = Number(adultsSelect?.value || 0);
+			const children = Number(childrenSelect?.value || 0);
+			if (adults + children === 0) {
+				adultsSelect?.focus();
+				return;
+			}
+
+			const rawDate = dateInput?.value || "";
+			let formattedDate = "Flexible";
+			if (rawDate) {
+				const parsed = new Date(`${rawDate}T00:00:00`);
+				formattedDate = Number.isNaN(parsed.getTime())
+					? rawDate
+					: parsed.toLocaleDateString("en-GB", {
+							day: "numeric",
+							month: "long",
+							year: "numeric",
+						});
+			}
+
+			const rawTime = timeInput?.value || "";
+			let formattedTime = "Flexible";
+			if (rawTime && rawTime.includes(":")) {
+				const [hStr, mStr] = rawTime.split(":");
+				const h = Number(hStr);
+				const period = h >= 12 ? "PM" : "AM";
+				const h12 = h % 12 || 12;
+				formattedTime = `${String(h12).padStart(2, "0")}:${mStr} ${period}`;
+			}
+
+			const phoneVal =
+				`${activeDial} ${phoneInput?.value?.trim() || ""}`.trim();
+			const total = (adults + children) * unitPrice;
+			const tourLine = selectedVehicleLabel
+				? `${tourTitle} - ${selectedVehicleLabel}`
+				: tourTitle;
+
+			const message = [
+				"Hello NHS Tourism!",
+				"",
+				"I'd like to book the following tour:",
+				"",
+				`- Tour: ${tourLine}`,
+				`- Date: ${formattedDate}`,
+				`- Preferred Time: ${formattedTime}`,
+				`- Adults: ${adults} | Children: ${children}`,
+				`- Total: AED ${total.toLocaleString("en-US")}`,
+				`- Contact: ${phoneVal}`,
+				"",
+				"We will be coming at this time and date. Confirm this booking and the date.",
+				"",
+				"Thank you!",
+			].join("\r\n");
+
+			window.open(
+				`https://wa.me/971559607765?text=${encodeURIComponent(message)}`,
+				"_blank",
+				"noopener,noreferrer",
+			);
+		});
+	}
+</script>

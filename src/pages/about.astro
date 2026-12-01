@@ -2,7 +2,6 @@
 import "../styles/About.css";
 import Layout from "../layouts/Layout.astro";
 import Navbar from "../components/Navbar.astro";
-import WhyChooseUs from "../components/WhyChooseUs.astro";
 import Reviews from "../components/Reviews.astro";
 import CtaSection from "../components/CtaSection.astro";
 import Footer from "../components/Footer.astro";
@@ -10,7 +9,6 @@ import { cloudinaryVideoPoster, optimizeCloudinaryVideo } from "../utils/media";
 import { getWhatsAppUrl } from "../utils/whatsapp";
 import { siWhatsapp } from "simple-icons";
 import {
-	ArrowRight,
 	Award,
 	Clock,
 	Globe,
@@ -67,36 +65,6 @@ const standards = [
 		alt: "Traditional Bedouin camel caravan across Dubai red dunes",
 	},
 ];
-
-const fleetCards = [
-	{
-		tag: "4x4 Desert Safaris",
-		title: "Air-Conditioned Land Cruisers",
-		desc: "Spacious, climate-controlled 4x4 SUVs fitted with full roll-cage safety and tuned tire pressure for smooth, thrilling red-dune bashing.",
-		image: "/images/DesertSafari/7.webp",
-		alt: "NHS Tourism 4x4 Land Cruiser on golden Dubai sand dunes",
-		href: "/tours/desert-safari",
-		cta: "Explore Desert Safari",
-	},
-	{
-		tag: "Off-Road Fleet",
-		title: "Can-Am Maverick R, Polaris & Raptor 700R",
-		desc: "High-performance 2-seater and 4-seater dune buggies and sport quad bikes maintained daily for open-desert trails—no driving license required.",
-		image: "/images/buggyrides/CAN-AM Maverick R/buggyrides1.webp",
-		alt: "Can-Am Maverick R dune buggy carving across Dubai desert dunes",
-		href: "/tours/buggy-rides",
-		cta: "Explore Buggy & Quad Rides",
-	},
-	{
-		tag: "Evening Hospitality",
-		title: "Traditional & VIP Desert Camps",
-		desc: "Authentic Arabian camp welcome with Arabic coffee, henna painting, live veg & non-veg BBQ buffets, Belly Dance, Fire, and Tanura shows.",
-		image: "/images/PremiumDesert Safari/5.webp",
-		alt: "Premium Arabian desert safari camp in Dubai",
-		href: "/tours/premium-desert-safari",
-		cta: "Explore Premium Safari",
-	},
-];
 ---
 
 <Layout
@@ -138,7 +106,7 @@ const fleetCards = [
 				<div class="about-hero__copy">
 					<h1 class="about-hero__title">About Us</h1>
 					<p class="about-hero__sub">
-						Over 10 years of guided desert safaris &amp; off-road adventures in Dubai.
+						Over 10 years of guided Desert safaris &amp; adventures in Dubai.
 					</p>
 				</div>
 			</div>
@@ -173,10 +141,18 @@ const fleetCards = [
 					<div class="standards-timeline" id="standards-timeline">
 						<svg class="standards-svg" id="standards-svg" aria-hidden="true">
 							<path
+								id="standards-svg-track"
+								fill="none"
+								stroke="rgba(27, 39, 50, 0.1)"
+								stroke-width="14"
+								stroke-linecap="round"
+								stroke-linejoin="round"
+							/>
+							<path
 								id="standards-svg-path"
 								fill="none"
 								stroke="var(--ink, #1b2732)"
-								stroke-width="8"
+								stroke-width="14"
 								stroke-linecap="round"
 								stroke-linejoin="round"
 							/>
@@ -288,46 +264,6 @@ const fleetCards = [
 			</div>
 		</section>
 
-		<!-- Fleet & Desert Experience Showcase -->
-		<section class="about-shell fleet-section" aria-labelledby="fleet-heading">
-			<div class="fleet-head">
-				<h2 id="fleet-heading" class="fleet-title">
-					Our Fleet &amp; Desert Camps
-				</h2>
-				<p class="fleet-sub">
-					Well-maintained vehicles, sanitized safety gear, and welcoming Arabian camps
-					for every pace of adventure.
-				</p>
-			</div>
-
-			<div class="fleet-grid">
-				{fleetCards.map((card) => (
-					<article class="fleet-card">
-						<div class="fleet-card__media">
-							<img
-								src={encodeURI(card.image)}
-								alt={card.alt}
-								width="640"
-								height="400"
-								loading="lazy"
-								decoding="async"
-							/>
-						</div>
-						<div class="fleet-card__body">
-							<span class="fleet-card__tag">{card.tag}</span>
-							<h3 class="fleet-card__title">{card.title}</h3>
-							<p class="fleet-card__desc">{card.desc}</p>
-							<a href={card.href} class="fleet-card__link">
-								<span>{card.cta}</span>
-								<ArrowRight size={16} stroke-width={2.2} aria-hidden="true" />
-							</a>
-						</div>
-					</article>
-				))}
-			</div>
-		</section>
-
-		<WhyChooseUs />
 		<Reviews />
 		<CtaSection />
 	</main>
@@ -371,12 +307,49 @@ const fleetCards = [
 
 	const timelineEl = document.getElementById("standards-timeline");
 	const svgEl = document.getElementById("standards-svg");
-	const pathEl = document.getElementById("standards-svg-path");
+	const trackEl = document.getElementById("standards-svg-track") as SVGPathElement | null;
+	const pathEl = document.getElementById("standards-svg-path") as SVGPathElement | null;
+	const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+	let pathLen = 0;
+	let rowBounds: { top: number; bottom: number; el: HTMLElement }[] = [];
+
+	const updateScrollDraw = () => {
+		if (!timelineEl || !pathEl || pathLen <= 0 || window.innerWidth <= 768) return;
+		if (reducedMotion) {
+			pathEl.style.strokeDashoffset = "0";
+			rowBounds.forEach((r) => r.el.classList.add("is-active"));
+			return;
+		}
+		const rect = timelineEl.getBoundingClientRect();
+		const vh = window.innerHeight;
+		const startY = vh * 0.72;
+		const endY = vh * 0.35;
+		const totalTravel = rect.height + (startY - endY);
+		const traveled = startY - rect.top;
+		const progress = Math.max(0, Math.min(1, traveled / Math.max(1, totalTravel)));
+		pathEl.style.strokeDashoffset = (pathLen * (1 - progress)).toFixed(1);
+
+		const cursorInTimeline = traveled;
+		for (const r of rowBounds) {
+			r.el.classList.toggle("is-active", cursorInTimeline >= r.top + 40);
+		}
+	};
+
+	let scrollRaf = 0;
+	const onScrollDraw = () => {
+		if (scrollRaf) return;
+		scrollRaf = requestAnimationFrame(() => {
+			scrollRaf = 0;
+			updateScrollDraw();
+		});
+	};
 
 	const drawStandardsCurve = () => {
 		if (!timelineEl || !svgEl || !pathEl) return;
 		if (window.innerWidth <= 768) {
 			pathEl.setAttribute("d", "");
+			if (trackEl) trackEl.setAttribute("d", "");
 			return;
 		}
 		const rows = Array.from(
@@ -385,11 +358,17 @@ const fleetCards = [
 		if (rows.length === 0) return;
 
 		const W = timelineEl.clientWidth;
-		const sw = 8;
+		const sw = 14;
 		const pad = sw / 2;
 		svgEl.setAttribute("viewBox", `0 0 ${W} ${timelineEl.scrollHeight}`);
 
 		const cmds: string[] = [];
+		rowBounds = rows.map((el) => ({
+			top: el.offsetTop,
+			bottom: el.offsetTop + el.offsetHeight,
+			el,
+		}));
+
 		const firstTop = rows[0].offsetTop + pad;
 		const firstBottom = rows[0].offsetTop + rows[0].offsetHeight - pad;
 		const r0 = (firstBottom - firstTop) / 2;
@@ -404,16 +383,14 @@ const fleetCards = [
 			const top = rows[i].offsetTop + pad;
 			const bottom = rows[i].offsetTop + rows[i].offsetHeight - pad;
 			const r = (bottom - top) / 2;
-			const isOdd = i % 2 === 0; // 0-indexed: i=1 is 2nd row (even)
+			const isOdd = i % 2 === 0;
 
 			if (!isOdd) {
-				// Even row (curves on the right)
 				cmds.push(`L ${(W - pad - r).toFixed(1)} ${top.toFixed(1)}`);
 				cmds.push(
 					`A ${r.toFixed(1)} ${r.toFixed(1)} 0 0 1 ${(W - pad - r).toFixed(1)} ${bottom.toFixed(1)}`,
 				);
 			} else {
-				// Odd row (curves on the left)
 				cmds.push(`L ${(pad + r).toFixed(1)} ${top.toFixed(1)}`);
 				cmds.push(
 					`A ${r.toFixed(1)} ${r.toFixed(1)} 0 0 0 ${(pad + r).toFixed(1)} ${bottom.toFixed(1)}`,
@@ -427,7 +404,13 @@ const fleetCards = [
 		const endX = lastIsOdd ? W * 0.85 : W * 0.14;
 		cmds.push(`L ${endX.toFixed(1)} ${lastBottom.toFixed(1)}`);
 
-		pathEl.setAttribute("d", cmds.join(" "));
+		const d = cmds.join(" ");
+		pathEl.setAttribute("d", d);
+		if (trackEl) trackEl.setAttribute("d", d);
+
+		pathLen = pathEl.getTotalLength();
+		pathEl.style.strokeDasharray = `${pathLen}`;
+		updateScrollDraw();
 	};
 
 	if (timelineEl) {
@@ -436,5 +419,6 @@ const fleetCards = [
 			new ResizeObserver(drawStandardsCurve).observe(timelineEl);
 		}
 		window.addEventListener("resize", drawStandardsCurve, { passive: true });
+		window.addEventListener("scroll", onScrollDraw, { passive: true });
 	}
 </script>
