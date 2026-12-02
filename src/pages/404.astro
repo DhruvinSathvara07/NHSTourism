@@ -1,0 +1,60 @@
+---
+import "../styles/ErrorPage.css";
+import Layout from "../layouts/Layout.astro";
+import Navbar from "../components/Navbar.astro";
+import Footer from "../components/Footer.astro";
+import RollButton from "../components/RollButton.astro";
+import { toursData } from "../data/tours";
+import { ArrowRight } from "@lucide/astro";
+---
+
+<Layout
+	title="404 – Page Not Found | NHS Tourism Dubai"
+	description="The page you are looking for could not be found. Explore NHS Tourism Dubai desert safaris, buggy rides, quad biking, and camel rides."
+>
+	<Navbar />
+
+	<main class="error-page">
+		<div class="error-shell">
+			<section class="error-card" aria-labelledby="error-heading">
+				<span class="error-code">404</span>
+				<h1 id="error-heading" class="error-title">
+					Lost in the Dunes? Page Not Found
+				</h1>
+				<p class="error-sub">
+					The page you’re looking for may have moved or no longer exists. Head back home
+					or jump straight into one of our Dubai desert adventures below.
+				</p>
+
+				<div class="error-actions">
+					<RollButton
+						href="/"
+						label="Back to Home"
+						size="lg"
+						style="--btn-bg: #1b2732; --btn-color: #fffdf8; --btn-border: #1b2732; --btn-hover-bg: #eab65e; --btn-hover-border: #eab65e; --btn-hover-color: #1b2732;"
+					/>
+					<RollButton
+						href="/contact"
+						label="Contact Us"
+						size="lg"
+						style="--btn-bg: transparent; --btn-color: #1b2732; --btn-border: rgba(27, 39, 50, 0.35); --btn-hover-bg: #1b2732; --btn-hover-border: #1b2732; --btn-hover-color: #fffdf8;"
+					/>
+				</div>
+
+				<div class="error-tours">
+					<span class="error-tours__label">Popular Dubai Tours</span>
+					<div class="error-tours__links">
+						{toursData.map((tour) => (
+							<a href={`/tours/${tour.slug}`} class="error-tour-pill">
+								<span>{tour.title}</span>
+								<ArrowRight size={14} stroke-width={2.2} aria-hidden="true" />
+							</a>
+						))}
+					</div>
+				</div>
+			</section>
+		</div>
+	</main>
+
+	<Footer />
+</Layout>
