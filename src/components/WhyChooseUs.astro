@@ -1,5 +1,6 @@
 ---
 import "../styles/WhyChooseUs.css";
+import { getResponsiveImage } from "../utils/media";
 interface ColumnData {
 	statFirst: boolean;
 	statValue: string;
@@ -48,7 +49,9 @@ const columns: ColumnData[] = [
 	<div class="bento-frame">
 		<div class="bento-inner">
 			<div class="bento-grid">
-				{columns.map((col) => (
+				{columns.map((col) => {
+					const rImg = getResponsiveImage(col.image, 420, 460);
+					return (
 					<div
 						class:list={[
 							"bento-col",
@@ -56,14 +59,22 @@ const columns: ColumnData[] = [
 						]}
 					>
 						<div class="bento-photo">
-							<img
-								src={encodeURI(col.image)}
-								alt={col.alt}
-								width="420"
-								height="460"
-								loading="lazy"
-								decoding="async"
-							/>
+							<picture>
+								<source
+									media="(max-width: 899px)"
+									srcset={rImg.preloadHref}
+								/>
+								<img
+									src={rImg.src}
+									srcset={rImg.srcset}
+									sizes="(max-width: 899px) 92vw, 24vw"
+									alt={col.alt}
+									width="420"
+									height="460"
+									loading="lazy"
+									decoding="async"
+								/>
+							</picture>
 						</div>
 
 						<div class="bento-stat">
@@ -71,7 +82,8 @@ const columns: ColumnData[] = [
 							<span class="stat-label">{col.statLabel}</span>
 						</div>
 					</div>
-				))}
+					);
+				})}
 			</div>
 		</div>
 	</div>

@@ -229,5 +229,264 @@
     "mobileSrc": "/images/opt/card-camel-480w.webp",
     "mobileWidth": 480,
     "mobileHeight": 343
+  },
+  "/images/PremiumDesert Safari/1.webp": {
+    "width": 720,
+    "height": 480,
+    "mobileSrc": "/images/opt/tours/premiumdesert-safari-1-480w.webp",
+    "mobileWidth": 480,
+    "mobileHeight": 320
+  },
+  "/images/PremiumDesert Safari/10.webp": {
+    "width": 739,
+    "height": 415,
+    "mobileSrc": "/images/opt/tours/premiumdesert-safari-10-480w.webp",
+    "mobileWidth": 480,
+    "mobileHeight": 270
+  },
+  "/images/PremiumDesert Safari/11.webp": {
+    "width": 720,
+    "height": 480,
+    "mobileSrc": "/images/opt/tours/premiumdesert-safari-11-480w.webp",
+    "mobileWidth": 480,
+    "mobileHeight": 320
+  },
+  "/images/PremiumDesert Safari/12.webp": {
+    "width": 500,
+    "height": 400,
+    "mobileSrc": "/images/opt/tours/premiumdesert-safari-12-480w.webp",
+    "mobileWidth": 480,
+    "mobileHeight": 384
+  },
+  "/images/PremiumDesert Safari/13.webp": {
+    "width": 720,
+    "height": 480,
+    "mobileSrc": "/images/opt/tours/premiumdesert-safari-13-480w.webp",
+    "mobileWidth": 480,
+    "mobileHeight": 320
+  },
+  "/images/PremiumDesert Safari/14.webp": {
+    "width": 740,
+    "height": 414,
+    "mobileSrc": "/images/opt/tours/premiumdesert-safari-14-480w.webp",
+    "mobileWidth": 480,
+    "mobileHeight": 269
+  },
+  "/images/PremiumDesert Safari/15.webp": {
+    "width": 766,
+    "height": 400,
+    "mobileSrc": "/images/opt/tours/premiumdesert-safari-15-480w.webp",
+    "mobileWidth": 480,
+    "mobileHeight": 251
+  },
+  "/images/PremiumDesert Safari/16.webp": {
+    "width": 612,
+    "height": 408,
+    "mobileSrc": "/images/opt/tours/premiumdesert-safari-16-480w.webp",
+    "mobileWidth": 480,
+    "mobileHeight": 320
+  },
+  "/images/PremiumDesert Safari/17.webp": {
+    "width": 1024,
+    "height": 768,
+    "mobileSrc": "/images/opt/tours/premiumdesert-safari-17-480w.webp",
+    "mobileWidth": 480,
+    "mobileHeight": 360
+  },
+  "/images/PremiumDesert Safari/2.webp": {
+    "width": 1600,
+    "height": 900,
+    "mobileSrc": "/images/opt/tours/premiumdesert-safari-2-480w.webp",
+    "mobileWidth": 480,
+    "mobileHeight": 270
+  },
+  "/images/PremiumDesert Safari/3.webp": {
+    "width": 1000,
+    "height": 1333,
+    "mobileSrc": "/images/opt/tours/premiumdesert-safari-3-480w.webp",
+    "mobileWidth": 480,
+    "mobileHeight": 640
+  },
+  "/images/PremiumDesert Safari/4.webp": {
+    "width": 720,
+    "height": 480,
+    "mobileSrc": "/images/opt/tours/premiumdesert-safari-4-480w.webp",
+    "mobileWidth": 480,
+    "mobileHeight": 320
+  },
+  "/images/PremiumDesert Safari/5.webp": {
+    "width": 1672,
+    "height": 941,
+    "mobileSrc": "/images/opt/tours/premiumdesert-safari-5-480w.webp",
+    "mobileWidth": 480,
+    "mobileHeight": 270
+  },
+  "/images/PremiumDesert Safari/6.webp": {
+    "width": 1000,
+    "height": 1378,
+    "mobileSrc": "/images/opt/tours/premiumdesert-safari-6-480w.webp",
+    "mobileWidth": 480,
+    "mobileHeight": 661
+  },
+  "/images/PremiumDesert Safari/8.webp": {
+    "width": 1400,
+    "height": 1000,
+    "mobileSrc": "/images/opt/tours/premiumdesert-safari-8-480w.webp",
+    "mobileWidth": 480,
+    "mobileHeight": 343
+  },
+  "/images/PremiumDesert Safari/9.webp": {
+    "width": 1000,
+    "height": 1333,
+    "mobileSrc": "/images/opt/tours/premiumdesert-safari-9-480w.webp",
+    "mobileWidth": 480,
+    "mobileHeight": 640
+  },
+  "/images/DesertSafari/10.webp": {
+    "width": 739,
+    "height": 415,
+    "mobileSrc": "/images/opt/tours/desertsafari-10-480w.webp",
+    "mobileWidth": 480,
+    "mobileHeight": 270
+  },
+  "/images/DesertSafari/11.webp": {
+    "width": 1000,
+    "height": 667,
+    "mobileSrc": "/images/opt/tours/desertsafari-11-480w.webp",
+    "mobileWidth": 480,
+    "mobileHeight": 320
+  },
+  "/images/DesertSafari/12.webp": {
+    "width": 720,
+    "height": 480,
+    "mobileSrc": "/images/opt/tours/desertsafari-12-480w.webp",
+    "mobileWidth": 480,
+    "mobileHeight": 320
+  },
+  "/images/DesertSafari/13.webp": {
+    "width": 669,
+    "height": 446,
+    "mobileSrc": "/images/opt/tours/desertsafari-13-480w.webp",
+    "mobileWidth": 480,
+    "mobileHeight": 320
+  },
+  "/images/DesertSafari/14.webp": {
+    "width": 612,
+    "height": 408,
+    "mobileSrc": "/images/opt/tours/desertsafari-14-480w.webp",
+    "mobileWidth": 480,
+    "mobileHeight": 320
+  },
+  "/images/DesertSafari/15.webp": {
+    "width": 720,
+    "height": 480,
+    "mobileSrc": "/images/opt/tours/desertsafari-15-480w.webp",
+    "mobileWidth": 480,
+    "mobileHeight": 320
+  },
+  "/images/DesertSafari/2.webp": {
+    "width": 491,
+    "height": 306,
+    "mobileSrc": "/images/opt/tours/desertsafari-2-480w.webp",
+    "mobileWidth": 480,
+    "mobileHeight": 299
+  },
+  "/images/DesertSafari/3.webp": {
+    "width": 547,
+    "height": 365,
+    "mobileSrc": "/images/opt/tours/desertsafari-3-480w.webp",
+    "mobileWidth": 480,
+    "mobileHeight": 320
+  },
+  "/images/DesertSafari/4.webp": {
+    "width": 1200,
+    "height": 873,
+    "mobileSrc": "/images/opt/tours/desertsafari-4-480w.webp",
+    "mobileWidth": 480,
+    "mobileHeight": 349
+  },
+  "/images/DesertSafari/5.webp": {
+    "width": 720,
+    "height": 480,
+    "mobileSrc": "/images/opt/tours/desertsafari-5-480w.webp",
+    "mobileWidth": 480,
+    "mobileHeight": 320
+  },
+  "/images/DesertSafari/6.webp": {
+    "width": 719,
+    "height": 480,
+    "mobileSrc": "/images/opt/tours/desertsafari-6-480w.webp",
+    "mobileWidth": 480,
+    "mobileHeight": 320
+  },
+  "/images/DesertSafari/8.webp": {
+    "width": 1400,
+    "height": 1000,
+    "mobileSrc": "/images/opt/tours/desertsafari-8-480w.webp",
+    "mobileWidth": 480,
+    "mobileHeight": 343
+  },
+  "/images/DesertSafari/9.webp": {
+    "width": 547,
+    "height": 365,
+    "mobileSrc": "/images/opt/tours/desertsafari-9-480w.webp",
+    "mobileWidth": 480,
+    "mobileHeight": 320
+  },
+  "/images/Camelride/2.webp": {
+    "width": 720,
+    "height": 479,
+    "mobileSrc": "/images/opt/tours/camelride-2-480w.webp",
+    "mobileWidth": 480,
+    "mobileHeight": 319
+  },
+  "/images/Camelride/3.webp": {
+    "width": 1000,
+    "height": 661,
+    "mobileSrc": "/images/opt/tours/camelride-3-480w.webp",
+    "mobileWidth": 480,
+    "mobileHeight": 317
+  },
+  "/images/Camelride/4.webp": {
+    "width": 805,
+    "height": 1000,
+    "mobileSrc": "/images/opt/tours/camelride-4-480w.webp",
+    "mobileWidth": 480,
+    "mobileHeight": 596
+  },
+  "/images/Camelride/5.webp": {
+    "width": 1000,
+    "height": 667,
+    "mobileSrc": "/images/opt/tours/camelride-5-480w.webp",
+    "mobileWidth": 480,
+    "mobileHeight": 320
+  },
+  "/images/tours/buggy-rides.webp": {
+    "width": 320,
+    "height": 320,
+    "mobileSrc": "/images/opt/tours/tours-buggy-rides-480w.webp",
+    "mobileWidth": 320,
+    "mobileHeight": 320
+  },
+  "/images/tours/desert-safari.webp": {
+    "width": 320,
+    "height": 320,
+    "mobileSrc": "/images/opt/tours/tours-desert-safari-480w.webp",
+    "mobileWidth": 320,
+    "mobileHeight": 320
+  },
+  "/images/tours/premium-desert-safari.webp": {
+    "width": 320,
+    "height": 320,
+    "mobileSrc": "/images/opt/tours/tours-premium-desert-safari-480w.webp",
+    "mobileWidth": 320,
+    "mobileHeight": 320
+  },
+  "/images/tours/quad-biking.webp": {
+    "width": 320,
+    "height": 320,
+    "mobileSrc": "/images/opt/tours/tours-quad-biking-480w.webp",
+    "mobileWidth": 320,
+    "mobileHeight": 320
   }
 }

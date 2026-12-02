@@ -99,12 +99,14 @@ const galleryVideos = [
 	"https://res.cloudinary.com/dpqdendsm/video/upload/v1795872463/1127_1_wmpmkp.mov",
 ];
 
-// Interleave categories round-robin, verify every image exists on disk, and place videos every 3 images
+// Interleave categories round-robin, cap to 16 curated images to keep DOM lean, and place videos every 4 images
+const MAX_GALLERY_IMAGES = 16;
 const seenSrc = new Set<string>();
 const orderedImages: Array<{ kind: "image"; src: string; alt: string }> = [];
 const maxLen = Math.max(...categoryPools.map((p) => p.length));
-for (let i = 0; i < maxLen; i++) {
+for (let i = 0; i < maxLen && orderedImages.length < MAX_GALLERY_IMAGES; i++) {
 	for (const pool of categoryPools) {
+		if (orderedImages.length >= MAX_GALLERY_IMAGES) break;
 		const item = pool[i];
 		if (!item || seenSrc.has(item.src) || !imageExists(item.src)) continue;
 		seenSrc.add(item.src);
@@ -118,7 +120,7 @@ const rawItems: Array<
 let videoIdx = 0;
 orderedImages.forEach((img, idx) => {
 	rawItems.push(img);
-	if ((idx + 1) % 3 === 0 && videoIdx < galleryVideos.length) {
+	if ((idx + 1) % 4 === 0 && videoIdx < galleryVideos.length) {
 		rawItems.push({ kind: "video", url: galleryVideos[videoIdx++] });
 	}
 });
@@ -179,13 +181,9 @@ const galleryItems: GalleryItem[] = rawItems.map((item, idx) => {
 										class="gallery-video-poster"
 										src={item.poster}
 										alt=""
-										width="520"
-										height="360"
-										loading={
-											dupIdx === 0 && idx <= 6
-												? "eager"
-												: "lazy"
-										}
+										width="480"
+										height="330"
+										loading="lazy"
 										decoding="async"
 										draggable="false"
 									/>
@@ -201,21 +199,15 @@ const galleryItems: GalleryItem[] = rawItems.map((item, idx) => {
 								></video>
 							</div>
 						) : (() => {
-							const rImg = getResponsiveImage(item.src, 520, 360);
+							const rImg = getResponsiveImage(item.src, 480, 330);
 							return (
 								<div class="polaroid-media">
 									<img
-										src={rImg.src}
-										srcset={rImg.srcset}
-										sizes={rImg.srcset ? "(max-width: 640px) 78vw, 380px" : undefined}
+										src={rImg.preloadHref}
 										alt={dupIdx === 1 ? "" : item.alt}
 										width={rImg.width}
 										height={rImg.height}
-										loading={
-											dupIdx === 0 && idx <= 6
-												? "eager"
-												: "lazy"
-										}
+										loading="lazy"
 										decoding="async"
 										draggable="false"
 										onerror="this.closest('.polaroid-card')?.remove()"
@@ -243,24 +235,40 @@ const galleryItems: GalleryItem[] = rawItems.map((item, idx) => {
 		let lastMoveTime = 0;
 		let velocity = 0; // px per ms for flick inertia
 		let touchActive = false;
+		let cachedHalf = 0;
+		let currentScroll = 0;
+		let isVisible = false;
+		let rafId = 0;
+
+		const updateMetrics = () => {
+			cachedHalf = stage.scrollWidth / 2;
+		};
 
 		const wrapScroll = () => {
-			const half = stage.scrollWidth / 2;
-			if (half <= 0) return;
-			if (stage.scrollLeft >= half) {
-				stage.scrollLeft -= half;
-				scrollStart -= half;
-			} else if (stage.scrollLeft <= 0) {
-				stage.scrollLeft += half;
-				scrollStart += half;
+			if (cachedHalf <= 0) return;
+			if (currentScroll >= cachedHalf) {
+				currentScroll -= cachedHalf;
+				scrollStart -= cachedHalf;
+				stage.scrollLeft = currentScroll;
+			} else if (currentScroll <= 0) {
+				currentScroll += cachedHalf;
+				scrollStart += cachedHalf;
+				stage.scrollLeft = currentScroll;
 			}
 		};
 
-		// Initialize near the middle-start so user can drag both left & right immediately
+		// Initialize cached metrics & starting offset after initial paint
 		requestAnimationFrame(() => {
-			const half = stage.scrollWidth / 2;
-			if (half > 0) stage.scrollLeft = half * 0.1;
+			updateMetrics();
+			if (cachedHalf > 0) {
+				currentScroll = cachedHalf * 0.1;
+				stage.scrollLeft = currentScroll;
+			}
 		});
+
+		if ("ResizeObserver" in window) {
+			new ResizeObserver(updateMetrics).observe(stage);
+		}
 
 		stage.addEventListener("pointerdown", (e) => {
 			isDown = true;
@@ -269,6 +277,7 @@ const galleryItems: GalleryItem[] = rawItems.map((item, idx) => {
 			lastClientX = e.clientX;
 			lastMoveTime = performance.now();
 			scrollStart = stage.scrollLeft;
+			currentScroll = scrollStart;
 			stage.classList.add("is-dragging");
 			stage.setPointerCapture(e.pointerId);
 		});
@@ -283,7 +292,8 @@ const galleryItems: GalleryItem[] = rawItems.map((item, idx) => {
 			lastMoveTime = now;
 
 			const walk = e.clientX - startX;
-			stage.scrollLeft = scrollStart - walk;
+			currentScroll = scrollStart - walk;
+			stage.scrollLeft = currentScroll;
 			wrapScroll();
 		});
 
@@ -317,31 +327,38 @@ const galleryItems: GalleryItem[] = rawItems.map((item, idx) => {
 			{ passive: true },
 		);
 
-		if (!reduceMotion) {
-			let lastTime = performance.now();
-			const speedPxPerSec = 65;
+		let lastTime = performance.now();
+		const speedPxPerSec = 65;
 
-			const tick = (now: number) => {
-				const dtMs = Math.min(now - lastTime, 50);
-				const dt = dtMs / 1000;
-				lastTime = now;
+		const tick = (now: number) => {
+			if (!isVisible) {
+				rafId = 0;
+				return;
+			}
+			const dtMs = Math.min(now - lastTime, 50);
+			const dt = dtMs / 1000;
+			lastTime = now;
 
-				if (!isDown && !touchActive) {
-					if (Math.abs(velocity) > 0.04) {
-						stage.scrollLeft += velocity * dtMs;
-						velocity *= Math.pow(0.88, dtMs / 16);
-					} else {
-						velocity = 0;
-						stage.scrollLeft += speedPxPerSec * dt;
-					}
-					wrapScroll();
+			if (!isDown && !touchActive) {
+				if (Math.abs(velocity) > 0.04) {
+					currentScroll += velocity * dtMs;
+					velocity *= Math.pow(0.88, dtMs / 16);
+				} else {
+					velocity = 0;
+					currentScroll += speedPxPerSec * dt;
 				}
+				stage.scrollLeft = currentScroll;
+				wrapScroll();
+			}
 
-				requestAnimationFrame(tick);
-			};
+			rafId = requestAnimationFrame(tick);
+		};
 
-			requestAnimationFrame(tick);
-		}
+		const startAutoScroll = () => {
+			if (reduceMotion || rafId) return;
+			lastTime = performance.now();
+			rafId = requestAnimationFrame(tick);
+		};
 
 		// Lazy-load & autoplay gallery videos ONLY when the gallery section approaches the vertical viewport
 		const galleryVideos = stage.querySelectorAll<HTMLVideoElement>(
@@ -380,38 +397,46 @@ const galleryItems: GalleryItem[] = rawItems.map((item, idx) => {
 			}
 		};
 
-		// Preload only the next ~10 images ahead of the horizontal viewport (avoids flooding initial page load)
+		// Preload only the next ~10 images ahead of the horizontal viewport (batched reads before writes)
 		const galleryImgs = Array.from(
 			stage.querySelectorAll<HTMLImageElement>("img"),
 		);
 		const warmAhead = () => {
 			const viewLeft = stage.scrollLeft - 300;
-			const viewRight = stage.scrollLeft + stage.clientWidth + 1800;
+			const viewRight = stage.scrollLeft + stage.clientWidth + 1400;
+			const toEager: HTMLImageElement[] = [];
 			for (const img of galleryImgs) {
 				if (img.loading !== "lazy") continue;
 				const card = img.closest<HTMLElement>(".polaroid-card");
 				if (!card) continue;
 				const x = card.offsetLeft;
 				if (x >= viewLeft && x <= viewRight) {
-					img.loading = "eager";
+					toEager.push(img);
 				}
+			}
+			for (const img of toEager) {
+				img.loading = "eager";
 			}
 		};
 
 		if ("IntersectionObserver" in window) {
 			const stageObserver = new IntersectionObserver(
 				(entries) => {
-					if (entries.some((e) => e.isIntersecting)) {
+					const entry = entries[entries.length - 1];
+					isVisible = !!entry?.isIntersecting;
+					if (isVisible) {
 						warmAhead();
 						armVideos();
-						stageObserver.disconnect();
+						startAutoScroll();
 					}
 				},
 				{ rootMargin: "450px 0px" },
 			);
 			stageObserver.observe(stage);
 		} else {
+			isVisible = true;
 			armVideos();
+			startAutoScroll();
 		}
 		stage.addEventListener("scroll", warmAhead, { passive: true });
 		stage.addEventListener("pointerdown", warmAhead, { passive: true });

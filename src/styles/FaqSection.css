@@ -130,7 +130,7 @@
 	font-weight: 800;
 	letter-spacing: 0.08em;
 	text-transform: uppercase;
-	color: #b87416;
+	color: #8f5608;
 }
 
 .faq-inc-list,
@@ -156,13 +156,13 @@
 .faq-check-icon {
 	flex-shrink: 0;
 	margin-top: 3px;
-	color: #c8861e;
+	color: #8f5608;
 }
 
 .faq-x-icon {
 	flex-shrink: 0;
 	margin-top: 3px;
-	color: rgba(27, 39, 50, 0.45);
+	color: rgba(27, 39, 50, 0.72);
 }
 
 @media (prefers-reduced-motion: reduce) {
