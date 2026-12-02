@@ -4,7 +4,7 @@
 	padding-bottom: clamp(24px, 3vw, 40px);
 }
 
-.tour-page + .faq-section {
+.tour-page+.faq-section {
 	padding-top: clamp(24px, 3vw, 44px);
 	padding-bottom: clamp(28px, 3.5vw, 48px);
 }
@@ -16,7 +16,6 @@
 	padding: 0 clamp(16px, 3vw, 40px);
 }
 
-/* ---------- Top Auto-Sliding & Scrollable Media Strip ---------- */
 .top-slider-wrap {
 	position: relative;
 	width: 100%;
@@ -538,13 +537,16 @@ select.row-control {
 }
 
 @keyframes wa-icon-sway {
+
 	0%,
 	100% {
 		transform: translateX(0) rotate(0deg);
 	}
+
 	30% {
 		transform: translateX(-2.5px) rotate(-5deg);
 	}
+
 	65% {
 		transform: translateX(2.5px) rotate(5deg);
 	}
@@ -787,6 +789,7 @@ select.row-control {
 }
 
 @media (max-width: 640px) {
+
 	.booking-card,
 	.side-box {
 		padding: 20px 16px;
@@ -940,11 +943,9 @@ select.row-control {
 .other-card__scrim {
 	position: absolute;
 	inset: 0;
-	background: linear-gradient(
-		180deg,
-		rgba(14, 18, 24, 0.05) 35%,
-		rgba(14, 18, 24, 0.82) 100%
-	);
+	background: linear-gradient(180deg,
+			rgba(14, 18, 24, 0.05) 35%,
+			rgba(14, 18, 24, 0.82) 100%);
 	pointer-events: none;
 }
 
