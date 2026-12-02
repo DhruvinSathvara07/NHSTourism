@@ -1,0 +1,108 @@
+.error-page {
+	width: 100%;
+	overflow-x: clip;
+	padding: clamp(32px, 5vw, 72px) clamp(16px, 3vw, 40px) clamp(48px, 6vw, 84px);
+}
+
+.error-shell {
+	max-width: 1100px;
+	margin: 0 auto;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	text-align: center;
+}
+
+.error-card {
+	width: 100%;
+	background: var(--cream-white, #fffdf8);
+	border: 1px solid rgba(27, 39, 50, 0.14);
+	padding: clamp(36px, 5.5vw, 68px) clamp(20px, 4vw, 48px);
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+}
+
+.error-code {
+	display: inline-flex;
+	align-items: center;
+	gap: 10px;
+	font-family: "Dubai", var(--font-sans);
+	font-size: clamp(56px, 8vw, 96px);
+	font-weight: 700;
+	line-height: 0.95;
+	letter-spacing: -0.04em;
+	color: #b87416;
+}
+
+.error-title {
+	margin: 16px 0 0;
+	font-family: "Dubai", var(--font-sans);
+	font-size: clamp(30px, 3.8vw, 48px);
+	font-weight: 700;
+	line-height: 1.08;
+	letter-spacing: -0.02em;
+	color: var(--ink, #1b2732);
+}
+
+.error-sub {
+	margin: 14px 0 0;
+	max-width: 48ch;
+	font-size: clamp(15.5px, 1.2vw, 18px);
+	line-height: 1.6;
+	color: var(--ink-muted, rgba(27, 39, 50, 0.74));
+}
+
+.error-actions {
+	margin-top: clamp(24px, 3vw, 34px);
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: center;
+	gap: 14px;
+}
+
+.error-tours {
+	margin-top: clamp(28px, 3.5vw, 40px);
+	padding-top: clamp(22px, 2.8vw, 30px);
+	border-top: 1px solid rgba(27, 39, 50, 0.1);
+	width: 100%;
+}
+
+.error-tours__label {
+	display: block;
+	margin-bottom: 14px;
+	font-size: 12.5px;
+	font-weight: 800;
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+	color: rgba(27, 39, 50, 0.62);
+}
+
+.error-tours__links {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 10px;
+}
+
+.error-tour-pill {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	padding: 9px 16px;
+	background: var(--bg, #f6f1e7);
+	border: 1px solid rgba(27, 39, 50, 0.14);
+	color: var(--ink, #1b2732);
+	text-decoration: none;
+	font-size: 14px;
+	font-weight: 700;
+	transition:
+		border-color 180ms ease,
+		background-color 180ms ease;
+}
+
+.error-tour-pill:hover {
+	border-color: #b87416;
+	background: rgba(234, 182, 94, 0.18);
+}
