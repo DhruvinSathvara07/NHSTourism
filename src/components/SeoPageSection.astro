@@ -1,0 +1,35 @@
+---
+import "../styles/SeoPickupStrip.css";
+import { Compass } from "@lucide/astro";
+
+interface Props {
+	heading: string;
+	body: string;
+	tags?: string[];
+}
+
+const { heading, body, tags = [] } = Astro.props;
+---
+
+<section class="seo-pickup" aria-label={heading}>
+	<div class="seo-pickup__shell">
+		<div class="seo-pickup__head" style="margin-bottom: 14px;">
+			<h2 class="seo-pickup__label">{heading}</h2>
+		</div>
+
+		<p class="seo-pickup__note" style="max-width: 100%; margin-bottom: 16px; font-size: 15px; line-height: 1.7;">
+			{body}
+		</p>
+
+		{tags.length > 0 && (
+			<div style="display: flex; flex-wrap: wrap; gap: 8px;">
+				{tags.map((tag) => (
+					<span class="seo-pickup__item" style="display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px; font-size: 13px; font-weight: 700; color: var(--ink, #1b2732);">
+						<Compass size={14} stroke-width={2.1} style="color: #b87416; flex-shrink: 0;" aria-hidden="true" />
+						<span>{tag}</span>
+					</span>
+				))}
+			</div>
+		)}
+	</div>
+</section>

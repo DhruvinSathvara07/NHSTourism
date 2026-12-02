@@ -2,7 +2,9 @@
 import "../styles/Contact.css";
 import Layout from "../layouts/Layout.astro";
 import Navbar from "../components/Navbar.astro";
+import SeoPickupStrip from "../components/SeoPickupStrip.astro";
 import Footer from "../components/Footer.astro";
+import { getPageSeo } from "../data/seoCopy";
 import { toursData } from "../data/tours";
 import { cloudinaryVideoPoster, optimizeCloudinaryVideo } from "../utils/media";
 import { WHATSAPP_NUMBER } from "../utils/whatsapp";
@@ -51,11 +53,11 @@ const uaeCountry = countries.find((c) => c.iso2 === "ae") ?? {
 	dialCode: "+971",
 	flag: "🇦🇪",
 };
+const seo = getPageSeo("contact", {}, [], true);
 ---
 
 <Layout
-	title="Contact Us – NHS Tourism Dubai | Instant WhatsApp Tour Booking"
-	description="Contact NHS Tourism Dubai at Hyatt Regency Deira for instant desert safari, dune buggy, quad biking, and camel ride bookings via WhatsApp, phone, or email."
+	{...seo}
 	preloadImage={contactVideoPoster || "/images/DesertSafari/1.webp"}
 >
 	<Navbar currentHref="/contact" />
@@ -300,6 +302,8 @@ const uaeCountry = countries.find((c) => c.iso2 === "ae") ?? {
 				</div>
 			</aside>
 		</div>
+
+		<SeoPickupStrip pageKey="contact" />
 	</main>
 
 	<Footer />
