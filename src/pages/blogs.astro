@@ -3,8 +3,10 @@ import "../styles/Blogs.css";
 import Layout from "../layouts/Layout.astro";
 import Navbar from "../components/Navbar.astro";
 import CtaSection from "../components/CtaSection.astro";
+import SeoPageSection from "../components/SeoPageSection.astro";
 import Footer from "../components/Footer.astro";
 import { blogPosts } from "../data/blogs";
+import { getPageSeo } from "../data/seoCopy";
 import { cloudinaryVideoPoster, optimizeCloudinaryVideo } from "../utils/media";
 import { ArrowRight } from "@lucide/astro";
 
@@ -21,11 +23,11 @@ const blogsVideoMobile = optimizeCloudinaryVideo(blogsVideoRaw, {
 const blogsVideoPoster = cloudinaryVideoPoster(blogsVideoRaw, 1280);
 
 const categories = ["All", "Desert Safari", "Buggy & Quad", "Travel Tips"];
+const seo = getPageSeo("blogs");
 ---
 
 <Layout
-	title="Blogs – NHS Tourism Dubai"
-	description="Read Dubai desert safari tips, buggy & quad biking guides, seasonal advice, and insider recommendations from NHS Tourism."
+	{...seo}
 	preloadImage={blogsVideoPoster || "/images/DesertSafari/1.webp"}
 >
 	<Navbar currentHref="/blogs" />
@@ -119,6 +121,19 @@ const categories = ["All", "Desert Safari", "Buggy & Quad", "Travel Tips"];
 				))}
 			</div>
 		</section>
+
+		<SeoPageSection
+			heading="Dubai Desert Safari & Off-Road Planning Guides"
+			body="Every guide on NHS Tourism is written by our Dubai desert operations team at Hyatt Regency Deira—covering Evening vs. Morning Desert Safaris, Private vs. Shared 4x4 Land Cruisers, VIP Majlis camps, Can-Am Maverick R buggies, Yamaha Raptor 700R quad biking in Lahbab Red Dunes, and Dubai hotel pickup timings."
+			tags={[
+				"Desert Safari vs Premium VIP",
+				"Morning vs Evening Safari",
+				"Private vs Shared 4x4",
+				"Can-Am Maverick R Guide",
+				"Raptor 700R vs Polaris RZR",
+				"Dubai Hotel Pickup Tips",
+			]}
+		/>
 
 		<CtaSection />
 	</main>

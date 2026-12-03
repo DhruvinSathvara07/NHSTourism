@@ -3,8 +3,11 @@ import "../../styles/Blogs.css";
 import Layout from "../../layouts/Layout.astro";
 import Navbar from "../../components/Navbar.astro";
 import CtaSection from "../../components/CtaSection.astro";
+import FaqSection from "../../components/FaqSection.astro";
+import SeoPageSection from "../../components/SeoPageSection.astro";
 import Footer from "../../components/Footer.astro";
 import { blogPosts, type BlogPost } from "../../data/blogs";
+import { SITE_URL } from "../../utils/seo";
 import { getWhatsAppUrl } from "../../utils/whatsapp";
 import { siWhatsapp } from "simple-icons";
 import { ArrowLeft, ArrowRight, Calendar, Compass, Tag } from "@lucide/astro";
@@ -25,13 +28,81 @@ const relatedPosts = blogPosts.filter((p) => p.slug !== post.slug).slice(0, 3);
 const whatsappHref = getWhatsAppUrl(
 	`Hey NHS Tourism! I read "${post.title}" and would like to book a Dubai tour.`,
 );
+const seoTitle = post.seoTitle ?? `${post.title} – NHS Tourism Dubai`;
+const seoDescription = post.seoDescription ?? post.excerpt;
+const seoKeywords = Array.from(
+	new Set(
+		[
+			...(post.keywords ?? []),
+			post.category.toLowerCase(),
+			"nhs tourism dubai",
+		]
+			.map((k) => k.trim())
+			.filter(Boolean),
+	),
+).join(", ");
+const canonicalArticleUrl = `${SITE_URL}/blogs/${post.slug}/`;
+
+const jsonLdGraph: Record<string, unknown>[] = [
+	{
+		"@context": "https://schema.org",
+		"@type": "Article",
+		headline: post.title,
+		description: seoDescription,
+		image: `${SITE_URL}${encodeURI(post.image)}`,
+		mainEntityOfPage: canonicalArticleUrl,
+		...(post.publishedTime
+			? { datePublished: post.publishedTime, dateModified: post.publishedTime }
+			: {}),
+		author: {
+			"@type": "Organization",
+			name: "NHS Tourism",
+		},
+		publisher: {
+			"@type": "Organization",
+			name: "NHS Tourism",
+		},
+	},
+	{
+		"@context": "https://schema.org",
+		"@type": "BreadcrumbList",
+		itemListElement: [
+			{ "@type": "ListItem", position: 1, name: "Home", item: `${SITE_URL}/` },
+			{ "@type": "ListItem", position: 2, name: "Blogs", item: `${SITE_URL}/blogs/` },
+			{ "@type": "ListItem", position: 3, name: post.title, item: canonicalArticleUrl },
+		],
+	},
+];
+
+if (post.faqs?.length) {
+	jsonLdGraph.push({
+		"@context": "https://schema.org",
+		"@type": "FAQPage",
+		mainEntity: post.faqs.map((f) => ({
+			"@type": "Question",
+			name: f.question,
+			acceptedAnswer: {
+				"@type": "Answer",
+				text: f.answer,
+			},
+		})),
+	});
+}
 ---
 
 <Layout
-	title={`${post.title} – NHS Tourism Dubai`}
-	description={post.excerpt}
+	title={seoTitle}
+	description={seoDescription}
+	keywords={seoKeywords}
+	ogType="article"
+	ogImage={encodeURI(post.image)}
 	preloadImage={encodeURI(post.image)}
 >
+	<script
+		type="application/ld+json"
+		slot="head"
+		set:html={JSON.stringify(jsonLdGraph)}
+	/>
 	<Navbar currentHref="/blogs" />
 
 	<main class="blogs-page">
@@ -168,6 +239,12 @@ const whatsappHref = getWhatsAppUrl(
 			</div>
 		</section>
 
+		{post.faqs?.length && <FaqSection faqs={post.faqs} />}
+		<SeoPageSection
+			heading={`${post.category} Guide – Book With NHS Tourism Dubai`}
+			body={`${post.excerpt} Ready to experience ${post.tourLabel.replace(/^(Explore|Book)\s+/i, "")} in Dubai’s Lahbab Red Dunes? Instant WhatsApp confirmation and 4x4 hotel pickup across Dubai are available daily.`}
+			tags={post.keywords ?? [post.category, "Lahbab Red Dunes", "4x4 Hotel Pickup Dubai"]}
+		/>
 		<CtaSection />
 	</main>
 

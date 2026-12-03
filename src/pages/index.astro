@@ -9,14 +9,23 @@ import Reviews from '../components/Reviews.astro';
 import FaqSection from '../components/FaqSection.astro';
 import Gallery from '../components/Gallery.astro';
 import CtaSection from '../components/CtaSection.astro';
+import SeoPickupStrip from '../components/SeoPickupStrip.astro';
 import Footer from '../components/Footer.astro';
+import { getPageSeo } from '../data/seoCopy';
+
+const seo = getPageSeo('home', {}, [], true);
 ---
 
 <Layout
+<<<<<<< Updated upstream
 	title="NHS Tourism – Guided Desert UTV Rides"
 	preloadImage="/images/opt/hero-640w.webp"
 	preloadSrcSet="/images/opt/hero-640w.webp 640w, /images/opt/hero-960w.webp 960w, /images/opt/hero-1280w.webp 1280w"
 	preloadSizes="(max-width: 768px) 94vw, 92vw"
+=======
+	{...seo}
+	preloadImage="/images/opt/hero-640w.webp"
+>>>>>>> Stashed changes
 >
 	<Navbar currentHref="#home" />
 	<Hero />
@@ -26,6 +35,7 @@ import Footer from '../components/Footer.astro';
 	<Reviews />
 	<FaqSection />
 	<Gallery />
+	<SeoPickupStrip pageKey="home" />
 	<CtaSection />
 	<Footer />
 </Layout>

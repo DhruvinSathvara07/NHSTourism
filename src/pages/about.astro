@@ -4,7 +4,9 @@ import Layout from "../layouts/Layout.astro";
 import Navbar from "../components/Navbar.astro";
 import Reviews from "../components/Reviews.astro";
 import CtaSection from "../components/CtaSection.astro";
+import SeoPageSection from "../components/SeoPageSection.astro";
 import Footer from "../components/Footer.astro";
+import { getPageSeo } from "../data/seoCopy";
 import { cloudinaryVideoPoster, optimizeCloudinaryVideo } from "../utils/media";
 import { getWhatsAppUrl } from "../utils/whatsapp";
 import { siWhatsapp } from "simple-icons";
@@ -65,11 +67,11 @@ const standards = [
 		alt: "Traditional Bedouin camel caravan across Dubai red dunes",
 	},
 ];
+const seo = getPageSeo("about", {}, [], true);
 ---
 
 <Layout
-	title="About Us – NHS Tourism Dubai | 10+ Years of Desert Safari & Off-Road Adventures"
-	description="Learn about NHS Tourism Dubai—over 10 years of guided 4x4 desert safaris, VIP Arabian camps, Can-Am dune buggy rides, quad biking, and camel treks from our Deira, Dubai office."
+	{...seo}
 	preloadImage={aboutVideoPoster || "/images/DesertSafari/1.webp"}
 >
 	<Navbar currentHref="/about" />
@@ -133,6 +135,13 @@ const standards = [
 						Yamaha Raptor 700R, or take a peaceful sunset camel trek, every detail—from
 						door-to-door 4x4 hotel pickup to your evening return—is handled with calm
 						professionalism.
+					</p>
+					<p class="about-copy">
+						Operating from our office at Hyatt Regency Deira, our 4x4 Land Cruiser fleet
+						collects guests daily across Deira, Bur Dubai, Downtown Dubai, Business Bay,
+						Dubai Marina, Palm Jumeirah, JBR, Al Barsha, JVC, Dubai Hills Estate, Arabian
+						Ranches, Dubai Creek Harbour, and Discovery Gardens—taking you straight into
+						Dubai’s Lahbab Red Dunes and Al Awir desert corridors.
 					</p>
 				</div>
 
@@ -265,6 +274,18 @@ const standards = [
 		</section>
 
 		<Reviews />
+		<SeoPageSection
+			heading="Dubai Desert Safari Operator – Deira & All-Dubai Coverage"
+			body="Based at Hyatt Regency Deira, NHS Tourism has spent over 10 years organizing safe, transparent 4x4 Desert Safaris, VIP Arabian Camps, Can-Am Maverick R dune buggy rides, Yamaha Raptor 700R quad biking, and sunset camel treks across Dubai’s Lahbab Red Dunes and Al Awir desert."
+			tags={[
+				"Hyatt Regency Deira Office",
+				"Lahbab Red Dunes",
+				"Al Awir Desert",
+				"4x4 Land Cruiser Fleet",
+				"Licensed Desert Guides",
+				"No License Buggy & Quad Rides",
+			]}
+		/>
 		<CtaSection />
 	</main>
 

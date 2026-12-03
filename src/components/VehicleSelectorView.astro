@@ -4,7 +4,10 @@ import Layout from "../layouts/Layout.astro";
 import Navbar from "./Navbar.astro";
 import BookNowButton from "./BookNowButton.astro";
 import Reviews from "./Reviews.astro";
+import SeoPageSection from "./SeoPageSection.astro";
 import Footer from "./Footer.astro";
+import { getPageSeo } from "../data/seoCopy";
+import { PAGE_KEYWORDS, type SeoPageKey } from "../data/seoKeywords";
 import type { TourItem } from "../data/tours";
 import { getResponsiveImage } from "../utils/media";
 
@@ -23,15 +26,25 @@ const firstCardImg = getResponsiveImage(
 	480,
 );
 const cardSizes = "(max-width: 819px) 92vw, 46vw";
+const selectorTitle = isBuggyRides
+	? "Select Your Buggy Ride – NHS Tourism Dubai"
+	: isQuadBiking
+		? "Select Your Quad Bike – NHS Tourism Dubai"
+		: `Select Your Vehicle – ${tour.title} | NHS Tourism Dubai`;
+const seo = getPageSeo(
+	tour.slug as SeoPageKey,
+	{
+		title: selectorTitle,
+		description: `Choose your ${tour.title} vehicle in Dubai with NHS Tourism. Compare options and book online in seconds.`,
+		ogImage: encodeURI(tour.heroImage),
+	},
+	[],
+	true,
+);
 ---
 
 <Layout
-	title={isBuggyRides
-		? "Select Your Buggy Ride – NHS Tourism Dubai"
-		: isQuadBiking
-			? "Select Your Quad Bike – NHS Tourism Dubai"
-			: `Select Your Vehicle – ${tour.title} | NHS Tourism Dubai`}
-	description={`Choose your ${tour.title} vehicle in Dubai with NHS Tourism. Compare options and book online in seconds.`}
+	{...seo}
 	preloadImage={firstCardImg.preloadHref}
 	preloadSrcSet={firstCardImg.srcset}
 	preloadSizes={firstCardImg.srcset ? cardSizes : undefined}
@@ -119,6 +132,13 @@ const cardSizes = "(max-width: 819px) 92vw, 46vw";
 		</section>
 	</main>
 
+	<SeoPageSection
+		heading={`Choose Your ${tour.title} Package in Dubai`}
+		body={isBuggyRides
+			? "Self-drive 2-Seater & 4-Seater Can-Am Maverick R and Polaris dune buggy rides in Dubai’s Lahbab Red Dunes—sanitized helmet, goggles, gloves & safety briefing included, with no driving license required."
+			: "Ride Yamaha Raptor 700R and 500cc 4x4 quad bikes across Dubai’s open Lahbab Red Dunes with experienced desert marshals, full safety gear, and flexible morning or sunset slots."}
+		tags={PAGE_KEYWORDS[tour.slug as SeoPageKey]?.slice(0, 6) ?? []}
+	/>
 	<Reviews />
 	<Footer />
 </Layout>

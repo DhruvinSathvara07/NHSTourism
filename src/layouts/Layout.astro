@@ -1,22 +1,45 @@
 ---
 import "../styles/globals.css";
 import WhatsAppFloat from "../components/WhatsAppFloat.astro";
+import {
+	DEFAULT_OG_IMAGE,
+	LOCAL_BUSINESS_JSON_LD,
+	SITE_NAME,
+	SITE_URL,
+} from "../utils/seo";
 
 interface Props {
 	title?: string;
 	description?: string;
+	keywords?: string;
+	robots?: string;
+	canonical?: string;
+	ogImage?: string;
+	ogType?: "website" | "article";
 	preloadImage?: string;
 	preloadSrcSet?: string;
 	preloadSizes?: string;
 }
 
 const {
-	title = "NHS Tourism – Guided Desert UTV Rides",
-	description = "Guided desert UTV adventures and off-road tourism experiences.",
+	title = "NHS Tourism – Dubai Desert Safari, Dune Buggy & Quad Biking",
+	description = "Book top-rated Dubai Desert Safari, VIP Premium Safari, Can-Am Dune Buggy, Quad Biking, and Camel Rides with 4x4 hotel pickup across Dubai.",
+	keywords,
+	robots = "index, follow",
+	canonical,
+	ogImage = DEFAULT_OG_IMAGE,
+	ogType = "website",
 	preloadImage,
 	preloadSrcSet,
 	preloadSizes,
 } = Astro.props;
+
+const canonicalUrl =
+	canonical ?? new URL(Astro.url.pathname, SITE_URL).toString();
+const ogImageUrl = ogImage.startsWith("http")
+	? ogImage
+	: new URL(ogImage, SITE_URL).toString();
+const isIndexable = !robots.includes("noindex");
 ---
 
 <!doctype html>
@@ -47,6 +70,9 @@ const {
 		/>
 		<link rel="icon" href="/favicon.ico" />
 		<meta name="description" content={description} />
+		{keywords && <meta name="keywords" content={keywords} />}
+		<meta name="robots" content={robots} />
+		{isIndexable && <link rel="canonical" href={canonicalUrl} />}
 		<title>{title}</title>
 
 		{preloadImage && (
@@ -86,9 +112,23 @@ const {
 		<!-- Preconnect Cloudinary video CDN -->
 		<link rel="preconnect" href="https://res.cloudinary.com" crossorigin />
 		<link rel="dns-prefetch" href="https://res.cloudinary.com" />
+		<meta property="og:site_name" content={SITE_NAME} />
+		<meta property="og:locale" content="en_AE" />
+		<meta property="og:url" content={canonicalUrl} />
 		<meta property="og:title" content={title} />
 		<meta property="og:description" content={description} />
-		<meta property="og:type" content="website" />
+		<meta property="og:type" content={ogType} />
+		<meta property="og:image" content={ogImageUrl} />
+		<meta name="twitter:card" content="summary_large_image" />
+		<meta name="twitter:title" content={title} />
+		<meta name="twitter:description" content={description} />
+		<meta name="twitter:image" content={ogImageUrl} />
+		{isIndexable && (
+			<script
+				type="application/ld+json"
+				set:html={JSON.stringify(LOCAL_BUSINESS_JSON_LD)}
+			/>
+		)}
 		<slot name="head" />
 	</head>
 	<body>

@@ -3,8 +3,11 @@ import "../styles/TourDetail.css";
 import Layout from "../layouts/Layout.astro";
 import Navbar from "./Navbar.astro";
 import FaqSection from "./FaqSection.astro";
+import SeoPageSection from "./SeoPageSection.astro";
 import Reviews from "./Reviews.astro";
 import Footer from "./Footer.astro";
+import { getPageSeo } from "../data/seoCopy";
+import { PAGE_KEYWORDS, type SeoPageKey } from "../data/seoKeywords";
 import { toursData, type TourItem } from "../data/tours";
 import { allCountries } from "country-telephone-data";
 import {
@@ -263,11 +266,20 @@ const jsonLd = {
 	"@context": "https://schema.org",
 	"@graph": jsonLdGraph,
 };
+const seo = getPageSeo(
+	tour.slug as SeoPageKey,
+	{
+		title: seoTitle,
+		description: seoDescription,
+		ogImage: encodeURI(tour.heroImage),
+	},
+	[pageTitle.toLowerCase()],
+	true,
+);
 ---
 
 <Layout
-	title={seoTitle}
-	description={seoDescription}
+	{...seo}
 	preloadImage={firstPreloadImage}
 	preloadSrcSet={firstSlideImg.srcset}
 	preloadSizes={firstSlideImg.srcset ? sliderImgSizes : undefined}
@@ -811,6 +823,17 @@ const jsonLd = {
 							))}
 						</dl>
 					</div>
+
+					<div class="body-block">
+						<h3 class="body-heading">{pageTitle} Pickup &amp; Desert Location</h3>
+						<p class="body-copy">
+							NHS Tourism operates {pageTitle} in Dubai’s Lahbab Red Dunes and desert
+							camp corridors with convenient 4x4 pickup and drop-off from Deira, Bur
+							Dubai, Downtown Dubai, Business Bay, Dubai Marina, Palm Jumeirah, JBR,
+							Al Barsha, JVC, Dubai Hills Estate, Arabian Ranches, Dubai Creek Harbour,
+							and Discovery Gardens.
+						</p>
+					</div>
 				</article>
 			</div>
 
@@ -970,6 +993,11 @@ const jsonLd = {
 		</section>
 	</main>
 
+	<SeoPageSection
+		heading={`Book ${pageTitle} in Dubai With NHS Tourism`}
+		body={`Experience ${pageTitle} (${defaultVehicle?.duration ?? tour.duration}) starting from AED ${initialPrice.toLocaleString("en-US")} in Dubai’s Lahbab Red Dunes. Operated by licensed desert guides with instant WhatsApp booking and 4x4 hotel pickup across Dubai.`}
+		tags={PAGE_KEYWORDS[tour.slug as SeoPageKey]?.slice(0, 6) ?? []}
+	/>
 	<FaqSection faqs={activeFaqs} />
 	<Reviews />
 	<Footer />

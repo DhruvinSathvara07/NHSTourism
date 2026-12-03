@@ -1,0 +1,51 @@
+---
+import "../styles/SeoPickupStrip.css";
+import { DUBAI_PICKUP_ZONES } from "../data/locations";
+import { COMMON_SEO_SENTENCES, PAGE_PICKUP_NOTES } from "../data/seoCopy";
+import type { SeoPageKey } from "../data/seoKeywords";
+import { MapPin } from "@lucide/astro";
+
+interface Props {
+	pageKey?: SeoPageKey;
+	heading?: string;
+	note?: string;
+}
+
+const {
+	pageKey,
+	heading = "4x4 Hotel Pickup Across Dubai",
+	note,
+} = Astro.props;
+
+const resolvedNote =
+	note ??
+	(pageKey ? PAGE_PICKUP_NOTES[pageKey] : undefined) ??
+	COMMON_SEO_SENTENCES.pickupNotice;
+---
+
+{DUBAI_PICKUP_ZONES.length > 0 && (
+	<section class="seo-pickup" aria-label={heading}>
+		<div class="seo-pickup__shell">
+			<div class="seo-pickup__head">
+				<h2 class="seo-pickup__label">{heading}</h2>
+				{resolvedNote && <p class="seo-pickup__note">{resolvedNote}</p>}
+			</div>
+
+			<div class="seo-pickup__grid">
+				{DUBAI_PICKUP_ZONES.map((zone) => (
+					<div class="seo-pickup__item">
+						<div class="seo-pickup__name">
+							<MapPin size={15} stroke-width={2.2} aria-hidden="true" />
+							<span>{zone.name}</span>
+						</div>
+						{zone.landmarks.length > 0 && (
+							<p class="seo-pickup__landmarks">
+								{zone.landmarks.join(" · ")}
+							</p>
+						)}
+					</div>
+				))}
+			</div>
+		</div>
+	</section>
+)}
