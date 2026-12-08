@@ -1,90 +1,13 @@
 ---
 import "../styles/FaqSection.css";
 import { Check, Plus, X } from "@lucide/astro";
-
-interface FaqItem {
-	question: string;
-	answer?: string;
-	included?: string[];
-	excluded?: string[];
-}
+import { HOMEPAGE_FAQS, type HomeFaqItem } from "../data/homeFaqs";
 
 interface Props {
-	faqs?: FaqItem[];
+	faqs?: HomeFaqItem[];
 }
 
-const defaultFaqs: FaqItem[] = [
-	{
-		question:
-			"Which one is better: Desert Safari or Premium Desert Safari?",
-		answer: "The Premium Desert Safari is best for a luxury, VIP Dubai desert safari experience, featuring a Premium Top VIP Camp, luxurious seating, starters & live veg/non-veg BBQ buffets until camp end, Arabic costume photography, unlimited refreshments, and fireworks alongside Belly Dance, Fire, and Tanura shows. Our standard Desert Safari is ideal if you want great value with all essential desert activities included.",
-	},
-	{
-		question: "What is included in the Desert Safari?",
-		included: [
-			"Hotel Pickup and Drop-off in a 4x4 Vehicle",
-			"Short Camel Ride Around a Track",
-			"Traditional Welcome in Camp",
-			"Soft Drinks, Water Bottles",
-			"Dune Bashing",
-			"Sand Boarding",
-			"Henna Painting",
-			"BBQ Dinner",
-			"Belly Dance",
-			"Fire Show",
-			"Tanura Show",
-		],
-		excluded: [
-			"Quad Bike Ride (Optional)",
-			"Waiter Service",
-			"Souvenir",
-			"Beverage Alcohol",
-		],
-	},
-	{
-		question: "Is safety gear provided for every tour?",
-		answer: "Yes. Every buggy and quad rider receives a sanitized helmet, dust goggles, and gloves, and all vehicles are equipped with roll cages, four-point harnesses, and first-aid support.",
-	},
-	{
-		question: "What is the best time of year to go on a Dubai city tour?",
-		answer: "The best time to go on a Dubai city tour is during the cooler months, from November to March. During this period, temperatures are more pleasant, making it easier to enjoy outdoor attractions and sightseeing.",
-	},
-	{
-		question: "What is included in the Premium Desert Safari?",
-		included: [
-			"Pick-up & Drop-off (From Your Location)",
-			"Thrilling Dune Bashing in 4x4",
-			"Traditional Welcome in Camp",
-			"Camel Ride",
-			"Premium Top VIP Camp",
-			"Luxurious Sitting Area",
-			"Live Buffets Until Camp End",
-			"Live Veg BBQ and Non-Veg BBQ",
-			"Sandboarding (Optional)",
-			"Starters & Appetizers After Sunset",
-			"Buffet Dinner (Veg & Non-Veg) with Top Quality Food",
-			"Arabic Costume Photography",
-			"Unlimited Soft Drinks, Water, Tea & Coffee",
-			"Henna Painting",
-			"Belly Dance",
-			"Fire Show",
-			"Tanura Show",
-			"Additional Shows: Fireworks",
-		],
-		excluded: ["ATV Quad Bike Ride", "Souvenir", "Beverage Alcohol"],
-	},
-	{
-		question: "Can I book a private group or sunrise tour?",
-		answer: "Yes, you can book a private group or sunrise tour. Whether you are planning for a couple, family, or corporate group, we arrange private experiences with flexible sunrise, morning, and sunset slots.",
-	},
-	{
-		question:
-			"Do I need a driving license for buggy rental and quad biking in Dubai?",
-		answer: "No driving license is required for buggy rental or quad biking in Dubai. Our guides provide a full safety briefing before your ride, and the minimum age is 12+.",
-	},
-];
-
-const { faqs = defaultFaqs } = Astro.props;
+const { faqs = HOMEPAGE_FAQS } = Astro.props;
 ---
 
 <section id="faq" class="faq-section" aria-labelledby="faq-heading">

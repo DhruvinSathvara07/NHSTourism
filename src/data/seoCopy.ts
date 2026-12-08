@@ -38,82 +38,78 @@ export const PAGE_PICKUP_NOTES: Record<SeoPageKey, string> = {
 
 export const PAGE_SEO_META: Partial<Record<SeoPageKey, PageSeoMeta>> = {
 	home: {
-		title: "NHS Tourism Dubai – Desert Safari, Dune Buggy & Quad Biking",
+		title: "Dubai Desert Safari | Dune Bashing & BBQ - NHS Tourism",
 		description:
-			"Book #1 Dubai Desert Safari (AED 120), VIP Premium Desert Safari (AED 150), Can-Am Dune Buggy, Yamaha Raptor 700R Quad Biking & Camel Rides with 4x4 hotel pickup across Dubai.",
+			"Book Dubai Desert Safari from AED 120 or VIP Safari from AED 150. Enjoy 4x4 hotel pickup, Lahbab red-dune bashing, camel ride, BBQ dinner & live shows today.",
 		ogImage: "/images/DesertSafari/1.webp",
 	},
 	about: {
-		title: "About Us – NHS Tourism Dubai | 10+ Years of Desert Safari & Off-Road Adventures",
+		title: "About NHS Tourism | Dubai Desert Safari Tour Operator",
 		description:
-			"Learn about NHS Tourism Dubai—over 10 years of guided 4x4 desert safaris, VIP Arabian camps, Can-Am dune buggy rides, quad biking, and camel treks from our Hyatt Regency Deira office.",
+			"Discover NHS Tourism Dubai at Hyatt Regency Deira. Over 10 years of licensed 4x4 desert safari tours, VIP Arabian camps, dune bashing & family hospitality.",
 		ogImage: "/images/DesertSafari/7.webp",
 	},
 	blogs: {
-		title: "Blogs – NHS Tourism Dubai | Desert Safari & Dune Buggy Guides",
+		title: "Dubai Desert Safari Blog | Travel Tips & Guides - NHS",
 		description:
-			"Read Dubai desert safari tips, buggy & quad biking guides, seasonal advice, and insider recommendations from NHS Tourism.",
+			"Read expert Dubai desert safari guides, package comparisons, hotel pickup timings, what to wear tips, and Lahbab dune advice from NHS Tourism Dubai.",
 		ogImage: "/images/DesertSafari/1.webp",
 	},
 	contact: {
-		title: "Contact Us – NHS Tourism Dubai | Instant WhatsApp Tour Booking",
+		title: "Contact NHS Tourism | Dubai Desert Safari Bookings",
 		description:
-			"Contact NHS Tourism Dubai at Hyatt Regency Deira for instant desert safari, dune buggy, quad biking, and camel ride bookings via WhatsApp, phone, or email.",
+			"Contact NHS Tourism at Hyatt Regency Deira, Dubai for instant desert safari bookings, private 4x4 family packages, UAE pickups & direct WhatsApp support.",
 		ogImage: "/images/DesertSafari/1.webp",
 	},
 	"desert-safari": {
-		title: "Desert Safari Dubai | From AED 120 · 4x4 Dune Bashing & BBQ – NHS Tourism",
+		title: "Dubai Desert Safari Tour | AED 120 BBQ & Shows - NHS",
 		description:
-			"Book the best Dubai Desert Safari from AED 120. Includes 4x4 hotel pickup across Dubai, Lahbab red-dune bashing, sandboarding, camel ride, live BBQ dinner & 3 shows.",
+			"Reserve your 8-hour Dubai Desert Safari tour from AED 120. Includes 4x4 hotel pickup, Lahbab dune bashing, sandboarding, camel ride, BBQ dinner & 3 shows.",
 		ogImage: "/images/DesertSafari/7.webp",
 	},
 	"premium-desert-safari": {
-		title: "Premium VIP Desert Safari Dubai | From AED 150 · VIP Majlis & Buffet – NHS Tourism",
+		title: "Luxury Desert Safari Dubai | VIP Camp AED 150 - NHS",
 		description:
-			"Upgrade to our Premium VIP Desert Safari in Dubai from AED 150. VIP Majlis seating, starters, live veg & non-veg BBQ buffets, fireworks, Belly Dance, Fire & Tanura shows.",
+			"Experience our Luxury VIP Desert Safari in Dubai from AED 150. Includes 4x4 pickup, VIP Majlis camp, sunset starters, live BBQ buffets, fireworks & shows.",
 		ogImage: "/images/tours/premium-desert-safari-card.webp",
 	},
 	"buggy-rides": {
-		title: "Dune Buggy Rides Dubai | Can-Am Maverick R & Polaris – NHS Tourism",
+		title: "Dune Buggy Safari Dubai | Can-Am & Polaris - NHS Tourism",
 		description:
-			"Self-drive 2-Seater & 4-Seater Can-Am Maverick R and Polaris dune buggy rides in Dubai’s Lahbab red dunes. Full safety gear included—no driving license required.",
+			"Drive self-drive 2-seater & 4-seater Can-Am Maverick R and Polaris dune buggies in Dubai Lahbab red dunes. Full safety gear included, no license needed.",
 		ogImage: "/images/buggyrides/CAN-AM Maverick R/buggyrides1.webp",
 	},
 	"quad-biking": {
-		title: "Quad Biking Dubai | Yamaha Raptor 700R & 500cc ATV – NHS Tourism",
+		title: "Quad Biking Dubai | Yamaha Raptor 700R & 500cc - NHS",
 		description:
-			"Ride a Yamaha Raptor 700R or 500cc quad bike across Dubai’s open red sand dunes with experienced marshals, sanitized safety gear, and optional hotel transfers.",
+			"Ride Yamaha Raptor 700R and 500cc 4x4 quad bikes across Dubai Lahbab red dunes with experienced desert marshals, safety gear & instant WhatsApp booking.",
 		ogImage: "/images/quadbiking/Raptor 700 R/1.webp",
 	},
 	"camel-ride": {
-		title: "#1 Camel Ride in Dubai Desert Safari | AED 35 for 15 Mins – NHS Tourism",
+		title: "Camel Ride Dubai Desert | AED 35 Trekking - NHS Tourism",
 		description:
-			"Book the #1 Camel Ride in Dubai Desert Safari for just AED 35 per person (15 minutes). Enjoy scenic red-dune camel trekking, Bedouin hospitality, photo stops & instant booking with NHS Tourism.",
+			"Enjoy a guided 15-minute camel ride in Dubai desert for AED 35 per person. Scenic red-dune caravan, sunset photo stops, family-friendly pace & instant booking.",
 		ogImage: "/images/Camelride/1.webp",
 	},
 };
 
 /**
- * Resolves a page's full SEO props (`title`, `description`, `keywords`, etc.)
- * from `PAGE_SEO_META` + `getPageKeywords()`, with optional per-page overrides.
+ * Resolves a page's full SEO props (`title`, `description`, `ogImage`, etc.)
+ * from `PAGE_SEO_META`, with optional per-page overrides.
  */
 export function getPageSeo(
 	pageKey: SeoPageKey,
 	overrides: Partial<PageSeoMeta> = {},
-	extraKeywords: string[] = [],
-	includeLocations = false,
+	_extraKeywords: string[] = [],
+	_includeLocations = false,
 ): PageSeoMeta {
 	const base = PAGE_SEO_META[pageKey] ?? {
 		title: "",
 		description: "",
 	};
-	const resolvedKeywords =
-		overrides.keywords ??
-		getPageKeywords(pageKey, extraKeywords, includeLocations);
 
 	return {
 		...base,
 		...overrides,
-		...(resolvedKeywords ? { keywords: resolvedKeywords } : {}),
 	};
 }

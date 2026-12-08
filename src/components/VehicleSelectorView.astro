@@ -10,6 +10,7 @@ import { getPageSeo } from "../data/seoCopy";
 import { PAGE_KEYWORDS, type SeoPageKey } from "../data/seoKeywords";
 import type { TourItem } from "../data/tours";
 import { getResponsiveImage } from "../utils/media";
+import { buildBreadcrumbJsonLd, SITE_URL } from "../utils/seo";
 
 interface Props {
 	tour: TourItem;
@@ -26,21 +27,41 @@ const firstCardImg = getResponsiveImage(
 	480,
 );
 const cardSizes = "(max-width: 819px) 92vw, 46vw";
-const selectorTitle = isBuggyRides
-	? "Select Your Buggy Ride – NHS Tourism Dubai"
-	: isQuadBiking
-		? "Select Your Quad Bike – NHS Tourism Dubai"
-		: `Select Your Vehicle – ${tour.title} | NHS Tourism Dubai`;
-const seo = getPageSeo(
-	tour.slug as SeoPageKey,
-	{
-		title: selectorTitle,
-		description: `Choose your ${tour.title} vehicle in Dubai with NHS Tourism. Compare options and book online in seconds.`,
-		ogImage: encodeURI(tour.heroImage),
-	},
-	[],
-	true,
-);
+const seo = getPageSeo(tour.slug as SeoPageKey, {
+	ogImage: encodeURI(tour.heroImage),
+});
+const selectorJsonLd = {
+	"@context": "https://schema.org",
+	"@graph": [
+		{
+			"@type": "ItemList",
+			name: seo.title,
+			description: seo.description,
+			url: `${SITE_URL}/tours/${tour.slug}/`,
+			itemListElement: vehicles.map((v, idx) => ({
+				"@type": "ListItem",
+				position: idx + 1,
+				item: {
+					"@type": "TouristTrip",
+					name: `${v.label} – ${tour.title} Dubai`,
+					url: `${SITE_URL}/tours/${tour.slug}/${v.id}/`,
+					image: `${SITE_URL}${encodeURI(v.images[0]?.src ?? tour.heroImage)}`,
+					offers: {
+						"@type": "Offer",
+						price: v.price,
+						priceCurrency: "AED",
+						availability: "https://schema.org/InStock",
+						url: `${SITE_URL}/tours/${tour.slug}/${v.id}/`,
+					},
+				},
+			})),
+		},
+		buildBreadcrumbJsonLd([
+			{ name: "Home", path: "/" },
+			{ name: tour.title, path: `/tours/${tour.slug}/` },
+		]),
+	],
+};
 ---
 
 <Layout
@@ -49,6 +70,7 @@ const seo = getPageSeo(
 	preloadSrcSet={firstCardImg.srcset}
 	preloadSizes={firstCardImg.srcset ? cardSizes : undefined}
 >
+	<script type="application/ld+json" slot="head" set:html={JSON.stringify(selectorJsonLd)} />
 	<Navbar />
 
 	<main>
@@ -62,13 +84,13 @@ const seo = getPageSeo(
 					<h1 id="vehicle-select-heading" class="services__title">
 						{isBuggyRides ? (
 							<>
-								Select Your{" "}
-								<span class="accent">Buggy Ride</span>
+								Dune Buggy Safari{" "}
+								<span class="accent">Dubai</span>
 							</>
 						) : isQuadBiking ? (
 							<>
-								Select Your{" "}
-								<span class="accent">Quad Bike</span>
+								Quad Biking{" "}
+								<span class="accent">Dubai</span>
 							</>
 						) : (
 							<>

@@ -7,12 +7,59 @@ import {
 export const SITE_URL = "https://nhstourism.com";
 export const SITE_NAME = "NHS Tourism";
 export const DEFAULT_OG_IMAGE = "/images/DesertSafari/1.webp";
+export const SITE_LOGO_URL = `${SITE_URL}/images/logo/nhs-logo.webp`;
+
+/**
+ * Normalizes a pathname or URL to match the canonical trailing-slash convention.
+ */
+export function normalizeCanonicalUrl(pathname: string): string {
+	if (pathname.startsWith("http")) return pathname;
+	const clean = pathname.startsWith("/") ? pathname : `/${pathname}`;
+	if (clean === "/") return `${SITE_URL}/`;
+	const hasExt = /\.[a-z0-9]+$/i.test(clean);
+	const withSlash = hasExt || clean.endsWith("/") ? clean : `${clean}/`;
+	return `${SITE_URL}${withSlash}`;
+}
+
+export function buildBreadcrumbJsonLd(
+	items: Array<{ name: string; path: string }>,
+) {
+	return {
+		"@context": "https://schema.org",
+		"@type": "BreadcrumbList",
+		itemListElement: items.map((item, idx) => ({
+			"@type": "ListItem",
+			position: idx + 1,
+			name: item.name,
+			item: normalizeCanonicalUrl(item.path),
+		})),
+	};
+}
+
+export const WEBSITE_JSON_LD = {
+	"@context": "https://schema.org",
+	"@type": "WebSite",
+	"@id": `${SITE_URL}/#website`,
+	name: SITE_NAME,
+	url: `${SITE_URL}/`,
+	inLanguage: "en",
+	publisher: {
+		"@id": `${SITE_URL}/#organization`,
+	},
+};
 
 export const LOCAL_BUSINESS_JSON_LD = {
 	"@context": "https://schema.org",
-	"@type": "TravelAgency",
+	"@type": ["TravelAgency", "Organization"],
+	"@id": `${SITE_URL}/#organization`,
 	name: OFFICE_BASE.name,
-	url: SITE_URL,
+	url: `${SITE_URL}/`,
+	logo: {
+		"@type": "ImageObject",
+		url: SITE_LOGO_URL,
+		width: 360,
+		height: 124,
+	},
 	image: `${SITE_URL}${DEFAULT_OG_IMAGE}`,
 	telephone: ["+971559607765", "+971569269661"],
 	email: OFFICE_BASE.email,
@@ -24,7 +71,24 @@ export const LOCAL_BUSINESS_JSON_LD = {
 		addressRegion: "Dubai",
 		addressCountry: "AE",
 	},
-	areaServed: [...getAllPickupAreaNames(), ...DESERT_ZONES].map((place) => ({
+	contactPoint: [
+		{
+			"@type": "ContactPoint",
+			telephone: "+971-55-960-7765",
+			contactType: "customer service",
+			areaServed: ["AE", "IN", "PK", "US"],
+			availableLanguage: ["English", "Arabic", "Hindi"],
+		},
+	],
+	areaServed: [
+		...getAllPickupAreaNames(),
+		...DESERT_ZONES,
+		"Dubai, UAE",
+		"Sharjah, UAE",
+		"Abu Dhabi, UAE",
+		"Ajman, UAE",
+		"Ras Al Khaimah, UAE",
+	].map((place) => ({
 		"@type": "Place",
 		name: place,
 	})),

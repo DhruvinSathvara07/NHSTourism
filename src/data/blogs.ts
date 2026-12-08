@@ -31,6 +31,9 @@ export const blogPosts: BlogPost[] = [
 	{
 		slug: "desert-safari-vs-premium-desert-safari",
 		title: "Desert Safari vs. Premium Desert Safari: Which Should You Book?",
+		seoTitle: "Desert Safari vs Premium Safari Dubai | Price Guide - NHS",
+		seoDescription:
+			"Compare our AED 120 Dubai Desert Safari with our AED 150 VIP Premium camp package—4x4 pickup, seating, live veg & non-veg BBQ buffets, fireworks & shows.",
 		excerpt:
 			"Compare our AED 120 all-in-one Desert Safari with our AED 150 VIP Premium camp experience—seating, live buffets, fireworks, and inclusions.",
 		category: "Desert Safari",
@@ -72,6 +75,9 @@ export const blogPosts: BlogPost[] = [
 	{
 		slug: "first-timers-guide-dune-buggy-dubai",
 		title: "First-Timer’s Guide to Driving a Dune Buggy in Dubai",
+		seoTitle: "First-Timer Dune Buggy Safari Dubai Guide | NHS Tourism",
+		seoDescription:
+			"No driving license required—learn everything about 2-seater and 4-seater Can-Am Maverick R buggies, safety gear, age limits, and Lahbab red dune trails.",
 		excerpt:
 			"No driving license required—everything you need to know about 2-seater vs. 4-seater Can-Am Maverick R buggies, safety gear, and dune etiquette.",
 		category: "Buggy & Quad",
@@ -113,6 +119,9 @@ export const blogPosts: BlogPost[] = [
 	{
 		slug: "yamaha-raptor-700r-vs-polaris-rzr",
 		title: "Yamaha Raptor 700R vs. Polaris RZR 1000cc: Choosing Your Ride",
+		seoTitle: "Yamaha Raptor 700R vs Polaris RZR Dubai Guide | NHS",
+		seoDescription:
+			"Compare the Yamaha Raptor 700R sport quad bike and Polaris RZR buggy in Dubai red dunes. See duration, seating, steering, safety gear & pricing details.",
 		excerpt:
 			"Should you pick the agile 1-hour Raptor 700R quad bike or the 30-minute Polaris RZR 1000cc? Here is how they feel on Dubai’s red dunes.",
 		category: "Buggy & Quad",
@@ -154,6 +163,9 @@ export const blogPosts: BlogPost[] = [
 	{
 		slug: "what-to-wear-dubai-desert-safari",
 		title: "What to Wear & Pack for a Dubai Desert Safari",
+		seoTitle: "What to Wear for a Dubai Desert Safari | NHS Tourism",
+		seoDescription:
+			"Practical Dubai desert safari packing & outfit guide: breathable clothes, best footwear for sandboarding, evening winter layers, sunglasses & camera tips.",
 		excerpt:
 			"Simple outfit, footwear, and camera tips so you stay comfortable from afternoon dune bashing through breezy desert nights.",
 		category: "Travel Tips",
@@ -195,6 +207,9 @@ export const blogPosts: BlogPost[] = [
 	{
 		slug: "camel-ride-dubai-what-to-expect",
 		title: "Camel Ride in Dubai: What to Expect on a 15-Minute Red-Dune Trek",
+		seoTitle: "Camel Ride in Dubai Desert: What to Expect | NHS Tourism",
+		seoDescription:
+			"Discover what happens on our AED 35 15-minute guided camel ride in Dubai red dunes—family-friendly pace, sunset photo stops, Bedouin welcome & booking.",
 		excerpt:
 			"Why our AED 35 guided camel ride is a favorite for families, kids, and first-time visitors looking for classic Arabian desert photos.",
 		category: "Desert Safari",
@@ -236,6 +251,9 @@ export const blogPosts: BlogPost[] = [
 	{
 		slug: "morning-vs-evening-desert-safari-dubai",
 		title: "Morning vs. Evening Desert Safari in Dubai: Which Timing Fits You Best?",
+		seoTitle: "Morning vs Evening Desert Safari Dubai | NHS Tourism",
+		seoDescription:
+			"Compare morning and evening desert safari timings in Dubai by temperature, crowds, dune bashing, sunset photo stops, live BBQ dinner & evening shows.",
 		excerpt:
 			"Short on time or chasing sunset BBQ & live shows? Compare morning and evening Dubai desert safaris by weather, crowds, and inclusions.",
 		category: "Travel Tips",
@@ -283,6 +301,9 @@ export const blogPosts: BlogPost[] = [
 	{
 		slug: "private-vs-shared-desert-safari-dubai",
 		title: "Private vs. Shared 4x4 Desert Safari in Dubai: Full Comparison",
+		seoTitle: "Private vs Shared 4x4 Desert Safari Dubai | NHS Tourism",
+		seoDescription:
+			"Traveling with family or a group of up to 6? Compare shared AED 120 seats with our AED 699 Private 4x4 Land Cruiser Dubai Desert Safari & BBQ camp.",
 		excerpt:
 			"Traveling with family, kids, or a group of up to 6? See when a private 4x4 Land Cruiser (AED 699) gives better comfort and value than shared seats.",
 		category: "Desert Safari",
@@ -330,6 +351,9 @@ export const blogPosts: BlogPost[] = [
 	{
 		slug: "dubai-desert-safari-hotel-pickup-guide",
 		title: "Dubai Desert Safari Hotel Pickup Guide: Deira, Downtown, Marina & Palm",
+		seoTitle: "Dubai Desert Safari Hotel Pickup Guide | NHS Tourism",
+		seoDescription:
+			"Check 4x4 pickup windows and lobby tips across Deira, Bur Dubai, Downtown Dubai, Business Bay, Dubai Marina, JBR, Palm Jumeirah, Al Barsha & JVC.",
 		excerpt:
 			"Exact pickup windows and lobby tips for guests staying in Deira, Bur Dubai, Downtown Dubai, Business Bay, Dubai Marina, JBR, Palm Jumeirah & JVC.",
 		category: "Travel Tips",
@@ -378,6 +402,9 @@ export const blogPosts: BlogPost[] = [
 	{
 		slug: "lahbab-red-dunes-buggy-and-quad-guide",
 		title: "Lahbab Red Dunes Guide: Best Buggy & Quad Biking Routes in Dubai",
+		seoTitle: "Lahbab Red Dunes Buggy & Quad Guide Dubai | NHS Tourism",
+		seoDescription:
+			"Explore why Lahbab Red Dunes is Dubai top corridor for 4x4 dune bashing, Can-Am Maverick R buggies, and Yamaha Raptor 700R quad biking with guides.",
 		excerpt:
 			"Why Lahbab’s towering iron-oxide red dunes are Dubai’s #1 spot for self-drive Can-Am Maverick R buggies, Polaris RZR 1000cc, and Yamaha Raptor 700R.",
 		category: "Buggy & Quad",

@@ -7,7 +7,7 @@ import FaqSection from "../../components/FaqSection.astro";
 import SeoPageSection from "../../components/SeoPageSection.astro";
 import Footer from "../../components/Footer.astro";
 import { blogPosts, type BlogPost } from "../../data/blogs";
-import { SITE_URL } from "../../utils/seo";
+import { SITE_LOGO_URL, SITE_URL } from "../../utils/seo";
 import { getWhatsAppUrl } from "../../utils/whatsapp";
 import { siWhatsapp } from "simple-icons";
 import { ArrowLeft, ArrowRight, Calendar, Compass, Tag } from "@lucide/astro";
@@ -30,22 +30,10 @@ const whatsappHref = getWhatsAppUrl(
 );
 const seoTitle = post.seoTitle ?? `${post.title} – NHS Tourism Dubai`;
 const seoDescription = post.seoDescription ?? post.excerpt;
-const seoKeywords = Array.from(
-	new Set(
-		[
-			...(post.keywords ?? []),
-			post.category.toLowerCase(),
-			"nhs tourism dubai",
-		]
-			.map((k) => k.trim())
-			.filter(Boolean),
-	),
-).join(", ");
 const canonicalArticleUrl = `${SITE_URL}/blogs/${post.slug}/`;
 
 const jsonLdGraph: Record<string, unknown>[] = [
 	{
-		"@context": "https://schema.org",
 		"@type": "Article",
 		headline: post.title,
 		description: seoDescription,
@@ -56,15 +44,20 @@ const jsonLdGraph: Record<string, unknown>[] = [
 			: {}),
 		author: {
 			"@type": "Organization",
+			"@id": `${SITE_URL}/#organization`,
 			name: "NHS Tourism",
 		},
 		publisher: {
 			"@type": "Organization",
+			"@id": `${SITE_URL}/#organization`,
 			name: "NHS Tourism",
+			logo: {
+				"@type": "ImageObject",
+				url: SITE_LOGO_URL,
+			},
 		},
 	},
 	{
-		"@context": "https://schema.org",
 		"@type": "BreadcrumbList",
 		itemListElement: [
 			{ "@type": "ListItem", position: 1, name: "Home", item: `${SITE_URL}/` },
@@ -76,7 +69,6 @@ const jsonLdGraph: Record<string, unknown>[] = [
 
 if (post.faqs?.length) {
 	jsonLdGraph.push({
-		"@context": "https://schema.org",
 		"@type": "FAQPage",
 		mainEntity: post.faqs.map((f) => ({
 			"@type": "Question",
@@ -88,12 +80,16 @@ if (post.faqs?.length) {
 		})),
 	});
 }
+
+const articleJsonLd = {
+	"@context": "https://schema.org",
+	"@graph": jsonLdGraph,
+};
 ---
 
 <Layout
 	title={seoTitle}
 	description={seoDescription}
-	keywords={seoKeywords}
 	ogType="article"
 	ogImage={encodeURI(post.image)}
 	preloadImage={encodeURI(post.image)}
@@ -101,7 +97,7 @@ if (post.faqs?.length) {
 	<script
 		type="application/ld+json"
 		slot="head"
-		set:html={JSON.stringify(jsonLdGraph)}
+		set:html={JSON.stringify(articleJsonLd)}
 	/>
 	<Navbar currentHref="/blogs" />
 

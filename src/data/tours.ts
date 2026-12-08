@@ -117,22 +117,35 @@ export const toursData: TourItem[] = [
 					{
 						heading: "What Makes Our Dubai Desert Safari Experience #1",
 						paragraphs: [
-							"Your journey begins in a spacious, climate-controlled 4x4 Land Cruiser heading straight into Dubai’s iconic Red Sand Dunes. Our experienced Desert Guides adjust tire pressure for deep-sand grip before taking you on an adrenaline-filled Dune Bashing session across towering crests and golden bowls.",
+							"Your journey begins in a spacious, climate-controlled 4x4 Land Cruiser heading straight into Dubai’s iconic Lahbab Red Sand Dunes and Al Awir desert corridors. Our experienced Desert Guides adjust tire pressure for deep-sand grip before taking you on an adrenaline-filled Dune Bashing session across towering crests and golden bowls.",
 							"We pause on scenic high-dune ridges for unforgettable Sunset Photography and Sandboarding before welcoming you into our Traditional Arabian Desert Camp, complete with Arabic Hospitality, chilled Soft Drinks, Water Bottles, Henna Painting, and a Camel Ride around the track.",
 						],
 					},
 					{
-						heading: "Why Choose NHS Tourism for Your Desert Safari",
+						heading: "Timings, Pick-Up Areas Across Dubai & UAE Transfers",
 						paragraphs: [
-							"Most standard safaris rush you through crowded stops or charge extra for camp activities. With NHS Tourism, you get maximum value and transparent inclusions from start to finish: well-maintained 4x4 Land Cruisers with full roll-bar safety, experienced multilingual guides, and a relaxed pace tailored for families, couples, and solo travelers.",
-							"From the moment our 4x4 arrives at your hotel until your evening drop-off, every detail is handled with calm professionalism so you can simply enjoy the magic of the Arabian Desert.",
+							"Our signature 8-hour evening desert safari experience begins with 4x4 hotel pickup between 2:15 PM and 3:15 PM and returns around 9:30 PM to 10:00 PM. Morning desert safari departures are also available for guests with tighter schedules.",
+							"Complimentary door-to-door 4x4 pickup covers Downtown Dubai, Business Bay, Dubai Marina, JBR, Palm Jumeirah, Deira (near our Hyatt Regency Deira office), Bur Dubai, Al Barsha, JVC, Dubai Hills Estate, and Dubai Creek Harbour. Travellers staying in Sharjah, Abu Dhabi, Ajman, or Ras Al Khaimah can also arrange direct desert transfers via WhatsApp (+971 55 960 7765).",
 						],
 					},
 					{
-						heading: "Inside Your 8-Hour Desert Adventure",
+						heading: "What to Wear, Safety Standards & Who Can Join",
 						paragraphs: [
-							"Hour 1–3 (4x4 Pickup & Red Dune Thrills): Convenient 4x4 pickup from your Dubai hotel, scenic drive to the Lahbab red dunes, exhilarating dune bashing, sunset ridge photo stops, and sandboarding.",
-							"Hour 4–8 (Arabian Camp, BBQ & Live Shows): Traditional welcome in camp with soft drinks and water, short camel ride, henna painting, freshly grilled live BBQ dinner (veg & non-veg), followed by Belly Dance, Fire Show, and Tanura Show under the desert stars before your comfortable 4x4 return.",
+							"Wear light, breathable cotton or linen clothing during the afternoon, open sandals or slip-on shoes for soft sand and sandboarding, sunglasses, and sunscreen. From November to March, pack a light jacket for cooler desert night air at the camp.",
+							"Safety is central to every Dubai desert safari tour we operate: all 4x4 Land Cruisers carry full roll-bar protection, seatbelts, and first-aid kits driven by licensed off-road guides. Families and children are welcome—gentle 4x4 dune driving is available on private safaris (AED 699 for up to 6 guests), while pregnant guests or anyone with severe back/neck conditions may skip dune bashing and go directly to the desert camp.",
+						],
+					},
+					{
+						heading: "Desert Safari Packages, Prices & Cancellation Policy",
+						paragraphs: [
+							"Choose our Shared 4x4 Desert Safari at AED 120 per person (regularly AED 150) or reserve a Private 4x4 Land Cruiser for up to 6 guests at AED 699—both including dune bashing, sandboarding, camel ride, live BBQ dinner (veg and non-veg), and Belly Dance, Fire, and Tanura shows. Looking for VIP Majlis seating, sunset starters, extended live buffets, and fireworks? Upgrade to our Premium Desert Safari at AED 150 per person.",
+							"Need to adjust your travel dates? Message our Dubai team on WhatsApp (+971 55 960 7765) before your pickup date for rescheduling or cancellation terms.",
+						],
+					},
+					{
+						heading: "Why Choose NHS Tourism for Your Desert Safari in Dubai",
+						paragraphs: [
+							"Most standard safaris rush you through crowded stops or charge extra for camp activities. With NHS Tourism, you get maximum value and transparent inclusions from start to finish: well-maintained 4x4 Land Cruisers with full roll-bar safety, experienced multilingual guides (English, Arabic, Hindi), and a relaxed pace tailored for families, couples, and travellers visiting Dubai from the UAE, India, Pakistan, and the USA.",
 						],
 					},
 				],
@@ -195,22 +208,35 @@ export const toursData: TourItem[] = [
 			{
 				heading: "What Makes Our Dubai Desert Safari Experience #1",
 				paragraphs: [
-					"Your journey begins in a spacious, climate-controlled 4x4 Land Cruiser heading straight into Dubai’s iconic Red Sand Dunes. Our experienced Desert Guides adjust tire pressure for deep-sand grip before taking you on an adrenaline-filled Dune Bashing session across towering crests and golden bowls.",
+					"Your journey begins in a spacious, climate-controlled 4x4 Land Cruiser heading straight into Dubai’s iconic Lahbab Red Sand Dunes and Al Awir desert corridors. Our experienced Desert Guides adjust tire pressure for deep-sand grip before taking you on an adrenaline-filled Dune Bashing session across towering crests and golden bowls.",
 					"We pause on scenic high-dune ridges for unforgettable Sunset Photography and Sandboarding before welcoming you into our Traditional Arabian Desert Camp, complete with Arabic Hospitality, chilled Soft Drinks, Water Bottles, Henna Painting, and a Camel Ride around the track.",
+				],
+			},
+			{
+				heading: "Timings, Pick-Up Areas Across Dubai & UAE Transfers",
+				paragraphs: [
+					"Our signature 8-hour evening desert safari experience begins with 4x4 hotel pickup between 2:15 PM and 3:15 PM and returns around 9:30 PM to 10:00 PM. Morning desert safari slots are also available for guests on layovers or tighter schedules.",
+					"Complimentary door-to-door 4x4 pickup covers Downtown Dubai, Business Bay, Dubai Marina, JBR, Palm Jumeirah, Deira (near our Hyatt Regency Deira office), Bur Dubai, Al Barsha, JVC, Dubai Hills Estate, and Dubai Creek Harbour. Travellers staying in Sharjah, Abu Dhabi, Ajman, or Ras Al Khaimah can arrange transfers directly via WhatsApp (+971 55 960 7765).",
+				],
+			},
+			{
+				heading: "What to Wear, Safety Standards & Who Can Join",
+				paragraphs: [
+					"Wear light, breathable cotton or linen clothing during the afternoon, open sandals or slip-on shoes for soft sand and sandboarding, sunglasses, and sunscreen. From November to March, bring a light jacket or shawl for cooler evening temperatures at the desert camp.",
+					"Safety is built into every tour: all 4x4 Land Cruisers feature roll-bar protection, seatbelts, and first-aid kits operated by licensed desert guides. Families and children are welcome—our Private 4x4 Safari (AED 699 for up to 6 guests) lets you request a gentler dune-bashing pace, while pregnant guests or anyone with back or neck issues can skip dune bashing and join camp directly.",
+				],
+			},
+			{
+				heading: "Desert Safari Prices, Packages & Cancellation Policy",
+				paragraphs: [
+					"Our Shared 4x4 Dubai Desert Safari costs AED 120 per person (regularly AED 150), and our Private 4x4 Land Cruiser option is AED 699 for up to 6 guests—both including 4x4 pickup, dune bashing, sandboarding, short camel ride, henna painting, live veg & non-veg BBQ dinner, and Belly Dance, Fire, and Tanura shows. For VIP Majlis seating, sunset appetizers, extended live buffets, and fireworks, explore our Premium Desert Safari at AED 150 per person.",
+					"Need to reschedule or cancel your booking? Contact our Dubai dispatch team on WhatsApp (+971 55 960 7765) before your tour date for date changes and cancellation terms.",
 				],
 			},
 			{
 				heading: "Why Choose NHS Tourism for Your Desert Safari",
 				paragraphs: [
-					"Most standard safaris rush you through crowded stops or charge extra for camp activities. With NHS Tourism, you get maximum value and transparent inclusions from start to finish: well-maintained 4x4 Land Cruisers with full roll-bar safety, experienced multilingual guides, and a relaxed pace tailored for families, couples, and solo travelers.",
-					"From the moment our 4x4 arrives at your hotel until your evening drop-off, every detail is handled with calm professionalism so you can simply enjoy the magic of the Arabian Desert.",
-				],
-			},
-			{
-				heading: "Inside Your 8-Hour Desert Adventure",
-				paragraphs: [
-					"Hour 1–3 (4x4 Pickup & Red Dune Thrills): Convenient 4x4 pickup from your Dubai hotel, scenic drive to the Lahbab red dunes, exhilarating dune bashing, sunset ridge photo stops, and sandboarding.",
-					"Hour 4–8 (Arabian Camp, BBQ & Live Shows): Traditional welcome in camp with soft drinks and water, short camel ride, henna painting, freshly grilled live BBQ dinner (veg & non-veg), followed by Belly Dance, Fire Show, and Tanura Show under the desert stars before your comfortable 4x4 return.",
+					"Most standard safaris rush you through crowded stops or charge extra for camp activities. With NHS Tourism, you get transparent inclusions from start to finish: well-maintained 4x4 Land Cruisers, experienced multilingual guides (English, Arabic, Hindi), and calm, family-friendly hospitality from hotel pickup to drop-off.",
 				],
 			},
 		],
@@ -267,32 +293,44 @@ export const toursData: TourItem[] = [
 		],
 		faqs: [
 			{
-				question: "What is a desert safari in Dubai?",
-				answer: "A desert safari in Dubai is an adventure tour that typically includes dune bashing, camel rides, and cultural experiences in the Arabian desert. It offers a unique way to explore the stunning landscapes of the Dubai desert.",
+				question: "What desert is in Dubai for a desert safari?",
+				answer: "Dubai desert safaris take place in the Arabian Desert—most famously the Lahbab Red Dunes, Al Awir Desert, Al Badayer (Big Red), and the Al Marmoom Desert Conservation Area, all located 35 to 55 minutes from central Dubai.",
 			},
 			{
-				question: "What can I expect from an evening desert safari?",
-				answer: "An evening desert safari usually includes activities such as dune bashing, a camel ride, henna painting, and a BBQ dinner under the stars. You may also enjoy live entertainment like belly dancing and a fire show.",
+				question: "How much is a desert safari in Dubai?",
+				answer: "NHS Tourism's Shared 4x4 Dubai Desert Safari starts at AED 120 per person (regularly AED 150) including 4x4 pickup, dune bashing, camel ride, sandboarding, BBQ dinner, and 3 live shows. Our VIP Premium Desert Safari is AED 150 per person, and a Private 4x4 Land Cruiser for up to 6 guests is AED 699.",
 			},
 			{
-				question: "Are there different types of desert safaris available?",
-				answer: "Yes, there are various types of desert safaris available, including morning desert safaris, evening desert safaris, overnight desert safaris, and exclusive desert experiences. Each offers a different way to experience the Dubai desert.",
+				question: "What time does desert safari start and finish in Dubai?",
+				answer: "Our 8-hour evening desert safari experience starts with 4x4 hotel pickup between 2:15 PM and 3:15 PM depending on your Dubai district, and returns you to your hotel between 9:30 PM and 10:00 PM. Morning safari slots are also available on request.",
 			},
 			{
-				question: "Can I go on a desert safari if I have children?",
-				answer: "Yes, many desert safaris are family-friendly and cater to children. However, it is essential to check with the tour operator about age restrictions for activities like dune bashing and quad biking to ensure a safe experience for your family.",
+				question: "Is desert safari safe for families and children?",
+				answer: "Yes. NHS Tourism operates roll-bar-equipped 4x4 Land Cruisers with licensed off-road drivers, seatbelts, and first-aid kits. Families with young children can also reserve a Private 4x4 Safari (AED 699) for gentler dune bashing, or skip dune bashing and head straight to camp.",
 			},
 			{
-				question: "Is it safe to go on a desert safari?",
-				answer: "Yes, desert safaris are generally safe, especially when conducted by licensed tour operators. Drivers are trained in off-road driving and safety protocols. However, it’s important to follow all safety instructions provided by your guide.",
+				question: "Which is the best desert safari in Dubai?",
+				answer: "For value and all-in-one activities, our AED 120 Desert Safari is our top pick. For luxury VIP Majlis seating, sunset appetizers, extended live veg & non-veg BBQ buffets, Arabic costume photos, and fireworks, choose our AED 150 Premium Desert Safari.",
 			},
 			{
-				question: "What should I wear for a desert safari?",
-				answer: "It is advisable to wear comfortable, loose-fitting clothing suitable for the desert climate. Light layers are recommended, as temperatures can drop in the evening. Closed-toed shoes are also recommended for activities like dune bashing and camel rides.",
+				question: "What is included in the Dubai Desert Safari camp and BBQ dinner?",
+				answer: "Every tour includes 4x4 hotel pickup and drop-off, red-dune bashing, sandboarding, a short camel ride, traditional camp welcome, soft drinks and water bottles, henna painting, live vegetarian and non-vegetarian BBQ dinner, Belly Dance, Fire Show, and Tanura Show.",
 			},
 			{
-				question: "What is dune bashing?",
-				answer: "Dune bashing is an exhilarating off-road driving experience where you drive over sand dunes in a 4×4 vehicle. It is a popular activity during the desert safari tour and provides an adrenaline rush as you navigate the steep dunes.",
+				question: "What should I wear for a desert safari in Dubai?",
+				answer: "Wear comfortable, loose-fitting cotton clothing, sunglasses, sunscreen, and sandals or easy slip-on shoes for soft sand. Between November and March, pack a light jacket because desert nights get breezy after sunset.",
+			},
+			{
+				question: "Do you offer hotel pickup from Sharjah, Abu Dhabi, Ajman, or Ras Al Khaimah?",
+				answer: "Yes. Complimentary 4x4 pickup covers Downtown Dubai, Marina, JBR, Palm Jumeirah, Deira, Bur Dubai, Al Barsha, JVC, and surrounding districts. Guests travelling from Sharjah, Abu Dhabi, Ajman, or Ras Al Khaimah can message us on WhatsApp (+971 55 960 7765) to arrange convenient transfers.",
+			},
+			{
+				question: "What is dune bashing in Dubai?",
+				answer: "Dune bashing is an exhilarating off-road 4x4 drive across steep desert sand dunes with deflated tires for deep-sand traction, guided by trained desert drivers with high-dune sunset photo stops.",
+			},
+			{
+				question: "What is your rescheduling or cancellation policy?",
+				answer: "We offer flexible date changes via WhatsApp (+971 55 960 7765). Please contact our team before your tour date to confirm current rescheduling and cancellation terms.",
 			},
 		],
 	},
@@ -603,8 +641,8 @@ export const toursData: TourItem[] = [
 				duration: "30 Minutes",
 				price: 799,
 				originalPrice: 900,
-				seoTitle: "Dune Buggy CAN-AM Maverick R Dubai Desert | AED 799 – NHS Tourism",
-				seoDescription: "Drive the 2-Seater Dune Buggy CAN-AM Maverick R in Dubai desert for AED 799 (30 Minutes). Self-drive red dunes trail, roll cage, safety gear & instant booking.",
+				seoTitle: "Can-Am Maverick R Dune Buggy Dubai | AED 799 - NHS",
+				seoDescription: "Drive a 2-seater Can-Am Maverick R dune buggy in Dubai Lahbab red dunes for AED 799 (30 mins). Roll-cage safety, helmet, goggles & lead marshal included.",
 				bookingOption: "2-Seater Private Buggy",
 				videos: [
 					"https://res.cloudinary.com/dpqdendsm/video/upload/v1795938007/1127_5_ypgrju.mov",
@@ -685,8 +723,8 @@ export const toursData: TourItem[] = [
 				duration: "30 Minutes",
 				price: 999,
 				originalPrice: 1100,
-				seoTitle: "Dune Buggy CAN-AM Maverick R 4 Seater Dubai | AED 999 – NHS Tourism",
-				seoDescription: "Share a 4-Seater Dune Buggy CAN-AM Maverick R in Dubai desert for AED 999 (30 Minutes). Built for families & groups with full safety gear & lead guide.",
+				seoTitle: "4-Seater Can-Am Dune Buggy Dubai | AED 999 - NHS Tourism",
+				seoDescription: "Share a 4-seater Can-Am Maverick R dune buggy in Dubai desert for AED 999 (30 mins). Built for families & groups with full safety gear & guided trails.",
 				bookingOption: "4-Seater Family Buggy",
 				videos: [
 					"https://res.cloudinary.com/dpqdendsm/video/upload/v1795938007/1127_5_ypgrju.mov",
@@ -767,8 +805,8 @@ export const toursData: TourItem[] = [
 				duration: "30 Minutes",
 				price: 450,
 				originalPrice: 500,
-				seoTitle: "Polaris Buggy Ride Dubai Desert | AED 450 (30 Minutes) – NHS Tourism",
-				seoDescription: "Book a self-drive Polaris Buggy adventure in Dubai desert for AED 450 (30 Minutes). Automatic drive, roll-cage safety, helmet, goggles & lead guide included.",
+				seoTitle: "Polaris Buggy Safari Dubai | AED 450 Ride - NHS Tourism",
+				seoDescription: "Drive an automatic Polaris buggy in Dubai Lahbab desert for AED 450 (30 mins). Full roll cage, four-point harness, helmet, goggles & desert marshal included.",
 				bookingOption: "Guided Self-Drive Buggy",
 				videos: [
 					"https://res.cloudinary.com/dpqdendsm/video/upload/v1795938007/1127_5_ypgrju.mov",
@@ -956,8 +994,8 @@ export const toursData: TourItem[] = [
 				duration: "30 Minutes",
 				price: 550,
 				originalPrice: 600,
-				seoTitle: "Raptor 700 Bike Dubai Desert Tour | AED 550 (30 Minutes) – NHS Tourism",
-				seoDescription: "Book the Yamaha Raptor 700 bike in Dubai desert for AED 550 (30 Minutes). Open red-dune sport quad riding, sanitized safety gear, lead guide & instant booking.",
+				seoTitle: "Yamaha Raptor 700R Quad Bike Dubai | AED 550 - NHS",
+				seoDescription: "Ride the Yamaha Raptor 700R sport quad bike in Dubai desert for AED 550 (30 mins). Open red-dune trails, sanitized safety gear & experienced lead guide.",
 				bookingOption: "Guided Sport Quad Ride",
 				videos: [
 					"https://res.cloudinary.com/dpqdendsm/video/upload/v1796146011/WhatsApp_Video_2026-12-01_at_5.42.20_PM_at3myb.mp4",
@@ -1038,8 +1076,8 @@ export const toursData: TourItem[] = [
 				duration: "20 Minutes",
 				price: 150,
 				originalPrice: 200,
-				seoTitle: "Quad Bike Ride Dubai Desert | AED 150 (20 Minutes) – NHS Tourism",
-				seoDescription: "Ride an automatic Quad bike across Dubai's golden sand dunes for AED 150 (20 Minutes). Beginner-friendly desert trail with helmet, goggles, guide & instant booking.",
+				seoTitle: "Quad Bike Safari Dubai | AED 150 (20 Min) - NHS Tourism",
+				seoDescription: "Ride an automatic quad bike across Dubai golden sand dunes for AED 150 (20 mins). Beginner-friendly desert trail with helmet, goggles & guide included.",
 				bookingOption: "20-Min Guided Quad Ride",
 				videos: [
 					"https://res.cloudinary.com/dpqdendsm/video/upload/v1796146164/WhatsApp_Video_2026-12-01_at_6.35.43_PM_icwdgn.mp4",
@@ -1129,8 +1167,8 @@ export const toursData: TourItem[] = [
 				duration: "30 Minutes",
 				price: 350,
 				originalPrice: 400,
-				seoTitle: "500cc Quad Bike Dubai Desert Tour | AED 350 (30 Minutes) – NHS Tourism",
-				seoDescription: "Experience 4x4 dune power on a 500cc Quad bike in Dubai desert for AED 350 (30 Minutes). Guided red-dune adventure, full safety gear & instant booking.",
+				seoTitle: "500cc 4x4 Quad Bike Dubai | AED 350 Ride - NHS Tourism",
+				seoDescription: "Tackle steep Dubai red dunes on a 500cc 4x4 quad bike for AED 350 (30 mins). Guided trail, sanitized helmet, dust goggles, gloves & instant booking.",
 				bookingOption: "30-Min 4x4 Quad Ride",
 				videos: [],
 				images: [

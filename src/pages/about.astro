@@ -7,6 +7,7 @@ import CtaSection from "../components/CtaSection.astro";
 import SeoPageSection from "../components/SeoPageSection.astro";
 import Footer from "../components/Footer.astro";
 import { getPageSeo } from "../data/seoCopy";
+import { buildBreadcrumbJsonLd, SITE_URL } from "../utils/seo";
 import { cloudinaryVideoPoster, optimizeCloudinaryVideo } from "../utils/media";
 import { getWhatsAppUrl } from "../utils/whatsapp";
 import { siWhatsapp } from "simple-icons";
@@ -67,13 +68,30 @@ const standards = [
 		alt: "Traditional Bedouin camel caravan across Dubai red dunes",
 	},
 ];
-const seo = getPageSeo("about", {}, [], true);
+const seo = getPageSeo("about");
+const aboutJsonLd = {
+	"@context": "https://schema.org",
+	"@graph": [
+		{
+			"@type": "AboutPage",
+			name: seo.title,
+			description: seo.description,
+			url: `${SITE_URL}/about/`,
+			mainEntity: { "@id": `${SITE_URL}/#organization` },
+		},
+		buildBreadcrumbJsonLd([
+			{ name: "Home", path: "/" },
+			{ name: "About NHS Tourism", path: "/about/" },
+		]),
+	],
+};
 ---
 
 <Layout
 	{...seo}
 	preloadImage={aboutVideoPoster || "/images/DesertSafari/1.webp"}
 >
+	<script type="application/ld+json" slot="head" set:html={JSON.stringify(aboutJsonLd)} />
 	<Navbar currentHref="/about" />
 
 	<main class="about-page">
@@ -106,7 +124,7 @@ const seo = getPageSeo("about", {}, [], true);
 				<div class="about-hero__scrim" aria-hidden="true" />
 
 				<div class="about-hero__copy">
-					<h1 class="about-hero__title">About Us</h1>
+					<h1 class="about-hero__title">About NHS Tourism – Dubai Desert Safari Operators</h1>
 					<p class="about-hero__sub">
 						Over 10 years of guided Desert safaris &amp; adventures in Dubai.
 					</p>

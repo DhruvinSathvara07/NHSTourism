@@ -8,12 +8,93 @@ import WhyChooseUs from '../components/WhyChooseUs.astro';
 import Reviews from '../components/Reviews.astro';
 import FaqSection from '../components/FaqSection.astro';
 import Gallery from '../components/Gallery.astro';
+import DesertSafariGuideSection from '../components/DesertSafariGuideSection.astro';
 import CtaSection from '../components/CtaSection.astro';
 import SeoPickupStrip from '../components/SeoPickupStrip.astro';
 import Footer from '../components/Footer.astro';
 import { getPageSeo } from '../data/seoCopy';
+import { HOMEPAGE_FAQS, faqItemToPlainText } from '../data/homeFaqs';
+import { SITE_URL } from '../utils/seo';
 
-const seo = getPageSeo('home', {}, [], true);
+const seo = getPageSeo('home');
+
+const homeJsonLd = {
+	'@context': 'https://schema.org',
+	'@graph': [
+		{
+			'@type': 'ItemList',
+			name: 'Dubai Desert Safari Packages – NHS Tourism',
+			url: `${SITE_URL}/`,
+			itemListElement: [
+				{
+					'@type': 'ListItem',
+					position: 1,
+					item: {
+						'@type': 'TouristTrip',
+						name: 'Shared 4x4 Dubai Desert Safari',
+						url: `${SITE_URL}/tours/desert-safari/`,
+						image: `${SITE_URL}/images/DesertSafari/7.webp`,
+						provider: { '@id': `${SITE_URL}/#organization` },
+						offers: {
+							'@type': 'Offer',
+							price: 120,
+							priceCurrency: 'AED',
+							availability: 'https://schema.org/InStock',
+							url: `${SITE_URL}/tours/desert-safari/`,
+						},
+					},
+				},
+				{
+					'@type': 'ListItem',
+					position: 2,
+					item: {
+						'@type': 'TouristTrip',
+						name: 'Premium VIP Desert Safari Dubai',
+						url: `${SITE_URL}/tours/premium-desert-safari/`,
+						image: `${SITE_URL}/images/tours/premium-desert-safari-card.webp`,
+						provider: { '@id': `${SITE_URL}/#organization` },
+						offers: {
+							'@type': 'Offer',
+							price: 150,
+							priceCurrency: 'AED',
+							availability: 'https://schema.org/InStock',
+							url: `${SITE_URL}/tours/premium-desert-safari/`,
+						},
+					},
+				},
+				{
+					'@type': 'ListItem',
+					position: 3,
+					item: {
+						'@type': 'TouristTrip',
+						name: 'Guided Camel Ride Dubai Desert',
+						url: `${SITE_URL}/tours/camel-ride/`,
+						image: `${SITE_URL}/images/Camelride/1.webp`,
+						provider: { '@id': `${SITE_URL}/#organization` },
+						offers: {
+							'@type': 'Offer',
+							price: 35,
+							priceCurrency: 'AED',
+							availability: 'https://schema.org/InStock',
+							url: `${SITE_URL}/tours/camel-ride/`,
+						},
+					},
+				},
+			],
+		},
+		{
+			'@type': 'FAQPage',
+			mainEntity: HOMEPAGE_FAQS.map((item) => ({
+				'@type': 'Question',
+				name: item.question,
+				acceptedAnswer: {
+					'@type': 'Answer',
+					text: faqItemToPlainText(item),
+				},
+			})),
+		},
+	],
+};
 ---
 
 <Layout
@@ -22,12 +103,14 @@ const seo = getPageSeo('home', {}, [], true);
 	preloadSrcSet="/images/opt/hero-640w.webp 640w, /images/opt/hero-960w.webp 960w, /images/opt/hero-1280w.webp 1280w"
 	preloadSizes="(max-width: 768px) 94vw, 92vw"
 >
+	<script type="application/ld+json" slot="head" set:html={JSON.stringify(homeJsonLd)} />
 	<Navbar currentHref="#home" />
 	<Hero />
 	<TourCategories />
 	<FeaturedTours />
 	<WhyChooseUs />
 	<Reviews />
+	<DesertSafariGuideSection />
 	<FaqSection />
 	<Gallery />
 	<SeoPickupStrip pageKey="home" />

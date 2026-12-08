@@ -5,6 +5,7 @@ import Navbar from "../components/Navbar.astro";
 import SeoPickupStrip from "../components/SeoPickupStrip.astro";
 import Footer from "../components/Footer.astro";
 import { getPageSeo } from "../data/seoCopy";
+import { buildBreadcrumbJsonLd, SITE_URL } from "../utils/seo";
 import { toursData } from "../data/tours";
 import { cloudinaryVideoPoster, optimizeCloudinaryVideo } from "../utils/media";
 import { WHATSAPP_NUMBER } from "../utils/whatsapp";
@@ -53,13 +54,30 @@ const uaeCountry = countries.find((c) => c.iso2 === "ae") ?? {
 	dialCode: "+971",
 	flag: "🇦🇪",
 };
-const seo = getPageSeo("contact", {}, [], true);
+const seo = getPageSeo("contact");
+const contactJsonLd = {
+	"@context": "https://schema.org",
+	"@graph": [
+		{
+			"@type": "ContactPage",
+			name: seo.title,
+			description: seo.description,
+			url: `${SITE_URL}/contact/`,
+			mainEntity: { "@id": `${SITE_URL}/#organization` },
+		},
+		buildBreadcrumbJsonLd([
+			{ name: "Home", path: "/" },
+			{ name: "Contact Us", path: "/contact/" },
+		]),
+	],
+};
 ---
 
 <Layout
 	{...seo}
 	preloadImage={contactVideoPoster || "/images/DesertSafari/1.webp"}
 >
+	<script type="application/ld+json" slot="head" set:html={JSON.stringify(contactJsonLd)} />
 	<Navbar currentHref="/contact" />
 
 	<main class="contact-page">
@@ -92,7 +110,7 @@ const seo = getPageSeo("contact", {}, [], true);
 				<div class="contact-hero__scrim" aria-hidden="true" />
 
 				<div class="contact-hero__copy">
-					<h1 class="contact-hero__title">Contact Us</h1>
+					<h1 class="contact-hero__title">Contact NHS Tourism – Dubai Desert Safari Booking</h1>
 					<p class="contact-hero__sub">
 						Instant Dubai tour bookings, private group inquiries &amp; direct WhatsApp support.
 					</p>
@@ -461,6 +479,19 @@ const seo = getPageSeo("contact", {}, [], true);
 			"",
 			`Message: ${message || ""}`,
 		];
+
+		const track = (
+			window as unknown as {
+				__nhsTrack?: (
+					name: string,
+					params?: Record<string, string>,
+				) => void;
+			}
+		).__nhsTrack;
+		track?.("booking_form_submit", {
+			form_name: "contact_inquiry_form",
+			tour_name: tour || "General Inquiry",
+		});
 
 		window.open(
 			`https://wa.me/${waNumber}?text=${encodeURIComponent(lines.join("\r\n"))}`,

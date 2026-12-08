@@ -44,6 +44,15 @@ const defaultVehicle =
 		? tour.vehicles?.find((v) => v.id === initialVehicleId)
 		: undefined) ?? tour.vehicles?.[0];
 const pageTitle = isVehiclePage && defaultVehicle ? defaultVehicle.label : tour.title;
+const h1Title = isVehiclePage
+	? `${pageTitle} – Dubai`
+	: tour.slug === "desert-safari"
+		? "Dubai Desert Safari Tour"
+		: tour.slug === "premium-desert-safari"
+			? "Luxury VIP Desert Safari Dubai"
+			: tour.slug === "camel-ride"
+				? "Camel Ride Dubai Desert"
+				: pageTitle;
 const activeHighlights =
 	isVehiclePage && defaultVehicle?.highlights
 		? defaultVehicle.highlights
@@ -176,19 +185,23 @@ const uaeCountry = countries.find((c) => c.iso2 === "ae") ?? {
 	flag: "🇦🇪",
 };
 
-const seoTitle =
+const seo =
 	isVehiclePage && defaultVehicle?.seoTitle
-		? defaultVehicle.seoTitle
-		: tour.slug === "camel-ride"
-			? "#1 Camel Ride in Dubai Desert Safari | AED 35 for 15 Mins – NHS Tourism"
-			: `${pageTitle} – NHS Tourism Dubai`;
+		? getPageSeo(tour.slug as SeoPageKey, {
+				title: defaultVehicle.seoTitle,
+				description: defaultVehicle.seoDescription,
+				ogImage: encodeURI(rawFirstSrc),
+			})
+		: getPageSeo(tour.slug as SeoPageKey, {
+				ogImage: encodeURI(rawFirstSrc),
+			});
+const seoTitle = seo.title;
+const seoDescription = seo.description;
 
-const seoDescription =
-	isVehiclePage && defaultVehicle?.seoDescription
-		? defaultVehicle.seoDescription
-		: tour.slug === "camel-ride"
-			? "Book the #1 Camel Ride in Dubai Desert Safari for just AED 35 per person (15 minutes). Enjoy scenic red-dune camel trekking, Bedouin hospitality, photo stops & instant booking with NHS Tourism."
-			: `${tour.title}: ${tour.subtitle}. Starting at ${tour.priceDisplay}. Book now with NHS Tourism Dubai.`;
+const canonicalPagePath = isVehiclePage
+	? `/tours/${tour.slug}/${defaultVehicle?.id}/`
+	: `/tours/${tour.slug}/`;
+const absImageUrl = `https://nhstourism.com${encodeURI(rawFirstSrc)}`;
 
 const jsonLdGraph: Record<string, unknown>[] = [
 	{
@@ -196,9 +209,10 @@ const jsonLdGraph: Record<string, unknown>[] = [
 		name: `${pageTitle} – Dubai Desert Safari | NHS Tourism`,
 		description: seoDescription,
 		touristType: tour.tourType,
-		image: encodeURI(rawFirstSrc),
+		image: absImageUrl,
 		provider: {
 			"@type": "TourOperator",
+			"@id": "https://nhstourism.com/#organization",
 			name: "NHS Tourism",
 		},
 		offers: {
@@ -206,6 +220,7 @@ const jsonLdGraph: Record<string, unknown>[] = [
 			price: initialPrice,
 			priceCurrency: "AED",
 			availability: "https://schema.org/InStock",
+			url: `https://nhstourism.com${canonicalPagePath}`,
 		},
 	},
 	{
@@ -216,19 +231,19 @@ const jsonLdGraph: Record<string, unknown>[] = [
 						"@type": "ListItem",
 						position: 1,
 						name: "Home",
-						item: "/",
+						item: "https://nhstourism.com/",
 					},
 					{
 						"@type": "ListItem",
 						position: 2,
 						name: tour.title,
-						item: `/tours/${tour.slug}/`,
+						item: `https://nhstourism.com/tours/${tour.slug}/`,
 					},
 					{
 						"@type": "ListItem",
 						position: 3,
 						name: pageTitle,
-						item: `/tours/${tour.slug}/${defaultVehicle?.id}/`,
+						item: `https://nhstourism.com${canonicalPagePath}`,
 					},
 				]
 			: [
@@ -236,13 +251,13 @@ const jsonLdGraph: Record<string, unknown>[] = [
 						"@type": "ListItem",
 						position: 1,
 						name: "Home",
-						item: "/",
+						item: "https://nhstourism.com/",
 					},
 					{
 						"@type": "ListItem",
 						position: 2,
 						name: pageTitle,
-						item: `/tours/${tour.slug}/`,
+						item: `https://nhstourism.com${canonicalPagePath}`,
 					},
 				],
 	},
@@ -266,29 +281,20 @@ const jsonLd = {
 	"@context": "https://schema.org",
 	"@graph": jsonLdGraph,
 };
-const seo = getPageSeo(
-	tour.slug as SeoPageKey,
-	{
-		title: seoTitle,
-		description: seoDescription,
-		ogImage: encodeURI(tour.heroImage),
-	},
-	[pageTitle.toLowerCase()],
-	true,
-);
+const seoProps = getPageSeo(tour.slug as SeoPageKey, {
+	title: seoTitle,
+	description: seoDescription,
+	ogImage: encodeURI(rawFirstSrc),
+});
 ---
 
 <Layout
-	{...seo}
+	{...seoProps}
+	ogImage={encodeURI(rawFirstSrc)}
 	preloadImage={firstPreloadImage}
 	preloadSrcSet={firstSlideImg.srcset}
 	preloadSizes={firstSlideImg.srcset ? sliderImgSizes : undefined}
 >
-	<meta
-		property="og:image"
-		content={encodeURI(rawFirstSrc)}
-		slot="head"
-	/>
 	<script
 		type="application/ld+json"
 		slot="head"
@@ -416,7 +422,7 @@ const seo = getPageSeo(
 		<!-- Summary Header Strip -->
 		<section class="summary-bar">
 			<div class="shell summary-bar__inner">
-				<h1 class="tour-title">{pageTitle}</h1>
+				<h1 class="tour-title">{h1Title}</h1>
 
 				<div class="summary-bar__specs">
 					<div class="spec-item">
@@ -1588,6 +1594,20 @@ const seo = getPageSeo(
 				"",
 				"Thank you!",
 			].join("\r\n");
+
+			const track = (
+				window as unknown as {
+					__nhsTrack?: (
+						name: string,
+						params?: Record<string, string>,
+					) => void;
+				}
+			).__nhsTrack;
+			track?.("booking_form_submit", {
+				form_name: "tour_booking_form",
+				tour_name: tourLine,
+				total_aed: String(total),
+			});
 
 			window.open(
 				`https://wa.me/971559607765?text=${encodeURIComponent(message)}`,

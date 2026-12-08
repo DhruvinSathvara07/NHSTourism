@@ -6,6 +6,8 @@ import {
 	LOCAL_BUSINESS_JSON_LD,
 	SITE_NAME,
 	SITE_URL,
+	WEBSITE_JSON_LD,
+	normalizeCanonicalUrl,
 } from "../utils/seo";
 
 interface Props {
@@ -22,9 +24,8 @@ interface Props {
 }
 
 const {
-	title = "NHS Tourism – Dubai Desert Safari, Dune Buggy & Quad Biking",
-	description = "Book top-rated Dubai Desert Safari, VIP Premium Safari, Can-Am Dune Buggy, Quad Biking, and Camel Rides with 4x4 hotel pickup across Dubai.",
-	keywords,
+	title = "Dubai Desert Safari | Dune Bashing & BBQ Dinner - NHS Tourism",
+	description = "Book Dubai Desert Safari from AED 120 or VIP Premium Safari from AED 150 with 4x4 hotel pickup, Lahbab red-dune bashing, camel ride, BBQ dinner & live shows.",
 	robots = "index, follow",
 	canonical,
 	ogImage = DEFAULT_OG_IMAGE,
@@ -34,8 +35,9 @@ const {
 	preloadSizes,
 } = Astro.props;
 
-const canonicalUrl =
-	canonical ?? new URL(Astro.url.pathname, SITE_URL).toString();
+const canonicalUrl = canonical
+	? normalizeCanonicalUrl(canonical)
+	: normalizeCanonicalUrl(Astro.url.pathname);
 const ogImageUrl = ogImage.startsWith("http")
 	? ogImage
 	: new URL(ogImage, SITE_URL).toString();
@@ -50,6 +52,33 @@ const isIndexable = !robots.includes("noindex");
 			name="viewport"
 			content="width=device-width, initial-scale=1, viewport-fit=cover"
 		/>
+
+		<!-- Google Analytics 4 (gtag.js) -->
+		<script async src="https://www.googletagmanager.com/gtag/js?id=G-ZE120Q0LTJ"></script>
+		<script is:inline>
+			window.dataLayer = window.dataLayer || [];
+			function gtag(){dataLayer.push(arguments);}
+			gtag('js', new Date());
+			gtag('config', 'G-ZE120Q0LTJ');
+		</script>
+
+		<!-- Google Tag Manager: GTM-T77CVFKJ -->
+		<script is:inline>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+		new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+		j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+		'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+		})(window,document,'script','dataLayer','GTM-T77CVFKJ');</script>
+
+		<!-- Google Tag Manager: GTM-MBN2F5Q7 -->
+		<script is:inline>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+		new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+		j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+		'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+		})(window,document,'script','dataLayer','GTM-MBN2F5Q7');</script>
+
+		<meta name="google-site-verification" content="TODO_VERIFICATION_CODE" />
+		<meta name="msvalidate.01" content="TODO_BING_CODE" />
+
 		<link rel="icon" type="image/png" sizes="512x512" href="/favicon.png" />
 		<link
 			rel="icon"
@@ -70,9 +99,17 @@ const isIndexable = !robots.includes("noindex");
 		/>
 		<link rel="icon" href="/favicon.ico" />
 		<meta name="description" content={description} />
-		{keywords && <meta name="keywords" content={keywords} />}
 		<meta name="robots" content={robots} />
 		{isIndexable && <link rel="canonical" href={canonicalUrl} />}
+		{isIndexable && (
+			<>
+				<link rel="alternate" hreflang="en-AE" href={canonicalUrl} />
+				<link rel="alternate" hreflang="en-IN" href={canonicalUrl} />
+				<link rel="alternate" hreflang="en-PK" href={canonicalUrl} />
+				<link rel="alternate" hreflang="en-US" href={canonicalUrl} />
+				<link rel="alternate" hreflang="x-default" href={canonicalUrl} />
+			</>
+		)}
 		<title>{title}</title>
 
 		{preloadImage && (
@@ -126,13 +163,58 @@ const isIndexable = !robots.includes("noindex");
 		{isIndexable && (
 			<script
 				type="application/ld+json"
-				set:html={JSON.stringify(LOCAL_BUSINESS_JSON_LD)}
+				set:html={JSON.stringify([WEBSITE_JSON_LD, LOCAL_BUSINESS_JSON_LD])}
 			/>
 		)}
 		<slot name="head" />
 	</head>
 	<body>
+		<!-- Google Tag Manager (noscript): GTM-T77CVFKJ -->
+		<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-T77CVFKJ"
+		height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+		<!-- Google Tag Manager (noscript): GTM-MBN2F5Q7 -->
+		<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-MBN2F5Q7"
+		height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 		<slot />
 		<WhatsAppFloat />
+		<script>
+			type TrackFn = (eventName: string, params?: Record<string, string>) => void;
+			const trackEvent: TrackFn = (eventName, params = {}) => {
+				const w = window as unknown as {
+					dataLayer?: Array<Record<string, unknown>>;
+					gtag?: (...args: unknown[]) => void;
+				};
+				w.dataLayer = w.dataLayer || [];
+				w.dataLayer.push({ event: eventName, ...params });
+				if (typeof w.gtag === "function") {
+					w.gtag("event", eventName, params);
+				}
+			};
+			(window as unknown as { __nhsTrack?: TrackFn }).__nhsTrack = trackEvent;
+
+			document.addEventListener("click", (e) => {
+				const target = e.target as HTMLElement | null;
+				const link = target?.closest<HTMLAnchorElement>("a[href]");
+				if (!link) return;
+				const href = link.getAttribute("href") || "";
+				const label = (link.getAttribute("aria-label") || link.textContent || "").trim().slice(0, 80);
+
+				if (href.includes("wa.me") || href.includes("whatsapp.com")) {
+					trackEvent("whatsapp_click", { link_url: href, link_text: label });
+				} else if (href.startsWith("tel:")) {
+					trackEvent("phone_click", { phone_number: href.replace("tel:", ""), link_text: label });
+				} else if (href.startsWith("mailto:")) {
+					trackEvent("email_click", { email_address: href.replace("mailto:", "") });
+				} else if (
+					link.classList.contains("book-cta") ||
+					link.classList.contains("roll-btn") ||
+					link.classList.contains("inline-book-cta__btn") ||
+					link.classList.contains("tour-tile") ||
+					/\b(book|enquire|reserve)\b/i.test(label)
+				) {
+					trackEvent("book_enquire_click", { link_url: href, link_text: label });
+				}
+			});
+		</script>
 	</body>
 </html>

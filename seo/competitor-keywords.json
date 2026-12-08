@@ -1,0 +1,188 @@
+{
+  "source": "Cleaned competitor keyword cluster dataset (200-keyword export, irrelevant/brand terms excluded)",
+  "primaryGoal": "Rank nhstourism.com #1 for 'dubai desert safari' and close variants",
+  "targetMarkets": {
+    "primary": ["Dubai", "United Arab Emirates"],
+    "secondarySourceMarkets": ["India", "Pakistan", "USA"]
+  },
+  "coreService": "Desert Safari",
+  "secondaryServices": ["Quad Biking", "Dune Buggy", "Camel Ride"],
+  "excludedIrrelevantOrBrandRules": [
+    "sahara desert dubai",
+    "safari desert africa",
+    "safari dubai zoo",
+    "animal safari",
+    "safari dubai park",
+    "competitor brand names",
+    "prohibited phrase: book evening desert safari"
+  ],
+  "clusters": {
+    "A_PRIMARY": {
+      "targetPages": ["/", "/tours/desert-safari/"],
+      "keywords": [
+        "dubai desert safari",
+        "desert safari dubai",
+        "desert safari in dubai",
+        "dubai safari desert",
+        "desert safari of dubai",
+        "desert safari dubai uae",
+        "safari in desert dubai",
+        "desert safari tours dubai",
+        "dubai desert safari tours",
+        "desert safari tour",
+        "desert safari tour in dubai",
+        "desert safari tours in dubai",
+        "desert safari dubai tour",
+        "desert safari trip dubai",
+        "dubai desert safari trip",
+        "safari trips in dubai",
+        "safari dubai",
+        "dubai safari",
+        "safari in dubai",
+        "dubai desert",
+        "desert safari location dubai",
+        "safari desert trip dubai",
+        "safari desert"
+      ]
+    },
+    "B_EXPERIENCE": {
+      "targetPages": ["/", "/tours/desert-safari/", "/tours/premium-desert-safari/"],
+      "notes": "Use 'desert safari' wording; never use 'book evening desert safari'.",
+      "keywords": [
+        "evening desert safari dubai",
+        "dubai evening desert safari",
+        "evening safari dubai",
+        "desert safari evening dubai",
+        "dubai desert safari sunset",
+        "night safari in dubai",
+        "dubai safari night",
+        "desert night dubai",
+        "dubai desert night",
+        "dubai desert at night",
+        "dubai night in the desert",
+        "dubai desert experience",
+        "dubai desert experiences",
+        "safari experience dubai",
+        "dubai safari experience",
+        "safari dubai experience",
+        "desert safari dubai deals",
+        "luxury desert safari dubai"
+      ]
+    },
+    "C_PRICING_PACKAGES_BOOKING": {
+      "targetPages": ["/", "/tours/desert-safari/", "/tours/premium-desert-safari/"],
+      "keywords": [
+        "desert safari dubai tickets",
+        "desert safari booking dubai",
+        "dubai desert safari price",
+        "dubai desert safari cost",
+        "dubai desert safari charges",
+        "rate of desert safari dubai",
+        "dubai safari price",
+        "safari dubai price",
+        "safari dubai prices",
+        "safari in dubai price",
+        "dubai safari cost",
+        "safari dubai cost",
+        "dubai desert safari packages",
+        "dubai desert safari package",
+        "desert safari packages",
+        "dubai safari package",
+        "private desert safari dubai"
+      ]
+    },
+    "D_DINNER_BBQ_CAMP": {
+      "targetPages": ["/tours/desert-safari/", "/tours/premium-desert-safari/"],
+      "keywords": [
+        "desert safari dinner dubai",
+        "dubai desert safari with dinner",
+        "desert safari with dinner dubai",
+        "dubai desert safari and dinner",
+        "dubai desert dinner safari",
+        "desert safari dubai dinner",
+        "dubai desert safari dinner",
+        "dubai desert camp",
+        "dubai desert safari camp",
+        "desert safari dubai camp",
+        "desert safari camps in dubai",
+        "desert safari camps",
+        "desert safari camping",
+        "desert safari camping dubai",
+        "overnight desert safari dubai"
+      ]
+    },
+    "E_DUNE_BASHING_SECONDARY": {
+      "targetPages": ["/", "/tours/desert-safari/"],
+      "keywords": [
+        "dune bashing dubai",
+        "dubai dune bashing tour",
+        "dubai dune bashing tours",
+        "desert safari dubai dune bashing",
+        "desert safari dune bashing",
+        "dubai desert safari dune bashing",
+        "dune bashing desert safari",
+        "dune bashing desert safari dubai",
+        "desert safari with dune bashing",
+        "dubai sand dune bashing",
+        "sand dune bashing in dubai",
+        "sand dune bashing dubai",
+        "sand dunes bashing dubai",
+        "desert dune bashing dubai"
+      ]
+    },
+    "F_DUNES_DESERT_INFO": {
+      "targetPages": ["/", "/blogs/", "/blogs/morning-vs-evening-desert-safari-dubai/", "/blogs/what-to-wear-dubai-desert-safari/", "/blogs/lahbab-red-dunes-buggy-and-quad-guide/"],
+      "keywords": [
+        "dubai sand dunes",
+        "sand dune dubai",
+        "sand dunes in dubai",
+        "sand dunes dubai",
+        "dunes in dubai",
+        "dubai dune",
+        "dubai dunes",
+        "dubai desert dunes",
+        "desert dune dubai",
+        "what desert is in dubai",
+        "what desert dubai",
+        "dubai what desert",
+        "desert in dubai name",
+        "dubai desert name",
+        "desert near dubai",
+        "al awir desert dubai",
+        "dubai desert activities",
+        "desert activities in dubai",
+        "dubai desert tour",
+        "dubai desert visit",
+        "desert excursions in dubai",
+        "arabian desert tours dubai",
+        "dubai desert safari tourist"
+      ]
+    },
+    "G_COMPANY_TRUST": {
+      "targetPages": ["/about/", "/contact/", "/"],
+      "keywords": [
+        "dubai desert safari operators",
+        "dubai desert safari tour operators",
+        "desert safari company",
+        "desert safari companies",
+        "emirates desert safari",
+        "best desert safari dubai",
+        "best safari dubai",
+        "best safari in dubai",
+        "best dubai safari"
+      ]
+    },
+    "H_SECONDARY_ACTIVITIES": {
+      "targetPages": ["/tours/quad-biking/", "/tours/buggy-rides/", "/tours/camel-ride/"],
+      "keywords": [
+        "quad biking dubai",
+        "quad bike desert safari dubai",
+        "dune buggy safari dubai",
+        "desert safari dubai dune buggy",
+        "camel ride dubai desert",
+        "sandboarding dubai",
+        "dubai safari ride"
+      ]
+    }
+  }
+}
