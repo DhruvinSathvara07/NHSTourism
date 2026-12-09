@@ -12,7 +12,7 @@ export const HOMEPAGE_FAQS: HomeFaqItem[] = [
 	},
 	{
 		question: "What desert is in Dubai for a desert safari?",
-		answer: "NHS Tourism operates desert safari tours in the Arabian Desert—specifically Dubai's Lahbab Red Dunes, Al Awir Desert, Al Badayer (Big Red), and the Al Marmoom desert corridor, located 35 to 55 minutes from central Dubai.",
+		answer: "NHS Tourism operates desert safari tours in the Arabian Desert, including Dubai's Lahbab Red Dunes, Al Awir Desert, Al Badayer (Big Red), and the Al Marmoom desert corridor, roughly 35 to 55 minutes from central Dubai.",
 	},
 	{
 		question: "How much is a desert safari in Dubai?",

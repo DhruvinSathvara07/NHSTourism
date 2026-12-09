@@ -132,13 +132,13 @@ export const toursData: TourItem[] = [
 						heading: "What to Wear, Safety Standards & Who Can Join",
 						paragraphs: [
 							"Wear light, breathable cotton or linen clothing during the afternoon, open sandals or slip-on shoes for soft sand and sandboarding, sunglasses, and sunscreen. From November to March, pack a light jacket for cooler desert night air at the camp.",
-							"Safety is central to every Dubai desert safari tour we operate: all 4x4 Land Cruisers carry full roll-bar protection, seatbelts, and first-aid kits driven by licensed off-road guides. Families and children are welcome—gentle 4x4 dune driving is available on private safaris (AED 699 for up to 6 guests), while pregnant guests or anyone with severe back/neck conditions may skip dune bashing and go directly to the desert camp.",
+							"Safety is central to every Dubai desert safari tour we operate. All 4x4 Land Cruisers carry full roll-bar protection, seatbelts, and first-aid kits, driven by licensed off-road guides. Families and children are welcome, with gentler dune driving available on private safaris (AED 699 for up to 6 guests). Pregnant guests or anyone with back or neck sensitivity may skip dune bashing and go straight to the desert camp.",
 						],
 					},
 					{
 						heading: "Desert Safari Packages, Prices & Cancellation Policy",
 						paragraphs: [
-							"Choose our Shared 4x4 Desert Safari at AED 120 per person (regularly AED 150) or reserve a Private 4x4 Land Cruiser for up to 6 guests at AED 699—both including dune bashing, sandboarding, camel ride, live BBQ dinner (veg and non-veg), and Belly Dance, Fire, and Tanura shows. Looking for VIP Majlis seating, sunset starters, extended live buffets, and fireworks? Upgrade to our Premium Desert Safari at AED 150 per person.",
+							"Choose our Shared 4x4 Desert Safari at AED 120 per person (regularly AED 150) or reserve a Private 4x4 Land Cruiser for up to 6 guests at AED 699. Both packages include 4x4 pickup, dune bashing, sandboarding, camel ride, live BBQ dinner (veg and non-veg), and Belly Dance, Fire, and Tanura shows. Looking for VIP Majlis seating, sunset starters, extended live buffets, and fireworks? Upgrade to our Premium Desert Safari at AED 150 per person.",
 							"Need to adjust your travel dates? Message our Dubai team on WhatsApp (+971 55 960 7765) before your pickup date for rescheduling or cancellation terms.",
 						],
 					},
@@ -223,13 +223,13 @@ export const toursData: TourItem[] = [
 				heading: "What to Wear, Safety Standards & Who Can Join",
 				paragraphs: [
 					"Wear light, breathable cotton or linen clothing during the afternoon, open sandals or slip-on shoes for soft sand and sandboarding, sunglasses, and sunscreen. From November to March, bring a light jacket or shawl for cooler evening temperatures at the desert camp.",
-					"Safety is built into every tour: all 4x4 Land Cruisers feature roll-bar protection, seatbelts, and first-aid kits operated by licensed desert guides. Families and children are welcome—our Private 4x4 Safari (AED 699 for up to 6 guests) lets you request a gentler dune-bashing pace, while pregnant guests or anyone with back or neck issues can skip dune bashing and join camp directly.",
+					"Safety is built into every tour. All 4x4 Land Cruisers feature roll-bar protection, seatbelts, and first-aid kits, operated by licensed desert guides. Families and children are welcome. Our Private 4x4 Safari (AED 699 for up to 6 guests) lets you request a gentler dune-bashing pace, while pregnant guests or anyone with back or neck issues can skip dune bashing and join camp directly.",
 				],
 			},
 			{
 				heading: "Desert Safari Prices, Packages & Cancellation Policy",
 				paragraphs: [
-					"Our Shared 4x4 Dubai Desert Safari costs AED 120 per person (regularly AED 150), and our Private 4x4 Land Cruiser option is AED 699 for up to 6 guests—both including 4x4 pickup, dune bashing, sandboarding, short camel ride, henna painting, live veg & non-veg BBQ dinner, and Belly Dance, Fire, and Tanura shows. For VIP Majlis seating, sunset appetizers, extended live buffets, and fireworks, explore our Premium Desert Safari at AED 150 per person.",
+					"Our Shared 4x4 Dubai Desert Safari costs AED 120 per person (regularly AED 150), and our Private 4x4 Land Cruiser option is AED 699 for up to 6 guests. Both include 4x4 pickup, dune bashing, sandboarding, short camel ride, henna painting, live veg & non-veg BBQ dinner, and Belly Dance, Fire, and Tanura shows. For VIP Majlis seating, sunset appetizers, extended live buffets, and fireworks, explore our Premium Desert Safari at AED 150 per person.",
 					"Need to reschedule or cancel your booking? Contact our Dubai dispatch team on WhatsApp (+971 55 960 7765) before your tour date for date changes and cancellation terms.",
 				],
 			},
@@ -294,7 +294,7 @@ export const toursData: TourItem[] = [
 		faqs: [
 			{
 				question: "What desert is in Dubai for a desert safari?",
-				answer: "Dubai desert safaris take place in the Arabian Desert—most famously the Lahbab Red Dunes, Al Awir Desert, Al Badayer (Big Red), and the Al Marmoom Desert Conservation Area, all located 35 to 55 minutes from central Dubai.",
+				answer: "Dubai desert safaris take place in the Arabian Desert, most famously the Lahbab Red Dunes, Al Awir Desert, Al Badayer (Big Red), and the Al Marmoom Desert Conservation Area, all located 35 to 55 minutes from central Dubai.",
 			},
 			{
 				question: "How much is a desert safari in Dubai?",
@@ -814,7 +814,7 @@ export const toursData: TourItem[] = [
 				images: getFolderImages("buggyrides/Polaris Buggy", "Polaris Buggy off-road ride in Dubai desert"),
 				overview: [
 					"Experience agile, adrenaline-packed desert driving aboard our Polaris Buggy, built for smooth handling and responsive power across Dubai’s rolling red dunes.",
-					"Equipped with full roll-cage protection, bucket seats, safety harnesses, and automatic transmission—no driving license required.",
+					"Equipped with full roll-cage protection, bucket seats, safety harnesses, and automatic transmission, with no driving license required.",
 				],
 				sections: [
 					{
@@ -984,7 +984,7 @@ export const toursData: TourItem[] = [
 		],
 		images: getFolderImages("quadbiking/1", "Raptor 700 bike quad biking in Dubai desert"),
 		overview: [
-			"Experience Dubai’s thrilling red dunes with our guided quad biking lineup—choose between the high-powered Raptor 700 bike, our agile 20-minute Quad bike ride, or the rugged 500cc Quad bike.",
+			"Experience Dubai’s thrilling red dunes with our guided quad biking lineup. Choose between the high-powered Raptor 700 bike, our agile 20-minute Quad bike ride, or the rugged 500cc Quad bike.",
 			"Perfect for both first-time riders and experienced adventurers, every session includes a hands-on safety briefing, sanitized helmet, dust goggles, protective gloves, and an expert desert guide.",
 		],
 		vehicles: [
@@ -1149,7 +1149,7 @@ export const toursData: TourItem[] = [
 				faqs: [
 					{
 						question: "Is the 20-minute Quad bike ride easy for complete beginners?",
-						answer: "Yes! Our Quad bikes are fully automatic—just throttle and steer. Our guide briefs you before you ride and stays nearby throughout the 20-minute session.",
+						answer: "Yes! Our Quad bikes are fully automatic, so you just throttle and steer. Our guide briefs you before you ride and stays nearby throughout the 20-minute session.",
 					},
 					{
 						question: "What does the AED 150 Quad bike package include?",
@@ -1249,7 +1249,7 @@ export const toursData: TourItem[] = [
 					},
 					{
 						question: "Is the 500cc Quad bike automatic?",
-						answer: "Yes, it runs a smooth automatic transmission—no manual clutch or shifting required.",
+						answer: "Yes, it runs a smooth automatic transmission with no manual clutch or shifting required.",
 					},
 					{
 						question: "What is included in the AED 350 500cc Quad bike ride?",
@@ -1269,7 +1269,7 @@ export const toursData: TourItem[] = [
 			{
 				heading: "Safety Briefing & Protective Gear Included",
 				paragraphs: [
-					"All riders receive sanitized helmets, dust goggles, gloves, and pre-ride instruction—no driving license required.",
+					"All riders receive sanitized helmets, dust goggles, gloves, and pre-ride instruction, with no driving license required.",
 				],
 			},
 		],

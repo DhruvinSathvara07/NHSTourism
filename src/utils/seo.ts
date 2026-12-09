@@ -41,6 +41,7 @@ export const WEBSITE_JSON_LD = {
 	"@type": "WebSite",
 	"@id": `${SITE_URL}/#website`,
 	name: SITE_NAME,
+	alternateName: "NHS Tourism Dubai",
 	url: `${SITE_URL}/`,
 	inLanguage: "en",
 	publisher: {
@@ -53,6 +54,17 @@ export const LOCAL_BUSINESS_JSON_LD = {
 	"@type": ["TravelAgency", "Organization"],
 	"@id": `${SITE_URL}/#organization`,
 	name: OFFICE_BASE.name,
+	alternateName: ["NHS Tourism Dubai", "NHS Tourism Desert Safari", "NHS Tourism UAE"],
+	description:
+		"NHS Tourism is a licensed Dubai desert safari tour operator based at Hyatt Regency Deira, Dubai, UAE, offering 4x4 dune bashing, VIP desert camps, camel rides, dune buggies, and quad biking.",
+	knowsAbout: [
+		"Dubai Desert Safari",
+		"4x4 Dune Bashing",
+		"Lahbab Red Dunes",
+		"Arabian Desert Camp BBQ Dinner",
+		"Camel Ride Dubai",
+		"Dune Buggy Dubai",
+	],
 	url: `${SITE_URL}/`,
 	logo: {
 		"@type": "ImageObject",

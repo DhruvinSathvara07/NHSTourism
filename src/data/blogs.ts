@@ -33,9 +33,9 @@ export const blogPosts: BlogPost[] = [
 		title: "Desert Safari vs. Premium Desert Safari: Which Should You Book?",
 		seoTitle: "Desert Safari vs Premium Safari Dubai | Price Guide - NHS",
 		seoDescription:
-			"Compare our AED 120 Dubai Desert Safari with our AED 150 VIP Premium camp package—4x4 pickup, seating, live veg & non-veg BBQ buffets, fireworks & shows.",
+			"Compare our AED 120 Dubai Desert Safari with our AED 150 VIP Premium camp package: 4x4 pickup, seating, live veg & non-veg BBQ buffets, fireworks & shows.",
 		excerpt:
-			"Compare our AED 120 all-in-one Desert Safari with our AED 150 VIP Premium camp experience—seating, live buffets, fireworks, and inclusions.",
+			"Compare our AED 120 all-in-one Desert Safari with our AED 150 VIP Premium camp experience: seating, live buffets, fireworks, and full inclusions.",
 		category: "Desert Safari",
 		readTime: "5 min read",
 		date: "November 2026",
@@ -77,9 +77,9 @@ export const blogPosts: BlogPost[] = [
 		title: "First-Timer’s Guide to Driving a Dune Buggy in Dubai",
 		seoTitle: "First-Timer Dune Buggy Safari Dubai Guide | NHS Tourism",
 		seoDescription:
-			"No driving license required—learn everything about 2-seater and 4-seater Can-Am Maverick R buggies, safety gear, age limits, and Lahbab red dune trails.",
+			"No driving license required. Learn everything about 2-seater and 4-seater Can-Am Maverick R buggies, safety gear, age limits, and Lahbab red dune trails.",
 		excerpt:
-			"No driving license required—everything you need to know about 2-seater vs. 4-seater Can-Am Maverick R buggies, safety gear, and dune etiquette.",
+			"No driving license required: everything you need to know about 2-seater vs. 4-seater Can-Am Maverick R buggies, safety gear, and dune etiquette.",
 		category: "Buggy & Quad",
 		readTime: "4 min read",
 		date: "November 2026",
@@ -209,7 +209,7 @@ export const blogPosts: BlogPost[] = [
 		title: "Camel Ride in Dubai: What to Expect on a 15-Minute Red-Dune Trek",
 		seoTitle: "Camel Ride in Dubai Desert: What to Expect | NHS Tourism",
 		seoDescription:
-			"Discover what happens on our AED 35 15-minute guided camel ride in Dubai red dunes—family-friendly pace, sunset photo stops, Bedouin welcome & booking.",
+			"Discover what happens on our AED 35 15-minute guided camel ride in Dubai red dunes: family-friendly pace, sunset photo stops, Bedouin welcome & booking.",
 		excerpt:
 			"Why our AED 35 guided camel ride is a favorite for families, kids, and first-time visitors looking for classic Arabian desert photos.",
 		category: "Desert Safari",
@@ -237,7 +237,7 @@ export const blogPosts: BlogPost[] = [
 			{
 				heading: "Gentle Pace for All Ages",
 				paragraphs: [
-					"Led by experienced handlers, our 15-minute camel trek moves at a calm, steady pace across scenic red dunes—making it comfortable for children, parents, and solo travelers alike.",
+					"Led by experienced handlers, our 15-minute camel trek moves at a calm, steady pace across scenic red dunes, making it comfortable for children, parents, and solo travelers alike.",
 				],
 			},
 			{
@@ -337,7 +337,7 @@ export const blogPosts: BlogPost[] = [
 			{
 				heading: "Custom-Paced Dune Bashing for Families",
 				paragraphs: [
-					"With a private 4x4 Land Cruiser, your dedicated guide adjusts the dune bashing intensity to your group—gentle and smooth for young kids or seniors, or steep and fast for adrenaline seekers.",
+					"With a private 4x4 Land Cruiser, your dedicated guide adjusts the dune bashing intensity to your group: gentle and smooth for young kids or seniors, or steep and fast for adrenaline seekers.",
 				],
 			},
 			{
@@ -438,13 +438,13 @@ export const blogPosts: BlogPost[] = [
 			{
 				heading: "What Makes Lahbab Red Dunes Special",
 				paragraphs: [
-					"Located roughly 45 minutes from Deira and Downtown Dubai, the Lahbab desert is famous for its deep iron-oxide red sand and towering dune crests—offering far better traction and panoramic views than flatter desert fringes.",
+					"Located roughly 45 minutes from Deira and Downtown Dubai, the Lahbab desert is famous for its deep iron-oxide red sand and towering dune crests, offering far better traction and panoramic views than flatter desert fringes.",
 				],
 			},
 			{
 				heading: "Guided Self-Drive Safety & Gear",
 				paragraphs: [
-					"Every NHS Tourism buggy and quad tour in Lahbab includes sanitized helmets, dust goggles, gloves, bottled water, and a lead desert marshal who paces the convoy to your comfort level—no driving license required for riders aged 12+.",
+					"Every NHS Tourism buggy and quad tour in Lahbab includes sanitized helmets, dust goggles, gloves, bottled water, and a lead desert marshal who paces the convoy to your comfort level, with no driving license required for riders aged 12+.",
 				],
 			},
 		],

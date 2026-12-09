@@ -24,14 +24,14 @@ import {
 const contactVideoRaw =
 	"https://res.cloudinary.com/dpqdendsm/video/upload/v1795784154/video_fgf1us.mp4";
 const contactVideoDesktop = optimizeCloudinaryVideo(contactVideoRaw, {
-	width: 1920,
-	quality: "auto:best",
-});
-const contactVideoMobile = optimizeCloudinaryVideo(contactVideoRaw, {
-	width: 960,
+	width: 1440,
 	quality: "auto:good",
 });
-const contactVideoPoster = cloudinaryVideoPoster(contactVideoRaw, 1280);
+const contactVideoMobile = optimizeCloudinaryVideo(contactVideoRaw, {
+	width: 720,
+	quality: "auto:good",
+});
+const contactVideoPoster = cloudinaryVideoPoster(contactVideoRaw, 1280, undefined, "auto:good");
 
 function isoToFlag(iso2: string): string {
 	return iso2
@@ -103,14 +103,13 @@ const contactJsonLd = {
 					muted
 					loop
 					playsinline
-					preload="auto"
-					poster={contactVideoPoster}
+					preload="none"
 					aria-hidden="true"
 				></video>
 				<div class="contact-hero__scrim" aria-hidden="true" />
 
 				<div class="contact-hero__copy">
-					<h1 class="contact-hero__title">Contact NHS Tourism – Dubai Desert Safari Booking</h1>
+					<h1 class="contact-hero__title">Contact Us</h1>
 					<p class="contact-hero__sub">
 						Instant Dubai tour bookings, private group inquiries &amp; direct WhatsApp support.
 					</p>
@@ -125,7 +124,7 @@ const contactJsonLd = {
 					Send an Inquiry
 				</h2>
 				<p class="contact-lead">
-					Share your preferred date, tour, and pickup details—your message opens directly in
+					Share your preferred date, tour, and pickup details. Your message opens directly in
 					WhatsApp with our Dubai team.
 				</p>
 
@@ -340,12 +339,24 @@ const contactJsonLd = {
 		).matches;
 
 		if (!saveData && !reducedMotion) {
-			const targetSrc =
-				window.innerWidth >= 900
-					? contactVideo.dataset.desktopSrc
-					: contactVideo.dataset.mobileSrc;
-			if (targetSrc && !contactVideo.getAttribute("src")) {
-				contactVideo.src = targetSrc;
+			const loadContactVideo = () => {
+				if (contactVideo.getAttribute("src")) return;
+				const targetSrc =
+					window.innerWidth >= 900
+						? contactVideo.dataset.desktopSrc
+						: contactVideo.dataset.mobileSrc;
+				if (targetSrc) {
+					contactVideo.src = targetSrc;
+					contactVideo.load();
+					contactVideo.play().catch(() => {});
+				}
+			};
+			if (document.readyState === "complete") {
+				setTimeout(loadContactVideo, 80);
+			} else {
+				window.addEventListener("load", () => setTimeout(loadContactVideo, 80), {
+					once: true,
+				});
 			}
 			const markReady = () => contactVideo.classList.add("is-ready");
 			if (contactVideo.readyState >= 2) {

@@ -29,14 +29,14 @@ const whatsappHref = getWhatsAppUrl(
 const aboutVideoRaw =
 	"https://res.cloudinary.com/dpqdendsm/video/upload/v1795784154/video_fgf1us.mp4";
 const aboutVideoDesktop = optimizeCloudinaryVideo(aboutVideoRaw, {
-	width: 1920,
-	quality: "auto:best",
-});
-const aboutVideoMobile = optimizeCloudinaryVideo(aboutVideoRaw, {
-	width: 960,
+	width: 1440,
 	quality: "auto:good",
 });
-const aboutVideoPoster = cloudinaryVideoPoster(aboutVideoRaw, 1280);
+const aboutVideoMobile = optimizeCloudinaryVideo(aboutVideoRaw, {
+	width: 720,
+	quality: "auto:good",
+});
+const aboutVideoPoster = cloudinaryVideoPoster(aboutVideoRaw, 1280, undefined, "auto:good");
 
 const standards = [
 	{
@@ -56,7 +56,7 @@ const standards = [
 	{
 		icon: Award,
 		title: "Transparent Inclusions",
-		desc: "No surprise camp fees—hotel pickup and drop-off, sandboarding, camel rides, BBQ dinner, and live shows are clearly stated upfront.",
+		desc: "No surprise camp fees. Hotel pickup and drop-off, sandboarding, camel rides, BBQ dinner, and live shows are clearly stated upfront.",
 		image: "/images/PremiumDesert Safari/12.webp",
 		alt: "VIP desert camp dining and Arabian hospitality in Dubai",
 	},
@@ -117,14 +117,13 @@ const aboutJsonLd = {
 					muted
 					loop
 					playsinline
-					preload="auto"
-					poster={aboutVideoPoster}
+					preload="none"
 					aria-hidden="true"
 				></video>
 				<div class="about-hero__scrim" aria-hidden="true" />
 
 				<div class="about-hero__copy">
-					<h1 class="about-hero__title">About NHS Tourism – Dubai Desert Safari Operators</h1>
+					<h1 class="about-hero__title">About Us</h1>
 					<p class="about-hero__sub">
 						Over 10 years of guided Desert safaris &amp; adventures in Dubai.
 					</p>
@@ -150,15 +149,15 @@ const aboutJsonLd = {
 					<p class="about-copy">
 						Whether you join us for an 8-hour Desert Safari with live BBQ dinner and
 						evening shows, upgrade to a VIP Majlis camp, ride a Can-Am Maverick R or
-						Yamaha Raptor 700R, or take a peaceful sunset camel trek, every detail—from
-						door-to-door 4x4 hotel pickup to your evening return—is handled with calm
+						Yamaha Raptor 700R, or take a peaceful sunset camel trek, every detail from
+						door-to-door 4x4 hotel pickup to your evening return is handled with calm
 						professionalism.
 					</p>
 					<p class="about-copy">
-						Operating from our office at Hyatt Regency Deira, our 4x4 Land Cruiser fleet
+						Operating from our office at Hyatt Regency Deira in Dubai, UAE, our 4x4 Land Cruiser fleet
 						collects guests daily across Deira, Bur Dubai, Downtown Dubai, Business Bay,
 						Dubai Marina, Palm Jumeirah, JBR, Al Barsha, JVC, Dubai Hills Estate, Arabian
-						Ranches, Dubai Creek Harbour, and Discovery Gardens—taking you straight into
+						Ranches, Dubai Creek Harbour, and Discovery Gardens, taking you straight into
 						Dubai’s Lahbab Red Dunes and Al Awir desert corridors.
 					</p>
 				</div>
@@ -293,8 +292,8 @@ const aboutJsonLd = {
 
 		<Reviews />
 		<SeoPageSection
-			heading="Dubai Desert Safari Operator – Deira & All-Dubai Coverage"
-			body="Based at Hyatt Regency Deira, NHS Tourism has spent over 10 years organizing safe, transparent 4x4 Desert Safaris, VIP Arabian Camps, Can-Am Maverick R dune buggy rides, Yamaha Raptor 700R quad biking, and sunset camel treks across Dubai’s Lahbab Red Dunes and Al Awir desert."
+			heading="Dubai Desert Safari Operator: Deira & All-Dubai Coverage"
+			body="Based at Hyatt Regency Deira in Dubai, NHS Tourism has spent over 10 years organizing safe, transparent 4x4 Desert Safaris, VIP Arabian Camps, Can-Am Maverick R dune buggy rides, Yamaha Raptor 700R quad biking, and sunset camel treks across Dubai’s Lahbab Red Dunes and Al Awir desert."
 			tags={[
 				"Hyatt Regency Deira Office",
 				"Lahbab Red Dunes",
@@ -323,12 +322,24 @@ const aboutJsonLd = {
 		).matches;
 
 		if (!saveData && !reducedMotion) {
-			const targetSrc =
-				window.innerWidth >= 900
-					? aboutVideo.dataset.desktopSrc
-					: aboutVideo.dataset.mobileSrc;
-			if (targetSrc && !aboutVideo.getAttribute("src")) {
-				aboutVideo.src = targetSrc;
+			const loadAboutVideo = () => {
+				if (aboutVideo.getAttribute("src")) return;
+				const targetSrc =
+					window.innerWidth >= 900
+						? aboutVideo.dataset.desktopSrc
+						: aboutVideo.dataset.mobileSrc;
+				if (targetSrc) {
+					aboutVideo.src = targetSrc;
+					aboutVideo.load();
+					aboutVideo.play().catch(() => {});
+				}
+			};
+			if (document.readyState === "complete") {
+				setTimeout(loadAboutVideo, 80);
+			} else {
+				window.addEventListener("load", () => setTimeout(loadAboutVideo, 80), {
+					once: true,
+				});
 			}
 			const markReady = () => aboutVideo.classList.add("is-ready");
 			if (aboutVideo.readyState >= 2) {

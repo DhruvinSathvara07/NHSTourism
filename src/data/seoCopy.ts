@@ -17,7 +17,7 @@ export const COMMON_SEO_SENTENCES = {
 	pickupNotice:
 		"Complimentary 4x4 Land Cruiser hotel pickup & drop-off across Deira, Bur Dubai, Downtown Dubai, Business Bay, Dubai Marina, Palm Jumeirah, JBR, Al Barsha, JVC, Dubai Hills Estate, Arabian Ranches, Dubai Creek Harbour & Discovery Gardens.",
 	safetyNotice:
-		"Operated by licensed multilingual desert guides with roll-bar 4x4 vehicles, sanitized helmets, goggles, and gloves—no driving license required for buggy or quad rides.",
+		"Operated by licensed multilingual desert guides with roll-bar 4x4 vehicles, sanitized helmets, goggles, and gloves. No driving license is required for buggy or quad rides.",
 	bookingNotice:
 		"Instant WhatsApp confirmation with transparent AED pricing and zero hidden camp fees.",
 	desertLocationNotice:

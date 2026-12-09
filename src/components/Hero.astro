@@ -21,12 +21,12 @@ const {
 } = Astro.props;
 
 const mobileVideoSrc = optimizeCloudinaryVideo(videoSrc, {
-	width: 480,
-	quality: 'auto:eco',
+	width: 720,
+	quality: 'auto:good',
 });
 const desktopVideoSrc = optimizeCloudinaryVideo(videoSrc, {
-	width: 960,
-	quality: 'auto:eco',
+	width: 1440,
+	quality: 'auto:good',
 });
 ---
 
@@ -53,7 +53,7 @@ const desktopVideoSrc = optimizeCloudinaryVideo(videoSrc, {
 			muted
 			loop
 			playsinline
-			preload="metadata"
+			preload="none"
 			aria-hidden="true"
 		></video>
 
@@ -92,10 +92,21 @@ const desktopVideoSrc = optimizeCloudinaryVideo(videoSrc, {
 	if (video && toggleBtn) {
 		const saveData = (navigator as unknown as { connection?: { saveData?: boolean } }).connection?.saveData;
 		const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-		if (!saveData && !reducedMotion) {
+		const loadHeroVideo = () => {
+			if (saveData || reducedMotion || video.getAttribute('src')) return;
 			const targetSrc = window.innerWidth >= 900 ? video.dataset.desktopSrc : video.dataset.mobileSrc;
-			if (targetSrc && !video.getAttribute('src')) {
+			if (targetSrc) {
 				video.src = targetSrc;
+				video.load();
+				video.play().catch(() => {});
+			}
+		};
+
+		if (!saveData && !reducedMotion) {
+			if (document.readyState === 'complete') {
+				setTimeout(loadHeroVideo, 80);
+			} else {
+				window.addEventListener('load', () => setTimeout(loadHeroVideo, 80), { once: true });
 			}
 		}
 

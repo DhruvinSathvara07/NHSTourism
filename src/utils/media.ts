@@ -55,7 +55,7 @@ export function getResponsiveImage(
  */
 export function optimizeCloudinaryVideo(
 	url: string,
-	{ width = 640, quality = "auto:eco" }: CloudinaryVideoOptions = {},
+	{ width = 720, quality = "auto:good" }: CloudinaryVideoOptions = {},
 ): string {
 	if (!url.includes("res.cloudinary.com") || !url.includes("/video/upload/")) {
 		return url;
@@ -76,12 +76,13 @@ export function cloudinaryVideoPoster(
 	url: string,
 	width = 640,
 	height?: number,
+	quality: "auto:eco" | "auto:good" | "auto:best" = "auto:good",
 ): string {
 	if (!url.includes("res.cloudinary.com") || !url.includes("/video/upload/")) {
 		return "";
 	}
 	const crop = height ? `,h_${height},c_fill,g_auto` : "";
 	return url
-		.replace("/video/upload/", `/video/upload/so_0,f_webp,q_auto:eco,w_${width}${crop}/`)
+		.replace("/video/upload/", `/video/upload/so_0,f_webp,q_${quality},w_${width}${crop}/`)
 		.replace(/\.(mp4|mov)$/i, ".jpg");
 }

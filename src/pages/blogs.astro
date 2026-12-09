@@ -14,14 +14,14 @@ import { ArrowRight } from "@lucide/astro";
 const blogsVideoRaw =
 	"https://res.cloudinary.com/dpqdendsm/video/upload/v1795784154/video_fgf1us.mp4";
 const blogsVideoDesktop = optimizeCloudinaryVideo(blogsVideoRaw, {
-	width: 1920,
-	quality: "auto:best",
-});
-const blogsVideoMobile = optimizeCloudinaryVideo(blogsVideoRaw, {
-	width: 960,
+	width: 1440,
 	quality: "auto:good",
 });
-const blogsVideoPoster = cloudinaryVideoPoster(blogsVideoRaw, 1280);
+const blogsVideoMobile = optimizeCloudinaryVideo(blogsVideoRaw, {
+	width: 720,
+	quality: "auto:good",
+});
+const blogsVideoPoster = cloudinaryVideoPoster(blogsVideoRaw, 1280, undefined, "auto:good");
 
 const categories = ["All", "Desert Safari", "Buggy & Quad", "Travel Tips"];
 const seo = getPageSeo("blogs");
@@ -73,14 +73,13 @@ const blogsJsonLd = {
 					muted
 					loop
 					playsinline
-					preload="auto"
-					poster={blogsVideoPoster}
+					preload="none"
 					aria-hidden="true"
 				></video>
 				<div class="blogs-hero__scrim" aria-hidden="true" />
 
 				<div class="blogs-hero__copy">
-					<h1 class="blogs-hero__title">Dubai Desert Safari Guides &amp; Travel Tips</h1>
+					<h1 class="blogs-hero__title">Blogs</h1>
 					<p class="blogs-hero__sub">
 						Tips, routes, and insights for planning your Dubai desert safari and off-road ride.
 					</p>
@@ -142,7 +141,7 @@ const blogsJsonLd = {
 
 		<SeoPageSection
 			heading="Dubai Desert Safari & Off-Road Planning Guides"
-			body="Every guide on NHS Tourism is written by our Dubai desert operations team at Hyatt Regency Deira—covering Evening vs. Morning Desert Safaris, Private vs. Shared 4x4 Land Cruisers, VIP Majlis camps, Can-Am Maverick R buggies, Yamaha Raptor 700R quad biking in Lahbab Red Dunes, and Dubai hotel pickup timings."
+			body="Every guide on NHS Tourism Dubai is written by our desert operations team at Hyatt Regency Deira, covering Evening vs. Morning Desert Safaris, Private vs. Shared 4x4 Land Cruisers, VIP Majlis camps, Can-Am Maverick R buggies, Yamaha Raptor 700R quad biking in Lahbab Red Dunes, and Dubai hotel pickup timings."
 			tags={[
 				"Desert Safari vs Premium VIP",
 				"Morning vs Evening Safari",
@@ -172,12 +171,24 @@ const blogsJsonLd = {
 		).matches;
 
 		if (!saveData && !reducedMotion) {
-			const targetSrc =
-				window.innerWidth >= 900
-					? blogsVideo.dataset.desktopSrc
-					: blogsVideo.dataset.mobileSrc;
-			if (targetSrc && !blogsVideo.getAttribute("src")) {
-				blogsVideo.src = targetSrc;
+			const loadBlogsVideo = () => {
+				if (blogsVideo.getAttribute("src")) return;
+				const targetSrc =
+					window.innerWidth >= 900
+						? blogsVideo.dataset.desktopSrc
+						: blogsVideo.dataset.mobileSrc;
+				if (targetSrc) {
+					blogsVideo.src = targetSrc;
+					blogsVideo.load();
+					blogsVideo.play().catch(() => {});
+				}
+			};
+			if (document.readyState === "complete") {
+				setTimeout(loadBlogsVideo, 80);
+			} else {
+				window.addEventListener("load", () => setTimeout(loadBlogsVideo, 80), {
+					once: true,
+				});
 			}
 			const markReady = () => blogsVideo.classList.add("is-ready");
 			if (blogsVideo.readyState >= 2) {
